@@ -397,7 +397,7 @@
         <!-- Sidebar Navigation -->
         <aside id="admin-sidebar" class="admin-sidebar z-50 bg-[#0F1928] border-r border-[#183B56]/30 overflow-y-auto custom-scrollbar">
             <div class="sidebar-logo flex items-center justify-between gap-2 px-4 py-3">
-                <img src="{{ asset('assets/images/logo.png') }}" alt="Logic Tech Logo" class="h-9 w-auto object-contain">
+                <img src="{{ asset('assets/images/logo-white.png') }}" alt="Logic Tech Logo" class="h-9 min-w-0 flex-1 object-contain">
                 <button onclick="document.getElementById('admin-sidebar').classList.toggle('collapsed')" class="shrink-0 text-[#D6A84B] bg-[#D6A84B]/10 hover:bg-[#D6A84B]/25 border border-[#D6A84B]/30 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5" title="Toggle Sidebar">
                     <i class="fa-solid fa-bars-staggered text-sm"></i>
                     <span>Collapse</span>
@@ -501,7 +501,7 @@
                         </button>
 
                         <div>
-                            <img src="{{ asset('assets/images/logo.png') }}" alt="Logic Tech" class="h-10 w-auto mb-1 object-contain">
+                            <img src="{{ asset('assets/images/logo-white.png') }}" alt="Logic Tech" class="h-10 w-auto mb-1 object-contain">
                             <h1 class="text-xl md:text-2xl font-bold text-white">
                                 @yield('page_title', 'Dashboard')
                             </h1>

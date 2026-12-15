@@ -113,7 +113,7 @@
 
     
     <section id="products" class="relative bg-[#F5F5F5] py-12 lg:py-16">
-        <div class="container mx-auto px-6 lg:px-16">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-16">
             <div class="text-center max-w-3xl mx-auto mb-8">
                 <span class="inline-flex items-center gap-2 text-[#477694] text-[11px] font-bold uppercase tracking-[0.22em] mb-4"><span class="h-px w-6 accent-line"></span><?php echo e(\section_value('products', 'eyebrow', 'Our Machinery')); ?></span>
                 <h2 class="text-[#263746] text-3xl md:text-[2.6rem] font-extrabold leading-[1.1] tracking-tight mb-5"><?php echo e(\section_value('products', 'heading', 'Induction Heating Machines Built for Performance')); ?></h2>
@@ -127,28 +127,28 @@
                 <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
             </div>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5">
                 <?php $__empty_1 = true; $__currentLoopData = $products; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $product): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
-                    <article class="group bg-[#FFFFFF] rounded-2xl overflow-hidden border border-[#AEB6BB]/40 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col">
-                        <a href="<?php echo e(route('products.show', $product->slug)); ?>" class="block overflow-hidden relative">
-                            <img src="<?php echo e($product->image_url); ?>" alt="<?php echo e($product->name); ?>" class="w-full h-60 object-cover group-hover:scale-[1.04] transition-transform duration-500" loading="lazy">
+                    <article class="group bg-[#FFFFFF] rounded-xl sm:rounded-2xl overflow-hidden border border-[#AEB6BB]/40 shadow-sm hover:shadow-xl transition-all duration-300 sm:hover:-translate-y-1.5 flex flex-col">
+                        <a href="<?php echo e(route('products.show', $product->slug)); ?>" class="block overflow-hidden relative bg-white">
+                            <img src="<?php echo e($product->image_url); ?>" alt="<?php echo e($product->name); ?>" class="w-full h-32 sm:h-48 lg:h-60 object-cover group-hover:scale-[1.04] transition-transform duration-500" loading="lazy">
                             <?php if($product->is_featured): ?>
-                                <span class="absolute top-3 left-3 bg-[#477694] text-white text-[10px] font-extrabold uppercase tracking-wide px-2.5 py-1 rounded-md shadow-md"><?php echo e(\setting('products_featured_label', 'Featured')); ?></span>
+                                <span class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-[#477694] text-white text-[8px] sm:text-[10px] font-extrabold uppercase tracking-wide px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded sm:rounded-md shadow-md"><?php echo e(\setting('products_featured_label', 'Featured')); ?></span>
                             <?php endif; ?>
                         </a>
-                        <div class="p-6 flex flex-col flex-grow">
-                            <div class="flex items-center gap-3 mb-3">
-                                <span class="text-[11px] font-bold uppercase tracking-wider text-[#477694]"><?php echo e($product->category?->name); ?></span>
+                        <div class="p-3 sm:p-6 flex flex-col flex-grow">
+                            <div class="flex items-center gap-3 mb-1.5 sm:mb-3">
+                                <span class="text-[9px] sm:text-[11px] font-bold uppercase tracking-wider text-[#477694] line-clamp-1"><?php echo e($product->category?->name); ?></span>
                             </div>
-                            <h3 class="text-xl font-extrabold mb-3 leading-tight tracking-tight">
-                                <a href="<?php echo e(route('products.show', $product->slug)); ?>" class="text-[#263746] hover:text-[#477694] transition-colors"><?php echo e($product->name); ?></a>
+                            <h3 class="text-sm sm:text-xl font-extrabold mb-1.5 sm:mb-3 leading-snug sm:leading-tight tracking-tight line-clamp-2">
+                                <a href="<?php echo e(route('products.show', $product->slug)); ?>" class="text-[#101D2D] sm:text-[#263746] hover:text-[#477694] transition-colors"><?php echo e($product->name); ?></a>
                             </h3>
-                            <p class="text-[#64748B] text-sm leading-relaxed mb-5 flex-grow"><?php echo e($product->short_description); ?></p>
-                            <a href="<?php echo e(route('products.show', $product->slug)); ?>" class="inline-flex items-center gap-2 text-sm font-bold text-[#477694] hover:text-[#263746] transition-colors"><?php echo e(\setting('products_view_details_label', 'View Details')); ?> <i class="fa-solid fa-arrow-right-long text-xs"></i></a>
+                            <p class="text-[#64748B] text-[11px] sm:text-sm leading-relaxed mb-3 sm:mb-5 flex-grow line-clamp-2 md:line-clamp-3"><?php echo e($product->short_description); ?></p>
+                            <a href="<?php echo e(route('products.show', $product->slug)); ?>" class="inline-flex w-full sm:w-auto items-center justify-center gap-1.5 sm:gap-2 px-2.5 py-1.5 sm:px-4 sm:py-2.5 rounded-md sm:rounded-lg border border-[#AEB6BB] bg-white text-[11px] sm:text-sm font-bold text-[#101D2D] sm:text-[#263746] hover:bg-[#477694] hover:border-[#477694] hover:text-white transition-colors"><?php echo e(\setting('products_view_details_label', 'View Details')); ?> <i class="fa-solid fa-arrow-right-long text-[9px] sm:text-xs"></i></a>
                         </div>
                     </article>
                 <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
-                    <div class="col-span-3 text-center text-[#64748B] py-16"><?php echo e(\setting('products_empty_label', 'No products found for this category.')); ?></div>
+                    <div class="col-span-2 md:col-span-3 text-center text-[#64748B] py-16"><?php echo e(\setting('products_empty_label', 'No products found for this category.')); ?></div>
                 <?php endif; ?>
             </div>
 
