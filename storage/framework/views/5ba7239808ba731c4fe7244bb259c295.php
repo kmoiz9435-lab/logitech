@@ -1,5 +1,5 @@
 
-<aside id="floating-quick-sidebar" class="fixed right-0 top-1/2 -translate-y-1/2 z-50 flex flex-col items-end select-none transition-all duration-300" aria-label="Quick Contact Toolbar">
+<aside id="floating-quick-sidebar" class="hidden lg:flex fixed right-0 top-1/2 -translate-y-1/2 z-50 flex-col items-end select-none transition-all duration-300" aria-label="Quick Contact Toolbar">
     
     <div id="quick-sidebar-buttons" class="flex flex-col shadow-2xl rounded-tl-lg overflow-visible transition-all duration-300">
         
@@ -72,6 +72,28 @@
         </span>
     </button>
 </aside>
+
+
+<nav class="fixed bottom-0 left-0 right-0 z-50 lg:hidden bg-white border-t border-[#DDE3E8] shadow-[0_-4px_16px_rgba(16,29,45,0.10)] pb-[env(safe-area-inset-bottom)]" aria-label="Quick Contact Bar">
+    <div class="grid grid-cols-4">
+        <a href="<?php echo e(\whatsapp_link(\setting('whatsapp_number'), 'Hello, I would like to inquire about induction heating machinery.')); ?>" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center gap-1 py-2 text-[#477694] hover:bg-[#F1F5F9] transition-colors">
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+            <span class="text-[10px] font-semibold text-[#263746]">WhatsApp</span>
+        </a>
+        <a href="<?php echo e(\mail_link(\setting('email', 'info@induheat.com'))); ?>" class="flex flex-col items-center justify-center gap-1 py-2 text-[#477694] hover:bg-[#F1F5F9] transition-colors">
+            <i class="fa-solid fa-envelope text-base"></i>
+            <span class="text-[10px] font-semibold text-[#263746]">Email</span>
+        </a>
+        <a href="<?php echo e(\setting('skype') ?: 'skype:info@induheat.com?chat'); ?>" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center gap-1 py-2 text-[#477694] hover:bg-[#F1F5F9] transition-colors">
+            <i class="fa-solid fa-comments text-base"></i>
+            <span class="text-[10px] font-semibold text-[#263746]">Chat</span>
+        </a>
+        <a href="<?php echo e(route('home')); ?>#contact" class="flex flex-col items-center justify-center gap-1 py-2 text-[#477694] hover:bg-[#F1F5F9] transition-colors">
+            <i class="fa-solid fa-file-pen text-base"></i>
+            <span class="text-[10px] font-semibold text-[#263746]">Inquiry</span>
+        </a>
+    </div>
+</nav>
 
 <script>
     function toggleQuickSidebar() {

@@ -67,7 +67,7 @@ return [
         'cta_btn_label' => 'Request a Quote',
 
         /* Contact form & info */
-        'contact_form_heading' => 'Send Us a Message',
+        'contact_form_heading' => 'Fill in the Inquiry',
         'contact_name_label' => 'Full Name',
         'contact_company_label' => 'Company Name',
         'contact_email_label' => 'Email Address',
@@ -127,9 +127,9 @@ return [
             'image' => '',
         ],
         'industries' => [
-            'eyebrow' => 'Industries We Serve',
-            'heading' => 'Powering Critical Industrial Processes',
-            'sub_heading' => 'Our induction heating systems are trusted across metal-intensive industries where temperature control, speed and reliability directly affect the finished part.',
+            'eyebrow' => 'Application',
+            'heading' => 'Our products are suitable for different industry needs',
+            'sub_heading' => 'Provides overall plant design for steel smelting, rolling, casting, forging, and heat treatment, as well as solutions for the recycling of scrap metal such as steel, copper, and aluminum.',
             'content' => '',
             'image' => '',
         ],

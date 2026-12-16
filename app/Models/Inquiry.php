@@ -22,6 +22,7 @@ class Inquiry extends Model
         'company_name',
         'email',
         'phone',
+        'country',
         'message',
         'status',
         'source',
@@ -44,6 +45,7 @@ class Inquiry extends Model
                 ->orWhere('company_name', 'like', "%{$term}%")
                 ->orWhere('email', 'like', "%{$term}%")
                 ->orWhere('phone', 'like', "%{$term}%")
+                ->orWhere('country', 'like', "%{$term}%")
                 ->orWhere('message', 'like', "%{$term}%");
         });
     }

@@ -25,6 +25,7 @@ class InquiryController extends Controller
             'company_name' => $request->input('company_name'),
             'email' => $request->string('email')->toString(),
             'phone' => $request->string('phone')->toString(),
+            'country' => $request->input('country'),
             'message' => $request->input('message'),
             'status' => 'new',
             'source' => $request->input('source', 'contact'),

@@ -119,6 +119,25 @@ body h6 {
     transform: rotate(180deg);
 }
 
+/* Hot Products accordion */
+.hot-product-toggle {
+    color: #101D2D;
+    background-color: #FFFFFF;
+}
+
+.hot-product-item.is-open .hot-product-toggle {
+    background-color: #477694 !important;
+    color: #FFFFFF !important;
+}
+
+.hot-product-item.is-open .hot-product-arrow {
+    transform: rotate(90deg);
+}
+
+.hot-product-arrow {
+    transition: transform 0.25s ease;
+}
+
 /* When the category chips leave a single item on the last mobile row, centre it */
 @media (max-width: 639.98px) {
     .filter-chips > a:last-child:nth-child(odd) {

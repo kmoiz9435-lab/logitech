@@ -37,7 +37,7 @@
             }
         };
     </script>
-    <link rel="stylesheet" href="<?php echo e(asset('assets/css/app.css')); ?>">
+    <link rel="stylesheet" href="<?php echo e(asset('assets/css/app.css')); ?>?v=<?php echo e(filemtime(public_path('assets/css/app.css'))); ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
 
     <style>
@@ -48,7 +48,7 @@
     </style>
     <?php echo $__env->yieldPushContent('styles'); ?>
 </head>
-<body class="bg-[#FFFFFF] text-[#263746] font-manrope antialiased overflow-x-hidden min-h-screen">
+<body class="bg-[#FFFFFF] text-[#263746] font-manrope antialiased overflow-x-hidden min-h-screen pb-16 lg:pb-0">
 
     <?php echo $__env->make('partials.navbar', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
 
@@ -60,7 +60,7 @@
 
     <?php echo $__env->make('partials.quick-sidebar', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
 
-    <script src="<?php echo e(asset('assets/js/app.js')); ?>"></script>
+    <script src="<?php echo e(asset('assets/js/app.js')); ?>?v=<?php echo e(filemtime(public_path('assets/js/app.js'))); ?>"></script>
     <?php echo $__env->yieldPushContent('scripts'); ?>
 </body>
 </html>

@@ -49,6 +49,10 @@
                 <a href="tel:{{ $inquiry->phone }}" class="text-[#D6A84B] hover:underline">{{ $inquiry->phone }}</a>
             </div>
             <div>
+                <div class="text-xs text-[#9CA3AF]">Country</div>
+                <div class="text-[#F4F6F8]/80">{{ $inquiry->country ?: '&mdash;' }}</div>
+            </div>
+            <div>
                 <div class="text-xs text-[#9CA3AF]">Product</div>
                 <div class="text-[#F4F6F8]/80">{{ $inquiry->product?->name ?: '&mdash;' }}</div>
             </div>

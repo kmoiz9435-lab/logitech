@@ -1,13 +1,9 @@
 <nav id="main-navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200/80 transition-all duration-300">
     <div class="container mx-auto px-4 sm:px-6 lg:px-16">
-        <div class="flex items-center justify-between h-20">
+        <div class="flex items-center justify-between gap-2 h-20">
             <a href="{{ route('home') }}" class="flex items-center gap-3 shrink-0">
-                <img src="{{ media_url(setting('logo'), 'assets/images/logo.png') }}" alt="{{ setting('company_name', 'InduHeat Systems') }}" class="h-10 sm:h-12 w-auto max-w-[200px] sm:max-w-none object-contain">
+                <img src="{{ media_url(setting('logo'), 'assets/images/logo.png') }}" alt="{{ setting('company_name', 'InduHeat Systems') }}" class="h-8 sm:h-12 w-auto max-w-[140px] sm:max-w-[200px] object-contain">
             </a>
-
-            <button id="mobile-menu-btn" class="lg:hidden p-2 text-[#1C2C39] hover:text-[#366787] transition-colors focus:outline-none" aria-label="Open menu">
-                <i class="fa-solid fa-bars text-2xl"></i>
-            </button>
 
             <div class="hidden lg:flex flex-1 justify-center items-center gap-1 bg-white border border-gray-300/80 rounded-full px-4 py-1.5 shadow-sm mx-6">
                 <a href="{{ route('home') }}#about" class="nav-link px-3.5 py-1 rounded-full text-[#1C2C39] hover:text-[#366787] hover:bg-gray-100/70 transition font-semibold text-sm">{{ setting('nav_about_label', 'About Us') }}</a>
@@ -18,12 +14,36 @@
                 <a href="{{ route('home') }}#gallery" class="nav-link px-3.5 py-1 rounded-full text-[#1C2C39] hover:text-[#366787] hover:bg-gray-100/70 transition font-semibold text-sm">{{ setting('nav_gallery_label', 'Gallery') }}</a>
             </div>
 
-            @if(filled(setting('nav_cta_label')))
-                <a href="{{ route('home') }}#contact" class="hidden lg:inline-flex shrink-0 items-center gap-2 px-6 py-2.5 rounded-full bg-[#366787] text-white font-semibold text-sm hover:bg-[#28526e] transition-colors shadow-sm">
-                    {{ setting('nav_cta_label') }}
-                    <i class="fa-solid fa-arrow-right text-xs"></i>
-                </a>
-            @endif
+            <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+                <button id="nav-search-btn" type="button" class="p-2 text-[#1C2C39] hover:text-[#366787] transition-colors focus:outline-none" aria-label="Search products">
+                    <i class="fa-solid fa-magnifying-glass text-lg"></i>
+                </button>
+
+                <div class="relative">
+                    <button id="nav-lang-btn" type="button" class="p-2 text-[#1C2C39] hover:text-[#366787] transition-colors focus:outline-none" aria-label="Language">
+                        <i class="fa-solid fa-globe text-lg"></i>
+                    </button>
+                    <div id="nav-lang-menu" class="hidden absolute right-0 mt-2 w-44 bg-white border border-gray-200 rounded-xl shadow-xl py-2 z-50">
+                        <button type="button" class="w-full flex items-center justify-between px-4 py-2 text-sm text-[#1C2C39] bg-gray-50 font-semibold">
+                            English <i class="fa-solid fa-check text-xs text-[#366787]"></i>
+                        </button>
+                        <button type="button" disabled class="w-full flex items-center justify-between px-4 py-2 text-sm text-gray-400 cursor-not-allowed">
+                            اردو <span class="text-[10px] uppercase tracking-wide">Soon</span>
+                        </button>
+                    </div>
+                </div>
+
+                @if(filled(setting('nav_cta_label')))
+                    <a href="{{ route('home') }}#contact" class="hidden lg:inline-flex shrink-0 items-center gap-2 px-6 py-2.5 rounded-full bg-[#366787] text-white font-semibold text-sm hover:bg-[#28526e] transition-colors shadow-sm">
+                        {{ setting('nav_cta_label') }}
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                @endif
+
+                <button id="mobile-menu-btn" class="lg:hidden p-2 text-[#1C2C39] hover:text-[#366787] transition-colors focus:outline-none" aria-label="Open menu">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
         </div>
     </div>
 
@@ -42,6 +62,22 @@
         </div>
     </div>
 </nav>
+
+{{-- Search Modal --}}
+<div id="nav-search-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-[#101D2D]/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Search products">
+    <div class="w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-[#DDE3E8] p-5">
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-extrabold text-[#101D2D]">Search Products</h3>
+            <button type="button" id="nav-search-close" class="w-9 h-9 rounded-full flex items-center justify-center text-[#64748B] hover:bg-gray-100 hover:text-[#101D2D] transition-colors" aria-label="Close search">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <form method="GET" action="{{ route('products.index') }}" class="flex gap-2">
+            <input type="text" name="q" id="nav-search-input" placeholder="{{ setting('products_search_placeholder', 'Search products...') }}" class="w-full px-4 py-3 rounded-xl bg-[#F8FAFB] border border-[#DDE3E8] text-[#101D2D] text-sm focus:outline-none focus:border-[#477694] focus:ring-1 focus:ring-[#477694]/25">
+            <button type="submit" class="px-5 py-3 bg-[#366787] text-white rounded-xl font-semibold text-sm hover:bg-[#28526e] transition-colors shrink-0">{{ setting('products_search_btn', 'Search') }}</button>
+        </form>
+    </div>
+</div>
 
 <script>
     // Navbar scroll effect
@@ -65,6 +101,50 @@
             icon.className = 'fa-solid fa-bars text-2xl text-[#1C2C39]';
         } else {
             icon.className = 'fa-solid fa-xmark text-2xl text-[#1C2C39]';
+        }
+    });
+
+    // Header search modal
+    const navSearchBtn = document.getElementById('nav-search-btn');
+    const navSearchModal = document.getElementById('nav-search-modal');
+    const navSearchClose = document.getElementById('nav-search-close');
+    const navSearchInput = document.getElementById('nav-search-input');
+
+    const openNavSearch = () => {
+        if (!navSearchModal) return;
+        navSearchModal.classList.remove('hidden');
+        navSearchModal.classList.add('flex');
+        setTimeout(() => navSearchInput?.focus(), 50);
+    };
+    const closeNavSearch = () => {
+        if (!navSearchModal) return;
+        navSearchModal.classList.add('hidden');
+        navSearchModal.classList.remove('flex');
+    };
+
+    navSearchBtn?.addEventListener('click', openNavSearch);
+    navSearchClose?.addEventListener('click', closeNavSearch);
+    navSearchModal?.addEventListener('click', function(e) {
+        if (e.target === navSearchModal) closeNavSearch();
+    });
+
+    // Header language menu
+    const navLangBtn = document.getElementById('nav-lang-btn');
+    const navLangMenu = document.getElementById('nav-lang-menu');
+
+    navLangBtn?.addEventListener('click', function(e) {
+        e.stopPropagation();
+        navLangMenu?.classList.toggle('hidden');
+    });
+    document.addEventListener('click', function(e) {
+        if (navLangMenu && !navLangMenu.contains(e.target) && !navLangBtn?.contains(e.target)) {
+            navLangMenu.classList.add('hidden');
+        }
+    });
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeNavSearch();
+            navLangMenu?.classList.add('hidden');
         }
     });
 

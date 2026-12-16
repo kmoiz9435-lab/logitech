@@ -107,6 +107,35 @@ const initWhatsAppButtons = () => {
     });
 };
 
+const initHotProductsAccordion = () => {
+    const items = document.querySelectorAll('[data-hot-product]');
+    if (!items.length) return;
+
+    items.forEach(item => {
+        const toggle = item.querySelector('.hot-product-toggle');
+        if (!toggle) return;
+
+        toggle.addEventListener('click', () => {
+            const isOpen = item.classList.contains('is-open');
+
+            items.forEach(other => {
+                other.classList.remove('is-open');
+                const otherToggle = other.querySelector('.hot-product-toggle');
+                const otherPanel = other.querySelector('.hot-product-panel');
+                if (otherToggle) otherToggle.setAttribute('aria-expanded', 'false');
+                if (otherPanel) otherPanel.classList.add('hidden');
+            });
+
+            if (!isOpen) {
+                item.classList.add('is-open');
+                toggle.setAttribute('aria-expanded', 'true');
+                const panel = item.querySelector('.hot-product-panel');
+                if (panel) panel.classList.remove('hidden');
+            }
+        });
+    });
+};
+
 const initReadMore = () => {
     const mobileQuery = window.matchMedia('(max-width: 1023.98px)');
 
@@ -251,6 +280,7 @@ window.addEventListener('load', function() {
     initFormValidation();
     initSuccessToast();
     initWhatsAppButtons();
+    initHotProductsAccordion();
     initReadMore();
     initSmoothScroll();
     initWebsiteAnimations();

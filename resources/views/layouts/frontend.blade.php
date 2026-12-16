@@ -37,7 +37,7 @@
             }
         };
     </script>
-    <link rel="stylesheet" href="{{ asset('assets/css/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/app.css') }}?v={{ filemtime(public_path('assets/css/app.css')) }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
 
     <style>
@@ -48,7 +48,7 @@
     </style>
     @stack('styles')
 </head>
-<body class="bg-[#FFFFFF] text-[#263746] font-manrope antialiased overflow-x-hidden min-h-screen">
+<body class="bg-[#FFFFFF] text-[#263746] font-manrope antialiased overflow-x-hidden min-h-screen pb-16 lg:pb-0">
 
     @include('partials.navbar')
 
@@ -60,7 +60,7 @@
 
     @include('partials.quick-sidebar')
 
-    <script src="{{ asset('assets/js/app.js') }}"></script>
+    <script src="{{ asset('assets/js/app.js') }}?v={{ filemtime(public_path('assets/js/app.js')) }}"></script>
     @stack('scripts')
 </body>
 </html>

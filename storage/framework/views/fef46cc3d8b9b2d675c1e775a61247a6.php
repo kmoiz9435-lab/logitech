@@ -120,6 +120,40 @@
                 <p class="text-[#64748B] text-base md:text-lg leading-relaxed"><?php echo e(\section_value('products', 'sub_heading', 'Explore our range of precision induction systems — engineered for repeatable results, low energy consumption and long service life.')); ?></p>
             </div>
 
+            <?php if($products->count()): ?>
+                <div class="max-w-3xl mx-auto mb-8">
+                    <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-[#477694]">What We Do</span>
+                            <h3 class="text-2xl md:text-3xl font-extrabold text-[#101D2D] tracking-tight">Hot Products</h3>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <a href="<?php echo e(route('products.index')); ?>" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#64748B] text-white text-[11px] sm:text-xs font-bold uppercase tracking-wide hover:bg-[#475569] transition-colors"><?php echo e(\setting('products_all_label', 'View All')); ?></a>
+                            <a href="<?php echo e(\whatsapp_link(\setting('whatsapp_number'), 'Hello, I would like to know more about your hot products.')); ?>" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-white border border-[#DDE3E8] text-[#101D2D] text-[11px] sm:text-xs font-bold uppercase tracking-wide hover:bg-[#477694] hover:border-[#477694] hover:text-white transition-colors">Chat Now <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <?php $__currentLoopData = $products->take(6); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $index => $hotProduct): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                            <div class="hot-product-item <?php echo e($index === 0 ? 'is-open' : ''); ?> rounded-lg overflow-hidden border border-[#DDE3E8] bg-white shadow-sm" data-hot-product>
+                                <button type="button" class="hot-product-toggle w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left text-sm font-semibold text-[#101D2D] bg-white hover:bg-[#F1F5F9] transition-colors" aria-expanded="<?php echo e($index === 0 ? 'true' : 'false'); ?>" aria-controls="hot-product-panel-<?php echo e($index); ?>">
+                                    <span class="line-clamp-1"><?php echo e($hotProduct->name); ?></span>
+                                    <i class="hot-product-arrow fa-solid fa-arrow-right text-xs shrink-0"></i>
+                                </button>
+                                <div id="hot-product-panel-<?php echo e($index); ?>" class="hot-product-panel <?php echo e($index === 0 ? '' : 'hidden'); ?> border-t border-[#DDE3E8] bg-[#F8FAFB] p-4">
+                                    <div class="flex items-start gap-4">
+                                        <img src="<?php echo e($hotProduct->image_url); ?>" alt="<?php echo e($hotProduct->name); ?>" class="w-20 h-20 sm:w-24 sm:h-24 rounded-lg object-cover border border-[#DDE3E8] shrink-0" loading="lazy">
+                                        <div class="min-w-0">
+                                            <p class="text-xs sm:text-sm text-[#64748B] leading-relaxed line-clamp-2"><?php echo e($hotProduct->short_description); ?></p>
+                                            <a href="<?php echo e(route('products.show', $hotProduct->slug)); ?>" class="inline-flex items-center gap-1.5 mt-2 text-xs sm:text-sm font-bold text-[#477694] hover:text-[#263746] transition-colors"><?php echo e(\setting('products_view_details_label', 'View Details')); ?> <i class="fa-solid fa-arrow-right-long text-[10px]"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                    </div>
+                </div>
+            <?php endif; ?>
+
             <div class="filter-chips grid grid-cols-2 gap-2 mb-6 sm:flex sm:flex-wrap sm:justify-center">
                 <a href="<?php echo e(route('products.index')); ?>" class="flex items-center justify-center text-center px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm leading-tight font-semibold transition-colors <?php echo e($selectedCategory ? 'bg-white text-[#263746] hover:bg-[#477694] hover:text-white border border-[#AEB6BB]/50' : 'bg-[#477694] text-white shadow-md'); ?>"><?php echo e(\setting('products_all_label', 'All Products')); ?></a>
                 <?php $__currentLoopData = $categories; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $cat): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
@@ -160,23 +194,38 @@
 
     
     <section id="industries" class="relative bg-[#FFFFFF] py-12 lg:py-16">
-        <div class="container mx-auto px-6 lg:px-16">
-            <div class="text-center max-w-3xl mx-auto mb-8">
-                <span class="inline-flex items-center gap-2 text-[#477694] text-[11px] font-bold uppercase tracking-[0.22em] mb-4"><span class="h-px w-6 accent-line"></span><?php echo e(\section_value('industries', 'eyebrow', 'Industries We Serve')); ?></span>
-                <h2 class="text-[#263746] text-3xl md:text-[2.6rem] font-extrabold leading-[1.05] tracking-tight mb-5"><?php echo e(\section_value('industries', 'heading', 'Powering Critical Industrial Processes')); ?></h2>
-                <p class="text-[#64748B] text-base md:text-lg leading-relaxed"><?php echo e(\section_value('industries', 'sub_heading', 'Our induction heating systems are trusted across metal-intensive industries where temperature control, speed and reliability directly affect the finished part.')); ?></p>
+        <div class="container mx-auto px-4 sm:px-6 lg:px-16">
+            <div class="max-w-2xl mb-8">
+                <span class="block text-[11px] font-bold uppercase tracking-[0.22em] text-[#E8832A] mb-3"><?php echo e(\section_value('industries', 'eyebrow', 'Application')); ?></span>
+                <h2 class="text-[#101D2D] text-3xl md:text-[2.4rem] font-extrabold leading-[1.12] tracking-tight mb-4"><?php echo e(\section_value('industries', 'heading', 'Our products are suitable for different industry needs')); ?></h2>
+                <p class="text-[#64748B] text-sm md:text-base leading-[1.8]"><?php echo e(\section_value('industries', 'sub_heading', 'Provides overall plant design for steel smelting, rolling, casting, forging, and heat treatment, as well as solutions for the recycling of scrap metal such as steel, copper, and aluminum.')); ?></p>
             </div>
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
-                <?php $__empty_1 = true; $__currentLoopData = $industries; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $industry): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
-                    <div class="bg-[#F5F5F5] rounded-2xl border border-[#AEB6BB]/35 p-7 hover:border-[#477694] hover:bg-white transition-all hover:-translate-y-1 shadow-sm hover:shadow-md">
-                        <div class="w-14 h-14 rounded-xl bg-[#477694]/10 flex items-center justify-center mb-5 text-[#477694] text-xl">
-                            <i class="fa-solid fa-<?php echo e($industry->icon ?? 'industry'); ?>"></i>
+            <?php
+                $industryFallbacks = [
+                    'uploads/seed/product-heat-treatment.jpg',
+                    'uploads/seed/product-80kw.jpg',
+                    'uploads/seed/product-50kw.jpg',
+                    'uploads/seed/gallery-3.jpg',
+                    'uploads/seed/gallery-5.jpg',
+                    'uploads/seed/hero-induction.jpg',
+                ];
+            ?>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
+                <?php $__empty_1 = true; $__currentLoopData = $industries->take(6); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $industry): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
+                    <a href="<?php echo e(route('home')); ?>#contact" class="group relative block overflow-hidden rounded-2xl shadow-sm hover:shadow-xl border border-[#AEB6BB]/30 transition-shadow">
+                        <img src="<?php echo e(\media_url($industry->image, $industryFallbacks[$loop->index % count($industryFallbacks)])); ?>" alt="<?php echo e($industry->title); ?>" class="w-full h-64 sm:h-72 lg:h-80 object-cover group-hover:scale-[1.04] transition-transform duration-700" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#101D2D]/40 via-transparent to-transparent pointer-events-none"></div>
+                        <div class="absolute left-4 right-4 bottom-4 sm:left-5 sm:bottom-5 sm:right-auto sm:max-w-[80%] bg-white/95 backdrop-blur-sm rounded-md shadow-lg px-5 py-4">
+                            <span class="block text-[10px] font-bold uppercase tracking-wider text-[#477694] mb-1"><?php echo e(\setting('company_name', 'InduHeat Systems')); ?></span>
+                            <span class="flex items-center gap-2 text-base sm:text-lg font-extrabold text-[#101D2D] leading-snug">
+                                <?php echo e($industry->title); ?>
+
+                                <i class="fa-solid fa-arrow-right text-xs text-[#477694] shrink-0 group-hover:translate-x-1 transition-transform"></i>
+                            </span>
                         </div>
-                        <h3 class="text-xl font-extrabold mb-3 tracking-tight text-[#263746]"><?php echo e($industry->title); ?></h3>
-                        <p class="text-[#64748B] text-sm leading-relaxed"><?php echo e($industry->description); ?></p>
-                    </div>
+                    </a>
                 <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
-                    <div class="col-span-4 text-center text-[#64748B] py-12"><?php echo e(\setting('industries_empty_label', 'Industries coming soon.')); ?></div>
+                    <div class="col-span-1 md:col-span-2 text-center text-[#64748B] py-12"><?php echo e(\setting('industries_empty_label', 'Industries coming soon.')); ?></div>
                 <?php endif; ?>
             </div>
         </div>
@@ -241,84 +290,95 @@
 
     
     <section id="contact" class="relative bg-[#F5F5F5] py-12 lg:py-16">
-        <div class="container mx-auto px-6 lg:px-16">
-            <div class="text-center max-w-3xl mx-auto mb-8">
-                <span class="inline-flex items-center gap-2 text-[#477694] text-[11px] font-bold uppercase tracking-[0.22em] mb-4"><span class="h-px w-6 accent-line"></span><?php echo e(\section_value('contact', 'eyebrow', 'Contact Us')); ?></span>
-                <h2 class="text-[#263746] text-3xl md:text-[2.6rem] font-extrabold leading-[1.05] tracking-tight mb-5"><?php echo e(\section_value('contact', 'heading', "Let's Talk About Your Heating Application")); ?></h2>
-                <p class="text-[#64748B] text-base md:text-lg leading-relaxed"><?php echo e(\section_value('contact', 'sub_heading', 'Share your process, material and production targets. Our engineers will respond with the right solution.')); ?></p>
-            </div>
-            <div class="grid lg:grid-cols-5 gap-6 lg:gap-8">
-                <div class="lg:col-span-3 bg-[#FFFFFF] rounded-3xl border border-[#AEB6BB]/40 p-8 md:p-10 shadow-sm">
-                    <form method="POST" action="<?php echo e(route('inquiry.store')); ?>" id="quote-form">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-16">
+            <?php
+                $socials = [
+                    'social_facebook' => ['icon' => 'fa-facebook-f', 'label' => 'Facebook'],
+                    'social_instagram' => ['icon' => 'fa-instagram', 'label' => 'Instagram'],
+                    'social_linkedin' => ['icon' => 'fa-linkedin-in', 'label' => 'LinkedIn'],
+                    'social_x' => ['icon' => 'fa-x-twitter', 'label' => 'X'],
+                    'social_youtube' => ['icon' => 'fa-youtube', 'label' => 'YouTube'],
+                ];
+                $activeSocials = array_filter($socials, fn ($item, $key) => filled(\setting($key)), ARRAY_FILTER_USE_BOTH);
+                $contactProducts = $products->take(6);
+            ?>
+
+            <div class="max-w-xl mx-auto bg-white border border-[#DDE3E8] rounded-2xl shadow-sm overflow-hidden">
+                
+                <div class="grid grid-cols-2 gap-x-4 gap-y-5 p-5 sm:p-6 bg-[#F8FAFB]">
+                    <div class="flex items-start gap-3 min-w-0">
+                        <i class="fa-regular fa-envelope text-lg text-[#477694] mt-0.5 shrink-0"></i>
+                        <div class="min-w-0">
+                            <div class="text-[11px] font-semibold text-[#64748B]"><?php echo e(\setting('contact_email_info_label', 'Email')); ?></div>
+                            <a href="<?php echo e(\mail_link(\setting('email'))); ?>" class="text-sm font-bold text-[#101D2D] hover:text-[#477694] transition-colors break-all"><?php echo e(\setting('email', 'info@induheat.com')); ?></a>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3 min-w-0 border-l border-[#DDE3E8] pl-4">
+                        <i class="fa-solid fa-phone text-lg text-[#477694] mt-0.5 shrink-0"></i>
+                        <div class="min-w-0">
+                            <div class="text-[11px] font-semibold text-[#64748B]">Tel</div>
+                            <a href="<?php echo e(\tel_link(\setting('phone_secondary') ?: \setting('phone'))); ?>" class="text-sm font-bold text-[#101D2D] hover:text-[#477694] transition-colors"><?php echo e(\setting('phone_secondary') ?: \setting('phone', '+92 42 3567 8900')); ?></a>
+                        </div>
+                    </div>
+                    <div class="col-span-2 flex items-start gap-3 border-t border-[#DDE3E8] pt-4">
+                        <i class="fa-brands fa-whatsapp text-lg text-[#477694] mt-0.5 shrink-0"></i>
+                        <div class="min-w-0">
+                            <div class="text-[11px] font-semibold text-[#64748B]">Phone / WhatsApp / Wechat</div>
+                            <a href="<?php echo e(\whatsapp_link(\setting('whatsapp_number'), 'Hello, I would like to inquire about induction heating machinery.')); ?>" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-[#101D2D] hover:text-[#477694] transition-colors"><?php echo e(\setting('whatsapp_number', '+92 300 123 4567')); ?></a>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="p-5 sm:p-6 border-t border-[#DDE3E8]">
+                    <h3 class="text-base font-extrabold text-[#101D2D] mb-1"><?php echo e(\setting('footer_products_heading', 'Products')); ?></h3>
+                    <span class="block w-9 h-0.5 bg-[#477694] mb-4"></span>
+                    <div class="grid grid-cols-2 gap-x-4 gap-y-2.5">
+                        <?php $__empty_1 = true; $__currentLoopData = $contactProducts; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $contactProduct): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
+                            <a href="<?php echo e(route('products.show', $contactProduct->slug)); ?>" class="flex items-start gap-1.5 text-[13px] leading-snug text-[#334155] hover:text-[#477694] transition-colors">
+                                <span class="text-[#477694] font-bold shrink-0">&rarr;</span>
+                                <span class="line-clamp-2"><?php echo e($contactProduct->name); ?></span>
+                            </a>
+                        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
+                            <a href="<?php echo e(route('products.index')); ?>" class="col-span-2 text-[13px] font-semibold text-[#477694] hover:text-[#263746] transition-colors"><?php echo e(\setting('products_view_all_label', 'View All Products')); ?></a>
+                        <?php endif; ?>
+                    </div>
+                </div>
+
+                
+                <?php if(count($activeSocials)): ?>
+                    <div class="px-5 sm:px-6 pb-5 sm:pb-6">
+                        <h3 class="text-base font-extrabold text-[#101D2D] mb-3"><?php echo e(\setting('footer_social_heading', 'Follow us')); ?></h3>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <?php $__currentLoopData = $activeSocials; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $social): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                                <a href="<?php echo e(\setting($key)); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo e($social['label']); ?>"
+                                   class="w-9 h-9 rounded-full bg-[#EAF1F6] text-[#477694] flex items-center justify-center hover:bg-[#477694] hover:text-white transition-colors">
+                                    <i class="fa-brands <?php echo e($social['icon']); ?> text-sm"></i>
+                                </a>
+                            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                        </div>
+                    </div>
+                <?php endif; ?>
+
+                
+                <div class="p-5 sm:p-6 border-t border-[#DDE3E8]">
+                    <h3 class="text-base font-extrabold text-[#101D2D] mb-1"><?php echo e(\setting('contact_form_heading', 'Fill in the Inquiry')); ?></h3>
+                    <span class="block w-9 h-0.5 bg-[#477694] mb-4"></span>
+                    <form method="POST" action="<?php echo e(route('inquiry.store')); ?>" id="quote-form" class="space-y-3">
                         <?php echo csrf_field(); ?>
-                        <h3 class="text-xl font-extrabold text-[#263746] mb-6 tracking-tight pl-3 border-l-2 border-[#477694]"><?php echo e(\setting('contact_form_heading', 'Send Us a Message')); ?></h3>
                         <input type="hidden" name="source" value="quote">
                         <input type="hidden" name="form_time" value="<?php echo e(time()); ?>">
-                        <div class="grid md:grid-cols-2 gap-5 mb-5">
-                            <input type="text" name="name" placeholder="<?php echo e(\setting('contact_name_label', 'Full Name')); ?>" required class="w-full px-5 py-3.5 rounded-xl bg-[#F5F5F5] border border-[#AEB6BB]/50 text-[#263746] placeholder-[#64748B] focus:outline-none focus:border-[#477694] focus:ring-1 focus:ring-[#477694]/25 transition-all text-sm" value="<?php echo e(old('name')); ?>">
-                            <input type="text" name="company_name" placeholder="<?php echo e(\setting('contact_company_label', 'Company Name')); ?>" class="w-full px-5 py-3.5 rounded-xl bg-[#F5F5F5] border border-[#AEB6BB]/50 text-[#263746] placeholder-[#64748B] focus:outline-none focus:border-[#477694] focus:ring-1 focus:ring-[#477694]/25 transition-all text-sm" value="<?php echo e(old('company_name')); ?>">
-                        </div>
-                        <div class="grid md:grid-cols-2 gap-5 mb-5">
-                            <input type="email" name="email" placeholder="<?php echo e(\setting('contact_email_label', 'Email Address')); ?>" required class="w-full px-5 py-3.5 rounded-xl bg-[#F5F5F5] border border-[#AEB6BB]/50 text-[#263746] placeholder-[#64748B] focus:outline-none focus:border-[#477694] focus:ring-1 focus:ring-[#477694]/25 transition-all text-sm" value="<?php echo e(old('email')); ?>">
-                            <input type="tel" name="phone" placeholder="<?php echo e(\setting('contact_phone_label', 'Phone Number')); ?>" required class="w-full px-5 py-3.5 rounded-xl bg-[#F5F5F5] border border-[#AEB6BB]/50 text-[#263746] placeholder-[#64748B] focus:outline-none focus:border-[#477694] focus:ring-1 focus:ring-[#477694]/25 transition-all text-sm" value="<?php echo e(old('phone')); ?>">
-                        </div>
-                        <div class="mb-5">
-                            <select name="product_id" class="w-full px-5 py-3.5 rounded-xl bg-[#F5F5F5] border border-[#AEB6BB]/50 text-[#263746] focus:outline-none focus:border-[#477694] focus:ring-1 focus:ring-[#477694]/25 transition-all text-sm appearance-none cursor-pointer" aria-label="<?php echo e(\setting('contact_product_label', 'Select Interested Product (optional)')); ?>">
-                                <option value=""><?php echo e(\setting('contact_product_label', 'Select Interested Product (optional)')); ?></option>
-                                <?php if(isset($inquiryProducts)): ?>
-                                    <?php $__currentLoopData = $inquiryProducts; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $product): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                                        <option value="<?php echo e($product->id); ?>" <?php echo e(old('product_id') == $product->id ? 'selected' : ''); ?>><?php echo e($product->name); ?></option>
-                                    <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-                                <?php endif; ?>
-                            </select>
-                        </div>
-                        <textarea name="message" rows="4" placeholder="<?php echo e(\setting('contact_message_label', 'Your message or requirements')); ?>" class="w-full px-5 py-3.5 rounded-xl bg-[#F5F5F5] border border-[#AEB6BB]/50 text-[#263746] placeholder-[#64748B] focus:outline-none focus:border-[#477694] focus:ring-1 focus:ring-[#477694]/25 transition-all text-sm resize-y mb-6" aria-label="<?php echo e(\setting('contact_message_label', 'Your message or requirements')); ?>"><?php echo e(old('message')); ?></textarea>
-                        <button type="submit" class="w-full py-3.5 bg-[#477694] text-white rounded-xl font-extrabold hover:bg-[#38607a] transition-all shadow-md"><?php echo e(\setting('contact_submit_label', 'Send Message')); ?></button>
-                        <input type="text" name="website" class="hidden" tabindex="-1" aria-hidden="true" autocomplete="off">
+                        <input type="text" name="name" value="<?php echo e(old('name')); ?>" placeholder="Name*" required aria-label="Name" class="w-full px-4 py-3 rounded-md bg-white border border-[#DDE3E8] text-[#101D2D] placeholder-[#64748B] focus:outline-none focus:border-[#477694] focus:ring-1 focus:ring-[#477694]/25 transition-all text-sm">
+                        <input type="email" name="email" value="<?php echo e(old('email')); ?>" placeholder="Email*" required aria-label="Email" class="w-full px-4 py-3 rounded-md bg-white border border-[#DDE3E8] text-[#101D2D] placeholder-[#64748B] focus:outline-none focus:border-[#477694] focus:ring-1 focus:ring-[#477694]/25 transition-all text-sm">
+                        <input type="tel" name="phone" value="<?php echo e(old('phone')); ?>" placeholder="Phone*" required aria-label="Phone" class="w-full px-4 py-3 rounded-md bg-white border border-[#DDE3E8] text-[#101D2D] placeholder-[#64748B] focus:outline-none focus:border-[#477694] focus:ring-1 focus:ring-[#477694]/25 transition-all text-sm">
+                        <input type="text" name="country" value="<?php echo e(old('country')); ?>" placeholder="Country" aria-label="Country" class="w-full px-4 py-3 rounded-md bg-white border border-[#DDE3E8] text-[#101D2D] placeholder-[#64748B] focus:outline-none focus:border-[#477694] focus:ring-1 focus:ring-[#477694]/25 transition-all text-sm">
+                        <textarea name="message" rows="4" placeholder="Message*" required aria-label="Message" class="w-full px-4 py-3 rounded-md bg-white border border-[#DDE3E8] text-[#101D2D] placeholder-[#64748B] focus:outline-none focus:border-[#477694] focus:ring-1 focus:ring-[#477694]/25 transition-all text-sm resize-y"><?php echo e(old('message')); ?></textarea>
                         <?php if($errors->any()): ?>
-                            <div class="mt-4 text-red-500 text-sm space-y-1"><?php $__currentLoopData = $errors->all(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $err): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><div><?php echo e($err); ?></div><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?></div>
+                            <div class="text-red-500 text-sm space-y-1"><?php $__currentLoopData = $errors->all(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $err): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><div><?php echo e($err); ?></div><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?></div>
                         <?php endif; ?>
+                        <button type="submit" class="w-full py-3.5 bg-[#477694] text-white rounded-md font-extrabold text-sm hover:bg-[#38607a] transition-all shadow-sm"><?php echo e(\setting('contact_submit_label', 'Send Message')); ?></button>
+                        <input type="text" name="website" class="hidden" tabindex="-1" aria-hidden="true" autocomplete="off">
                     </form>
-                </div>
-                <div class="lg:col-span-2 space-y-6">
-                    <div class="bg-[#FFFFFF] rounded-2xl border border-[#AEB6BB]/40 p-8 shadow-sm">
-                        <h3 class="text-xl font-extrabold text-[#263746] mb-6 tracking-tight pl-3 border-l-2 border-[#477694]"><?php echo e(\setting('contact_info_heading', 'Get In Touch')); ?></h3>
-                        <ul class="space-y-5 text-sm">
-                            <li class="flex items-start gap-4">
-                                <span class="w-10 h-10 rounded-full bg-[#477694]/10 flex items-center justify-center text-[#477694] shrink-0"><i class="fa-solid fa-location-dot"></i></span>
-                                <div>
-                                    <div class="font-bold text-[#263746]"><?php echo e(\setting('contact_address_label', 'Address')); ?></div>
-                                    <div class="text-[#64748B] leading-relaxed"><?php echo e(\setting('address', 'Plot 24, Industrial Estate, Lahore, Pakistan')); ?></div>
-                                </div>
-                            </li>
-                            <li class="flex items-start gap-4">
-                                <span class="w-10 h-10 rounded-full bg-[#477694]/10 flex items-center justify-center text-[#477694] shrink-0"><i class="fa-solid fa-phone"></i></span>
-                                <div>
-                                    <div class="font-bold text-[#263746]"><?php echo e(\setting('contact_phone_info_label', 'Phone')); ?></div>
-                                    <a href="<?php echo e(\tel_link(\setting('phone'))); ?>" class="text-[#64748B] hover:text-[#477694] transition-colors"><?php echo e(\setting('phone', '+92 300 123 4567')); ?></a><br>
-                                    <a href="<?php echo e(\tel_link(\setting('phone_secondary'))); ?>" class="text-[#64748B] hover:text-[#477694] transition-colors"><?php echo e(\setting('phone_secondary', '+92 42 3567 8900')); ?></a>
-                                </div>
-                            </li>
-                            <li class="flex items-start gap-4">
-                                <span class="w-10 h-10 rounded-full bg-[#477694]/10 flex items-center justify-center text-[#477694] shrink-0"><i class="fa-solid fa-envelope"></i></span>
-                                <div>
-                                    <div class="font-bold text-[#263746]"><?php echo e(\setting('contact_email_info_label', 'Email')); ?></div>
-                                    <a href="<?php echo e(\mail_link(\setting('email'))); ?>" class="text-[#64748B] hover:text-[#477694] transition-colors"><?php echo e(\setting('email', 'info@induheat.com')); ?></a><br>
-                                    <a href="<?php echo e(\mail_link(\setting('email_secondary'))); ?>" class="text-[#64748B] hover:text-[#477694] transition-colors"><?php echo e(\setting('email_secondary', 'sales@induheat.com')); ?></a>
-                                </div>
-                            </li>
-                            <li class="flex items-start gap-4">
-                                <span class="w-10 h-10 rounded-full bg-[#477694]/10 flex items-center justify-center text-[#477694] shrink-0"><i class="fa-brands fa-whatsapp"></i></span>
-                                <div>
-                                    <div class="font-bold text-[#263746]"><?php echo e(\setting('contact_whatsapp_info_label', 'WhatsApp')); ?></div>
-                                    <a href="<?php echo e(\whatsapp_link(\setting('whatsapp_number'), 'Hello, I would like to inquire about induction heating machinery.')); ?>" target="_blank" class="text-[#64748B] hover:text-[#477694] transition-colors"><?php echo e(\setting('whatsapp_number', '+92 300 123 4567')); ?></a>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="bg-[#FFFFFF] rounded-2xl border border-[#AEB6BB]/40 overflow-hidden shadow-sm h-56 lg:h-[280px]">
-                        <iframe src="<?php echo e(\setting('map_embed_url', 'https://www.google.com/maps/place/Lahore+Industrial+Estate/@31.5204,74.3587,17z/data=!3m1!4b1!4m6!3m5!1s0x39190483e2b8e8f7:0x1e07fba5f2e5c8b4!8m2!3d31.5204!4d74.3587!16s%2Fg%2F11hn12l0j9?entry=ttu')); ?>" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="<?php echo e(\setting('contact_map_title', 'Office location')); ?>"></iframe>
-                    </div>
                 </div>
             </div>
         </div>
