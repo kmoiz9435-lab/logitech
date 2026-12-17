@@ -212,7 +212,7 @@
             ?>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
                 <?php $__empty_1 = true; $__currentLoopData = $industries->take(6); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $industry): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
-                    <a href="<?php echo e(route('home')); ?>#contact" class="group relative block overflow-hidden rounded-2xl shadow-sm hover:shadow-xl border border-[#AEB6BB]/30 transition-shadow">
+                    <a href="<?php echo e(rtrim(route('home'), '/')); ?>/#contact" class="group relative block overflow-hidden rounded-2xl shadow-sm hover:shadow-xl border border-[#AEB6BB]/30 transition-shadow">
                         <img src="<?php echo e(\media_url($industry->image, $industryFallbacks[$loop->index % count($industryFallbacks)])); ?>" alt="<?php echo e($industry->title); ?>" class="w-full h-64 sm:h-72 lg:h-80 object-cover group-hover:scale-[1.04] transition-transform duration-700" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-[#101D2D]/40 via-transparent to-transparent pointer-events-none"></div>
                         <div class="absolute left-4 right-4 bottom-4 sm:left-5 sm:bottom-5 sm:right-auto sm:max-w-[80%] bg-white/95 backdrop-blur-sm rounded-md shadow-lg px-5 py-4">

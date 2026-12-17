@@ -36,7 +36,7 @@
         </a>
 
         {{-- 4. Message / Inquiry Form --}}
-        <a href="{{ route('home') }}#contact"
+        <a href="{{ rtrim(route('home'), '/') }}/#contact"
            class="group relative w-11 h-11 sm:w-12 sm:h-12 bg-[#477694] text-white hover:bg-[#366787] flex items-center justify-center transition-all duration-200"
            aria-label="Leave a Message">
             <i class="fa-solid fa-file-pen text-lg transition-transform group-hover:scale-110"></i>
@@ -86,7 +86,7 @@
             <i class="fa-solid fa-comments text-base"></i>
             <span class="text-[10px] font-semibold text-[#263746]">Chat</span>
         </a>
-        <a href="{{ route('home') }}#contact" class="flex flex-col items-center justify-center gap-1 py-2 text-[#477694] hover:bg-[#F1F5F9] transition-colors">
+        <a href="{{ rtrim(route('home'), '/') }}/#contact" class="flex flex-col items-center justify-center gap-1 py-2 text-[#477694] hover:bg-[#F1F5F9] transition-colors">
             <i class="fa-solid fa-file-pen text-base"></i>
             <span class="text-[10px] font-semibold text-[#263746]">Inquiry</span>
         </a>

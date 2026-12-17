@@ -120,7 +120,7 @@
         <div class="admin-card rounded-xl p-6">
             <h3 class="text-lg font-bold text-white mb-5"><i class="fa-solid fa-bars text-[#D6A84B] mr-2"></i>Navigation Labels</h3>
             <div class="grid md:grid-cols-4 gap-5">
-                @foreach(['nav_home_label' => 'Home', 'nav_about_label' => 'About', 'nav_industries_label' => 'Industries', 'nav_products_label' => 'Products', 'nav_why_label' => 'Why Choose Us', 'nav_contact_label' => 'Contact', 'nav_gallery_label' => 'Gallery', 'nav_cta_label' => 'Nav Button (CTA)'] as $key => $label)
+                @foreach(['nav_home_label' => 'Home', 'nav_about_label' => 'About', 'nav_industries_label' => 'Industries', 'nav_products_label' => 'Products', 'nav_applications_label' => 'Applications', 'nav_categories_label' => 'Categories', 'nav_why_label' => 'Why Choose Us', 'nav_contact_label' => 'Contact', 'nav_gallery_label' => 'Gallery', 'nav_cta_label' => 'Nav Button (CTA)'] as $key => $label)
                     <div>
                         <label class="block text-sm font-medium text-[#9CA3AF] mb-2">{{ $label }}</label>
                         <input type="text" name="{{ $key }}" value="{{ old($key, $settings[$key] ?? '') }}" class="form-input rounded-lg px-4 py-3 w-full">

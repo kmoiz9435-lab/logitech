@@ -76,7 +76,7 @@
                         <h3 class="text-[#263746] text-2xl md:text-3xl font-extrabold tracking-tight mb-4">{{ setting('product_custom_heading', 'Need a Custom Heating Solution?') }}</h3>
                         <p class="text-[#64748B] mb-4">{{ setting('product_custom_text', 'Share your part details, production target and material. Our engineers will recommend the right machine, coil and process settings for your operation.') }}</p>
                         <div class="flex gap-3 flex-wrap">
-                            <a href="{{ route('home') }}#contact" class="inline-flex items-center gap-2 px-6 py-3.5 bg-[#477694] text-white rounded-full font-extrabold hover:bg-[#38607a] transition-all shadow-md">{{ setting('product_quote_btn', 'Request a Quote') }} <i class="fa-solid fa-arrow-right-long"></i></a>
+                            <a href="{{ rtrim(route('home'), '/') }}/#contact" class="inline-flex items-center gap-2 px-6 py-3.5 bg-[#477694] text-white rounded-full font-extrabold hover:bg-[#38607a] transition-all shadow-md">{{ setting('product_quote_btn', 'Request a Quote') }} <i class="fa-solid fa-arrow-right-long"></i></a>
                             <a href="{{ whatsapp_link($product->whatsapp_message ?? '') }}" target="_blank" class="inline-flex items-center gap-2 px-6 py-3.5 border border-[#477694] text-[#477694] rounded-full font-semibold hover:bg-[#477694] hover:text-white transition-all">{{ setting('product_whatsapp_btn', 'WhatsApp Inquiry') }} <i class="fa-brands fa-whatsapp text-base"></i></a>
                         </div>
                     </div>

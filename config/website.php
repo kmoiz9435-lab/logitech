@@ -41,6 +41,8 @@ return [
         'nav_about_label' => 'About Us',
         'nav_industries_label' => 'Industries',
         'nav_products_label' => 'Products',
+        'nav_applications_label' => 'Applications',
+        'nav_categories_label' => 'Categories',
         'nav_why_label' => 'Why Choose Us',
         'nav_contact_label' => 'Contact',
         'nav_gallery_label' => 'Gallery',

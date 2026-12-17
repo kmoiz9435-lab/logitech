@@ -15,7 +15,7 @@
 
     <section class="relative bg-[#F5F5F5] py-10 lg:py-12">
         <div class="container mx-auto px-4 sm:px-6 lg:px-16">
-            <div class="filter-chips grid grid-cols-2 gap-2 mb-6 sm:flex sm:flex-wrap">
+            <div id="categories" class="filter-chips grid grid-cols-2 gap-2 mb-6 sm:flex sm:flex-wrap">
                 <a href="{{ route('products.index') }}" class="flex items-center justify-center text-center px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm leading-tight font-semibold transition-colors {{ $selectedCategory ? 'bg-white text-[#263746] hover:bg-[#477694] hover:text-white border border-[#AEB6BB]/50' : 'bg-[#477694] text-white shadow-md' }}">{{ setting('products_all_label', 'All Products') }}</a>
                 @forelse($categories as $cat)
                     <a href="{{ route('products.index', ['category' => $cat->slug]) }}" class="flex items-center justify-center text-center px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm leading-tight font-medium transition-colors {{ $selectedCategory && $selectedCategory->id === $cat->id ? 'bg-[#477694] text-white shadow-md' : 'bg-white text-[#263746] hover:bg-[#477694] hover:text-white border border-[#AEB6BB]/50' }}">{{ $cat->name }}</a>

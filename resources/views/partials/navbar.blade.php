@@ -1,3 +1,53 @@
+@php
+    $navHomeUrl = rtrim(route('home'), '/').'/';
+    $navMenus = [
+        [
+            'label' => \setting('nav_about_label', 'About Us'),
+            'href' => $navHomeUrl.'#about',
+            'items' => [
+                ['label' => \setting('nav_home_label', 'Home'), 'href' => $navHomeUrl],
+                ['label' => \setting('nav_about_label', 'About Us'), 'href' => $navHomeUrl.'#about'],
+            ],
+        ],
+        [
+            'label' => \setting('nav_industries_label', 'Industries'),
+            'href' => $navHomeUrl.'#industries',
+            'items' => [
+                ['label' => \setting('nav_products_label', 'Products'), 'href' => route('products.index')],
+                ['label' => \setting('nav_categories_label', 'Categories'), 'href' => route('products.index').'#categories'],
+            ],
+        ],
+        [
+            'label' => \setting('nav_products_label', 'Products'),
+            'href' => route('products.index'),
+            'items' => [
+                ['label' => \setting('nav_applications_label', 'Applications'), 'href' => $navHomeUrl.'#industries'],
+            ],
+        ],
+        [
+            'label' => \setting('nav_why_label', 'Why Choose Us'),
+            'href' => $navHomeUrl.'#why-choose',
+            'items' => [
+                ['label' => \setting('nav_industries_label', 'Industries'), 'href' => $navHomeUrl.'#industries'],
+            ],
+        ],
+        [
+            'label' => \setting('nav_contact_label', 'Contact'),
+            'href' => $navHomeUrl.'#contact',
+            'items' => [
+                ['label' => \setting('nav_contact_label', 'Contact'), 'href' => $navHomeUrl.'#contact'],
+            ],
+        ],
+        [
+            'label' => \setting('nav_gallery_label', 'Gallery'),
+            'href' => $navHomeUrl.'#gallery',
+            'items' => [
+                ['label' => \setting('nav_gallery_label', 'Gallery'), 'href' => $navHomeUrl.'#gallery'],
+            ],
+        ],
+    ];
+@endphp
+
 <nav id="main-navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200/80 transition-all duration-300">
     <div class="container mx-auto px-4 sm:px-6 lg:px-16">
         <div class="flex items-center justify-between gap-2 h-20">
@@ -5,13 +55,22 @@
                 <img src="{{ media_url(setting('logo'), 'assets/images/logo.png') }}" alt="{{ setting('company_name', 'InduHeat Systems') }}" class="h-8 sm:h-12 w-auto max-w-[140px] sm:max-w-[200px] object-contain">
             </a>
 
-            <div class="hidden lg:flex flex-1 justify-center items-center gap-1 bg-white border border-gray-300/80 rounded-full px-4 py-1.5 shadow-sm mx-6">
-                <a href="{{ route('home') }}#about" class="nav-link px-3.5 py-1 rounded-full text-[#1C2C39] hover:text-[#366787] hover:bg-gray-100/70 transition font-semibold text-sm">{{ setting('nav_about_label', 'About Us') }}</a>
-                <a href="{{ route('home') }}#industries" class="nav-link px-3.5 py-1 rounded-full text-[#1C2C39] hover:text-[#366787] hover:bg-gray-100/70 transition font-semibold text-sm">{{ setting('nav_industries_label', 'Industries') }}</a>
-                <a href="{{ route('products.index') }}" class="nav-link px-3.5 py-1 rounded-full text-[#1C2C39] hover:text-[#366787] hover:bg-gray-100/70 transition font-semibold text-sm">{{ setting('nav_products_label', 'Products') }}</a>
-                <a href="{{ route('home') }}#why-choose" class="nav-link px-3.5 py-1 rounded-full text-[#1C2C39] hover:text-[#366787] hover:bg-gray-100/70 transition font-semibold text-sm">{{ setting('nav_why_label', 'Why Choose Us') }}</a>
-                <a href="{{ route('home') }}#contact" class="nav-link px-3.5 py-1 rounded-full text-[#1C2C39] hover:text-[#366787] hover:bg-gray-100/70 transition font-semibold text-sm">{{ setting('nav_contact_label', 'Contact') }}</a>
-                <a href="{{ route('home') }}#gallery" class="nav-link px-3.5 py-1 rounded-full text-[#1C2C39] hover:text-[#366787] hover:bg-gray-100/70 transition font-semibold text-sm">{{ setting('nav_gallery_label', 'Gallery') }}</a>
+            <div class="hidden lg:flex flex-1 justify-center items-center gap-0.5 xl:gap-1 bg-white border border-gray-300/80 rounded-full px-3 xl:px-4 py-1.5 shadow-sm mx-4 xl:mx-6">
+                @foreach($navMenus as $menu)
+                    <div class="relative group shrink-0">
+                        <a href="{{ $menu['href'] }}" class="nav-link inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 px-3 xl:px-3.5 py-1 rounded-full text-[#1C2C39] hover:text-[#366787] hover:bg-gray-100/70 transition font-semibold text-sm">
+                            {{ $menu['label'] }}
+                            <i class="fa-solid fa-chevron-down text-[9px] transition-transform duration-200 group-hover:rotate-180"></i>
+                        </a>
+                        <div class="absolute left-0 top-full pt-2 z-50 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200">
+                            <div class="min-w-44 whitespace-nowrap bg-white border border-gray-200 rounded-xl shadow-xl py-2">
+                                @foreach($menu['items'] as $item)
+                                    <a href="{{ $item['href'] }}" class="block px-4 py-2 text-sm font-medium text-[#1C2C39] hover:bg-[#366787]/10 hover:text-[#366787] transition-colors">{{ $item['label'] }}</a>
+                                @endforeach
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
             </div>
 
             <div class="flex items-center gap-1 sm:gap-2 shrink-0">
@@ -34,7 +93,7 @@
                 </div>
 
                 @if(filled(setting('nav_cta_label')))
-                    <a href="{{ route('home') }}#contact" class="hidden lg:inline-flex shrink-0 items-center gap-2 px-6 py-2.5 rounded-full bg-[#366787] text-white font-semibold text-sm hover:bg-[#28526e] transition-colors shadow-sm">
+                    <a href="{{ $navHomeUrl }}#contact" class="hidden lg:inline-flex shrink-0 items-center gap-2 px-6 py-2.5 rounded-full bg-[#366787] text-white font-semibold text-sm hover:bg-[#28526e] transition-colors shadow-sm">
                         {{ setting('nav_cta_label') }}
                         <i class="fa-solid fa-arrow-right text-xs"></i>
                     </a>
@@ -49,15 +108,21 @@
 
     <div id="mobile-menu" class="lg:hidden hidden bg-white border-t border-gray-200 shadow-xl max-h-[calc(100vh-5rem)] overflow-y-auto">
         <div class="container mx-auto px-6 py-4 space-y-2">
-            <a href="{{ route('home') }}" class="block py-3 px-4 text-[#1C2C39] hover:bg-[#366787]/10 hover:text-[#366787] rounded-lg transition-colors font-medium">{{ setting('nav_home_label', 'Home') }}</a>
-            <a href="{{ route('home') }}#about" class="block py-3 px-4 text-[#1C2C39] hover:bg-[#366787]/10 hover:text-[#366787] rounded-lg transition-colors font-medium">{{ setting('nav_about_label', 'About Us') }}</a>
-            <a href="{{ route('home') }}#industries" class="block py-3 px-4 text-[#1C2C39] hover:bg-[#366787]/10 hover:text-[#366787] rounded-lg transition-colors font-medium">{{ setting('nav_industries_label', 'Industries') }}</a>
-            <a href="{{ route('products.index') }}" class="block py-3 px-4 text-[#1C2C39] hover:bg-[#366787]/10 hover:text-[#366787] rounded-lg transition-colors font-medium">{{ setting('nav_products_label', 'Products') }}</a>
-            <a href="{{ route('home') }}#why-choose" class="block py-3 px-4 text-[#1C2C39] hover:bg-[#366787]/10 hover:text-[#366787] rounded-lg transition-colors font-medium">{{ setting('nav_why_label', 'Why Choose Us') }}</a>
-            <a href="{{ route('home') }}#contact" class="block py-3 px-4 text-[#1C2C39] hover:bg-[#366787]/10 hover:text-[#366787] rounded-lg transition-colors font-medium">{{ setting('nav_contact_label', 'Contact') }}</a>
-            <a href="{{ route('home') }}#gallery" class="block py-3 px-4 text-[#1C2C39] hover:bg-[#366787]/10 hover:text-[#366787] rounded-lg transition-colors font-medium">{{ setting('nav_gallery_label', 'Gallery') }}</a>
+            @foreach($navMenus as $menu)
+                <details class="group rounded-lg">
+                    <summary class="flex items-center justify-between py-3 px-4 text-[#1C2C39] hover:bg-[#366787]/10 hover:text-[#366787] rounded-lg transition-colors font-medium cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                        <span>{{ $menu['label'] }}</span>
+                        <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200 group-open:rotate-180"></i>
+                    </summary>
+                    <div class="pl-4 pr-2 pb-2 space-y-1">
+                        @foreach($menu['items'] as $item)
+                            <a href="{{ $item['href'] }}" class="block py-2 px-4 text-sm text-[#1C2C39] hover:bg-[#366787]/10 hover:text-[#366787] rounded-lg transition-colors">{{ $item['label'] }}</a>
+                        @endforeach
+                    </div>
+                </details>
+            @endforeach
             @if(filled(setting('nav_cta_label')))
-                <a href="{{ route('home') }}#contact" class="block text-center py-3 px-4 bg-[#366787] text-white font-semibold rounded-lg transition-colors shadow-sm">{{ setting('nav_cta_label') }}</a>
+                <a href="{{ $navHomeUrl }}#contact" class="block text-center py-3 px-4 bg-[#366787] text-white font-semibold rounded-lg transition-colors shadow-sm">{{ setting('nav_cta_label') }}</a>
             @endif
         </div>
     </div>
@@ -158,7 +223,17 @@
             const hash = href.substring(hashIndex);
             if (hash.length < 2) return;
 
-            const isSamePage = href.startsWith('#') || href.startsWith(window.location.origin + window.location.pathname);
+            const cleanPath = (value) => (value || '').replace(/\/+$/, '');
+            let isSamePage = href.startsWith('#');
+            if (!isSamePage) {
+                try {
+                    const linkUrl = new URL(href, window.location.href);
+                    isSamePage = linkUrl.origin === window.location.origin
+                        && cleanPath(linkUrl.pathname) === cleanPath(window.location.pathname);
+                } catch (err) {
+                    isSamePage = false;
+                }
+            }
 
             if (isSamePage) {
                 const target = document.querySelector(hash);
