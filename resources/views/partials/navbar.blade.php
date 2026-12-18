@@ -1,50 +1,19 @@
 @php
     $navHomeUrl = rtrim(route('home'), '/').'/';
     $navMenus = [
-        [
-            'label' => \setting('nav_about_label', 'About Us'),
-            'href' => $navHomeUrl.'#about',
-            'items' => [
-                ['label' => \setting('nav_home_label', 'Home'), 'href' => $navHomeUrl],
-                ['label' => \setting('nav_about_label', 'About Us'), 'href' => $navHomeUrl.'#about'],
-            ],
-        ],
-        [
-            'label' => \setting('nav_industries_label', 'Industries'),
-            'href' => $navHomeUrl.'#industries',
-            'items' => [
-                ['label' => \setting('nav_products_label', 'Products'), 'href' => route('products.index')],
-                ['label' => \setting('nav_categories_label', 'Categories'), 'href' => route('products.index').'#categories'],
-            ],
-        ],
+        ['label' => \setting('nav_home_label', 'Home'), 'href' => $navHomeUrl, 'items' => []],
         [
             'label' => \setting('nav_products_label', 'Products'),
             'href' => route('products.index'),
             'items' => [
-                ['label' => \setting('nav_applications_label', 'Applications'), 'href' => $navHomeUrl.'#industries'],
+                ['label' => \setting('nav_categories_label', 'Categories'), 'href' => route('products.index').'#categories'],
             ],
         ],
-        [
-            'label' => \setting('nav_why_label', 'Why Choose Us'),
-            'href' => $navHomeUrl.'#why-choose',
-            'items' => [
-                ['label' => \setting('nav_industries_label', 'Industries'), 'href' => $navHomeUrl.'#industries'],
-            ],
-        ],
-        [
-            'label' => \setting('nav_contact_label', 'Contact'),
-            'href' => $navHomeUrl.'#contact',
-            'items' => [
-                ['label' => \setting('nav_contact_label', 'Contact'), 'href' => $navHomeUrl.'#contact'],
-            ],
-        ],
-        [
-            'label' => \setting('nav_gallery_label', 'Gallery'),
-            'href' => $navHomeUrl.'#gallery',
-            'items' => [
-                ['label' => \setting('nav_gallery_label', 'Gallery'), 'href' => $navHomeUrl.'#gallery'],
-            ],
-        ],
+        ['label' => \setting('nav_applications_label', 'Applications'), 'href' => route('applications.index'), 'items' => []],
+        ['label' => \setting('nav_industries_label', 'Industries'), 'href' => $navHomeUrl.'#industries', 'items' => []],
+        ['label' => \setting('nav_contact_label', 'Contact'), 'href' => $navHomeUrl.'#contact', 'items' => []],
+        ['label' => \setting('nav_gallery_label', 'Gallery'), 'href' => $navHomeUrl.'#gallery', 'items' => []],
+        ['label' => \setting('nav_about_label', 'About Us'), 'href' => $navHomeUrl.'#about', 'items' => []],
     ];
 @endphp
 
@@ -60,15 +29,19 @@
                     <div class="relative group shrink-0">
                         <a href="{{ $menu['href'] }}" class="nav-link inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 px-3 xl:px-3.5 py-1 rounded-full text-[#1C2C39] hover:text-[#366787] hover:bg-gray-100/70 transition font-semibold text-sm">
                             {{ $menu['label'] }}
-                            <i class="fa-solid fa-chevron-down text-[9px] transition-transform duration-200 group-hover:rotate-180"></i>
+                            @if(!empty($menu['items']))
+                                <i class="fa-solid fa-chevron-down text-[9px] transition-transform duration-200 group-hover:rotate-180"></i>
+                            @endif
                         </a>
-                        <div class="absolute left-0 top-full pt-2 z-50 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200">
-                            <div class="min-w-44 whitespace-nowrap bg-white border border-gray-200 rounded-xl shadow-xl py-2">
-                                @foreach($menu['items'] as $item)
-                                    <a href="{{ $item['href'] }}" class="block px-4 py-2 text-sm font-medium text-[#1C2C39] hover:bg-[#366787]/10 hover:text-[#366787] transition-colors">{{ $item['label'] }}</a>
-                                @endforeach
+                        @if(!empty($menu['items']))
+                            <div class="absolute left-0 top-full pt-2 z-50 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200">
+                                <div class="min-w-44 whitespace-nowrap bg-white border border-gray-200 rounded-xl shadow-xl py-2">
+                                    @foreach($menu['items'] as $item)
+                                        <a href="{{ $item['href'] }}" class="block px-4 py-2 text-sm font-medium text-[#1C2C39] hover:bg-[#366787]/10 hover:text-[#366787] transition-colors">{{ $item['label'] }}</a>
+                                    @endforeach
+                                </div>
                             </div>
-                        </div>
+                        @endif
                     </div>
                 @endforeach
             </div>
@@ -109,17 +82,21 @@
     <div id="mobile-menu" class="lg:hidden hidden bg-white border-t border-gray-200 shadow-xl max-h-[calc(100vh-5rem)] overflow-y-auto">
         <div class="container mx-auto px-6 py-4 space-y-2">
             @foreach($navMenus as $menu)
-                <details class="group rounded-lg">
-                    <summary class="flex items-center justify-between py-3 px-4 text-[#1C2C39] hover:bg-[#366787]/10 hover:text-[#366787] rounded-lg transition-colors font-medium cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-                        <span>{{ $menu['label'] }}</span>
-                        <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200 group-open:rotate-180"></i>
-                    </summary>
-                    <div class="pl-4 pr-2 pb-2 space-y-1">
-                        @foreach($menu['items'] as $item)
-                            <a href="{{ $item['href'] }}" class="block py-2 px-4 text-sm text-[#1C2C39] hover:bg-[#366787]/10 hover:text-[#366787] rounded-lg transition-colors">{{ $item['label'] }}</a>
-                        @endforeach
-                    </div>
-                </details>
+                @if(!empty($menu['items']))
+                    <details class="group rounded-lg">
+                        <summary class="flex items-center justify-between py-3 px-4 text-[#1C2C39] hover:bg-[#366787]/10 hover:text-[#366787] rounded-lg transition-colors font-medium cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                            <span>{{ $menu['label'] }}</span>
+                            <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200 group-open:rotate-180"></i>
+                        </summary>
+                        <div class="pl-4 pr-2 pb-2 space-y-1">
+                            @foreach($menu['items'] as $item)
+                                <a href="{{ $item['href'] }}" class="block py-2 px-4 text-sm text-[#1C2C39] hover:bg-[#366787]/10 hover:text-[#366787] rounded-lg transition-colors">{{ $item['label'] }}</a>
+                            @endforeach
+                        </div>
+                    </details>
+                @else
+                    <a href="{{ $menu['href'] }}" class="block py-3 px-4 text-[#1C2C39] hover:bg-[#366787]/10 hover:text-[#366787] rounded-lg transition-colors font-medium">{{ $menu['label'] }}</a>
+                @endif
             @endforeach
             @if(filled(setting('nav_cta_label')))
                 <a href="{{ $navHomeUrl }}#contact" class="block text-center py-3 px-4 bg-[#366787] text-white font-semibold rounded-lg transition-colors shadow-sm">{{ setting('nav_cta_label') }}</a>

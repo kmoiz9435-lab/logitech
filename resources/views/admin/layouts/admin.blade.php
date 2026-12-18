@@ -427,6 +427,12 @@
                     <span class="sidebar-tooltip">Categories</span>
                 </a>
 
+                <a href="{{ route('admin.applications.index') }}" class="nav-item group flex items-center px-4 py-3 text-[#F4F6F8]/80 hover:text-white rounded-lg transition-all mb-1 {{ request()->routeIs('admin.applications.*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-fire group-hover:text-[#D6A84B]"></i>
+                    <span class="sidebar-text ml-3 font-medium">Applications</span>
+                    <span class="sidebar-tooltip">Applications</span>
+                </a>
+
                 <a href="{{ route('admin.industries.index') }}" class="nav-item group flex items-center px-4 py-3 text-[#F4F6F8]/80 hover:text-white rounded-lg transition-all mb-1 {{ request()->routeIs('admin.industries.*') ? 'active' : '' }}">
                     <i class="fa-solid fa-industry group-hover:text-[#D6A84B]"></i>
                     <span class="sidebar-text ml-3 font-medium">Industries</span>

@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\WebsiteContentController;
 use App\Http\Controllers\Admin\InquiryController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\WhyChooseController;
+use App\Http\Controllers\Admin\ApplicationController;
 use Illuminate\Support\Facades\Route;
 
 /* =========================================================
@@ -19,6 +20,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', \App\Http\Controllers\HomeController::class)->name('home');
 Route::get('/products', [\App\Http\Controllers\ProductController::class, 'index'])->name('products.index');
 Route::get('/products/{product:slug}', [\App\Http\Controllers\ProductController::class, 'show'])->name('products.show');
+Route::get('/application', [\App\Http\Controllers\ApplicationController::class, 'index'])->name('applications.index');
+Route::get('/application/{application:slug}', [\App\Http\Controllers\ApplicationController::class, 'show'])->name('applications.show');
 Route::post('/inquiry', [\App\Http\Controllers\InquiryController::class, 'store'])->name('inquiry.store');
 Route::get('/sitemap.xml', \App\Http\Controllers\SitemapController::class)->name('sitemap');
 Route::get('/login', fn () => redirect()->route('admin.login'))->name('login');
@@ -51,6 +54,9 @@ Route::prefix('admin')
 
         // Categories
         Route::resource('categories', ProductCategoryController::class)->names('categories');
+
+        // Applications
+        Route::resource('applications', ApplicationController::class)->names('applications');
 
         // Industries
         Route::resource('industries', IndustryController::class)->names('industries');

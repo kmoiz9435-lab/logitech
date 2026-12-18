@@ -143,6 +143,7 @@ class ImageService
             ['product_images', 'image'],
             ['product_categories', 'image'],
             ['industries', 'image'],
+            ['applications', 'image'],
             ['gallery_images', 'image'],
             ['website_sections', 'image'],
         ];

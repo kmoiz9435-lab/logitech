@@ -104,6 +104,17 @@ return [
         'product_related_heading' => 'Related Machinery',
         'product_related_empty' => 'No related machinery found.',
         'product_breadcrumb_label' => 'Products',
+
+        /* Applications pages */
+        'applications_empty_label' => 'No applications yet.',
+        'applications_meta_title' => 'Applications | InduHeat Systems',
+        'applications_meta_description' => 'Explore the industrial applications of our induction heating and melting systems.',
+        'application_overview_heading' => 'Overview',
+        'application_related_products_heading' => 'Related Products',
+        'application_related_apps_heading' => 'Other Applications',
+        'application_related_empty' => 'No related products selected yet.',
+        'application_view_all_label' => 'View All',
+        'application_back_label' => 'All Applications',
     ],
 
     'sections' => [
@@ -125,6 +136,13 @@ return [
             'eyebrow' => 'Our Machinery',
             'heading' => 'Induction Heating Machines Built for Performance',
             'sub_heading' => 'Explore our range of precision induction systems — engineered for repeatable results, low energy consumption and long service life.',
+            'content' => '',
+            'image' => '',
+        ],
+        'applications' => [
+            'eyebrow' => 'Applications',
+            'heading' => 'Applications',
+            'sub_heading' => 'Discover how our induction heating and melting systems are used across industrial processes.',
             'content' => '',
             'image' => '',
         ],
