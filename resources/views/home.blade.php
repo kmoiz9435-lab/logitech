@@ -53,7 +53,7 @@
         })->unique('src')->values();
 
         // Auto-change interval in milliseconds (default 3 seconds).
-        $heroSlideInterval = max(1500, (int) \setting('hero_slide_interval', 3000));
+        $heroSlideInterval = max(1500, (int) \setting('hero_slide_interval', 5000));
     @endphp
     <section id="home" class="hero-slider relative min-h-[85vh] lg:min-h-[88vh] flex items-center overflow-hidden bg-white">
         {{-- Right background image slideshow --}}
@@ -68,7 +68,7 @@
             <div class="hero-veil-b absolute inset-y-0 left-0 w-full md:w-3/5 bg-gradient-to-r from-white/90 via-white/80 to-transparent backdrop-blur-[3px] z-10 pointer-events-none"></div>
         </div>
 
-        <div class="relative z-20 container mx-auto px-6 lg:px-16 pt-24 lg:pt-28 pb-24 lg:pb-32">
+        <div class="hero-inner relative z-20 container mx-auto px-6 lg:px-16 pt-24 lg:pt-28 pb-24 lg:pb-32">
             <div class="max-w-2xl lg:max-w-3xl">
                 @foreach($heroSlides as $index => $slide)
                     <div class="hero-content {{ $index === 0 ? 'is-active' : '' }}" data-slide-content="{{ $index }}" aria-hidden="{{ $index === 0 ? 'false' : 'true' }}">
@@ -111,24 +111,24 @@
 
         @if($heroSlides->count() > 1)
             {{-- Slideshow Controls --}}
-            <div class="hero-slider-controls absolute bottom-6 right-6 lg:bottom-8 lg:right-16 z-30 flex items-center gap-3 sm:gap-4">
-                <button type="button" class="hero-prev w-10 h-10 rounded-full bg-white/85 hover:bg-white text-[#263746] shadow-md backdrop-blur flex items-center justify-center transition-colors" aria-label="Previous slide">
-                    <i class="fa-solid fa-chevron-left text-xs"></i>
+            <div class="hero-slider-controls absolute bottom-6 right-6 lg:bottom-32 lg:right-16 z-30 flex items-center gap-3 sm:gap-4">
+                <button type="button" class="hero-prev w-10 h-10 flex items-center justify-center text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.55)] hover:text-[#dce8f2] transition-colors" aria-label="Previous slide">
+                    <i class="fa-solid fa-chevron-left text-2xl"></i>
                 </button>
                 <div class="hero-dots flex items-center gap-2">
                     @foreach($heroSlides as $index => $slide)
                         <button type="button" class="hero-dot h-2.5 rounded-full {{ $index === 0 ? 'is-active' : '' }}" data-slide-to="{{ $index }}" aria-label="Go to slide {{ $index + 1 }}" aria-current="{{ $index === 0 ? 'true' : 'false' }}"></button>
                     @endforeach
                 </div>
-                <button type="button" class="hero-next w-10 h-10 rounded-full bg-white/85 hover:bg-white text-[#263746] shadow-md backdrop-blur flex items-center justify-center transition-colors" aria-label="Next slide">
-                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                <button type="button" class="hero-next w-10 h-10 flex items-center justify-center text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.55)] hover:text-[#dce8f2] transition-colors" aria-label="Next slide">
+                    <i class="fa-solid fa-chevron-right text-2xl"></i>
                 </button>
             </div>
         @endif
 
         {{-- Bottom Swoosh Wave matching mockup --}}
         <div class="absolute bottom-0 left-0 right-0 z-20 pointer-events-none overflow-hidden leading-none">
-            <svg class="w-full h-12 sm:h-20 lg:h-28" viewBox="0 0 1440 100" fill="none" preserveAspectRatio="none">
+            <svg class="hero-wave w-full h-12 sm:h-20 lg:h-28" viewBox="0 0 1440 100" fill="none" preserveAspectRatio="none">
                 <!-- Soft lighter curve layer -->
                 <path d="M0,45 C360,95 820,15 1440,65 L1440,100 L0,100 Z" fill="#DCE6EE" opacity="0.65"></path>
                 <!-- Main wave swoosh layer -->
@@ -222,7 +222,7 @@
     {{-- Products Section --}}
     <section id="products" class="relative bg-[#F5F5F5] py-12 lg:py-16">
         <div class="container mx-auto px-4 sm:px-6 lg:px-16">
-            <div class="text-center max-w-3xl mx-auto mb-8">
+            <div class="products-intro text-center max-w-3xl mx-auto mb-8">
                 <span class="inline-flex items-center gap-2 text-[#477694] text-[11px] font-bold uppercase tracking-[0.22em] mb-4"><span class="h-px w-6 accent-line"></span>{{ \section_value('products', 'eyebrow', 'Our Machinery') }}</span>
                 <h2 class="text-[#263746] text-3xl md:text-[2.6rem] font-extrabold leading-[1.1] tracking-tight mb-5">{{ \section_value('products', 'heading', 'Induction Heating Machines Built for Performance') }}</h2>
                 <p class="text-[#64748B] text-base md:text-lg leading-relaxed">{{ \section_value('products', 'sub_heading', 'Explore our range of precision induction systems — engineered for repeatable results, low energy consumption and long service life.') }}</p>
