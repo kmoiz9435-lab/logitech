@@ -29,10 +29,11 @@
                 <h3 class="text-sm font-bold uppercase tracking-[0.18em] text-white mb-3">{{ setting('footer_quick_links_heading', 'Quick Links') }}</h3>
                 <ul class="space-y-2 text-sm">
                     <li><a href="{{ route('home') }}" class="text-[#F5F5F5]/70 hover:text-white transition-colors">{{ setting('nav_home_label', 'Home') }}</a></li>
-                    <li><a href="{{ $footerHomeUrl }}#about" class="text-[#F5F5F5]/70 hover:text-white transition-colors">{{ setting('nav_about_label', 'About Us') }}</a></li>
-                    <li><a href="{{ $footerHomeUrl }}#industries" class="text-[#F5F5F5]/70 hover:text-white transition-colors">{{ setting('nav_industries_label', 'Industries') }}</a></li>
-                    <li><a href="{{ $footerHomeUrl }}#why-choose" class="text-[#F5F5F5]/70 hover:text-white transition-colors">{{ setting('nav_why_label', 'Why Choose Us') }}</a></li>
-                    <li><a href="{{ $footerHomeUrl }}#gallery" class="text-[#F5F5F5]/70 hover:text-white transition-colors">{{ setting('nav_gallery_label', 'Gallery') }}</a></li>
+                    <li><a href="{{ route('about') }}" class="text-[#F5F5F5]/70 hover:text-white transition-colors">{{ setting('nav_about_label', 'About Us') }}</a></li>
+                    <li><a href="{{ route('why-choose') }}" class="text-[#F5F5F5]/70 hover:text-white transition-colors">{{ setting('nav_why_label', 'Why Choose Us') }}</a></li>
+                    <li><a href="{{ route('industries.index') }}" class="text-[#F5F5F5]/70 hover:text-white transition-colors">{{ setting('nav_industries_label', 'Industries') }}</a></li>
+                    <li><a href="{{ route('applications.index') }}" class="text-[#F5F5F5]/70 hover:text-white transition-colors">{{ setting('nav_applications_label', 'Applications') }}</a></li>
+                    <li><a href="{{ route('gallery.index') }}" class="text-[#F5F5F5]/70 hover:text-white transition-colors">{{ setting('nav_gallery_label', 'Gallery') }}</a></li>
                     <li><a href="{{ $footerHomeUrl }}#contact" class="text-[#F5F5F5]/70 hover:text-white transition-colors">{{ setting('nav_contact_label', 'Contact') }}</a></li>
                 </ul>
             </div>

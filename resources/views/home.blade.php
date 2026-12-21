@@ -68,7 +68,7 @@
                     <a href="#products" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#366787] hover:bg-[#28526e] text-white rounded-full font-bold text-sm shadow-md hover:-translate-y-0.5 transition-all">
                         {{ \setting('hero_primary_btn', 'Explore Our Products') }} <i class="fa-solid fa-arrow-right text-xs"></i>
                     </a>
-                    <a href="#contact" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white border border-[#101D2D] text-[#101D2D] hover:bg-gray-50 rounded-full font-semibold text-sm shadow-sm hover:-translate-y-0.5 transition-all">
+                    <a href="#quote" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white border border-[#101D2D] text-[#101D2D] hover:bg-gray-50 rounded-full font-semibold text-sm shadow-sm hover:-translate-y-0.5 transition-all">
                         {{ \setting('hero_secondary_btn', 'Request a Quote') }} <i class="fa-regular fa-paper-plane text-xs"></i>
                     </a>
                 </div>
@@ -173,45 +173,6 @@
             </script>
         @endpush
     @endif
-
-    {{-- About Us --}}
-    <section id="about" class="relative bg-[#FFFFFF] pt-8 pb-12 lg:py-16">
-        <div class="container mx-auto px-6 lg:px-16">
-            <div class="grid lg:grid-cols-2 gap-8 lg:gap-10 items-center">
-                <div>
-                    <span class="inline-flex items-center gap-2 text-[#477694] text-[11px] font-bold uppercase tracking-[0.22em] mb-4"><span class="h-px w-6 accent-line"></span>{{ \section_value('about', 'eyebrow', 'About InduHeat') }}</span>
-                    <h2 class="text-[#263746] text-3xl md:text-[2.6rem] font-extrabold leading-[1.1] tracking-tight mb-4">{{ \section_value('about', 'heading', 'Engineering the Future of Industrial Heating') }}</h2>
-                    <p id="about-description" class="read-more-content is-collapsed text-[#475569] text-base md:text-lg leading-[1.7] mb-2 whitespace-pre-line">{{ Str::of(\section_value('about', 'content'))->replace("\n", "\n\n") }}</p>
-                    <button type="button" class="read-more-toggle mb-3 inline-flex items-center gap-1.5 text-[#477694] text-sm font-semibold hover:text-[#263746] transition-colors lg:hidden" aria-expanded="false" aria-controls="about-description">
-                        <span>Read More</span>
-                        <i class="fa-solid fa-chevron-down text-[10px]"></i>
-                    </button>
-                    @php
-                        $aboutPoints = array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', (string) \setting('about_points'))));
-                    @endphp
-                    @if(count($aboutPoints))
-                        <ul class="space-y-2.5 mb-4 mt-4">
-                            @foreach($aboutPoints as $point)
-                                <li class="flex items-start gap-3 text-sm text-[#334155]">
-                                    <i class="fa-solid fa-circle-check text-[#477694] text-sm mt-0.5 shrink-0"></i>
-                                    <span>{{ $point }}</span>
-                                </li>
-                            @endforeach
-                        </ul>
-                    @endif
-                    <a href="#contact" class="inline-flex items-center gap-2 text-[#477694] font-semibold hover:text-[#263746] transition-colors mt-2">{{ \setting('about_learn_more', 'Learn More') }} <i class="fa-solid fa-arrow-right-long text-xs"></i></a>
-                </div>
-                <div class="relative">
-                    <img src="{{ \media_url(\section_value('about', 'image'), 'uploads/seed/about-machine.jpg') }}" alt="Induction heating machinery engineering" class="w-full rounded-2xl shadow-xl border border-[#AEB6BB]/30" loading="lazy">
-                    <div class="absolute -bottom-5 -left-5 bg-[#263746] rounded-xl px-6 py-5 shadow-2xl max-w-xs border border-[#AEB6BB]/25">
-                        <div class="text-3xl font-extrabold text-white mb-1">{{ \setting('about_stat_value', '20+') }}</div>
-                        <div class="text-sm text-[#F5F5F5]/80">{{ \setting('about_stat_label', 'Years of Industrial Heating Expertise') }}</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     {{-- Products Section --}}
     <section id="products" class="relative bg-[#F5F5F5] py-12 lg:py-16">
         <div class="container mx-auto px-4 sm:px-6 lg:px-16">
@@ -293,103 +254,81 @@
         </div>
     </section>
 
-    {{-- Industries Section --}}
-    <section id="industries" class="relative bg-[#FFFFFF] py-12 lg:py-16">
+    {{-- Applications Section --}}
+    <section id="applications" class="relative bg-[#FFFFFF] py-12 lg:py-16">
         <div class="container mx-auto px-4 sm:px-6 lg:px-16">
-            <div class="max-w-2xl mb-8">
-                <span class="block text-[11px] font-bold uppercase tracking-[0.22em] text-[#E8832A] mb-3">{{ \section_value('industries', 'eyebrow', 'Application') }}</span>
-                <h2 class="text-[#101D2D] text-3xl md:text-[2.4rem] font-extrabold leading-[1.12] tracking-tight mb-4">{{ \section_value('industries', 'heading', 'Our products are suitable for different industry needs') }}</h2>
-                <p class="text-[#64748B] text-sm md:text-base leading-[1.8]">{{ \section_value('industries', 'sub_heading', 'Provides overall plant design for steel smelting, rolling, casting, forging, and heat treatment, as well as solutions for the recycling of scrap metal such as steel, copper, and aluminum.') }}</p>
+            <div class="text-center max-w-3xl mx-auto mb-8">
+                <span class="inline-flex items-center gap-2 text-[#477694] text-[11px] font-bold uppercase tracking-[0.22em] mb-4"><span class="h-px w-6 accent-line"></span>{{ \section_value('applications', 'eyebrow', 'Applications') }}</span>
+                <h2 class="text-[#263746] text-3xl md:text-[2.6rem] font-extrabold leading-[1.05] tracking-tight mb-5">{{ \section_value('applications', 'heading', 'Applications') }}</h2>
+                <p class="text-[#64748B] text-base md:text-lg leading-relaxed">{{ \section_value('applications', 'sub_heading', 'Discover how our induction heating and melting systems are used across industrial processes.') }}</p>
             </div>
-            @php
-                $industryFallbacks = [
-                    'uploads/seed/product-heat-treatment.jpg',
-                    'uploads/seed/product-80kw.jpg',
-                    'uploads/seed/product-50kw.jpg',
-                    'uploads/seed/gallery-3.jpg',
-                    'uploads/seed/gallery-5.jpg',
-                    'uploads/seed/hero-induction.jpg',
-                ];
-            @endphp
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
-                @forelse($industries->take(6) as $industry)
-                    <a href="{{ rtrim(route('home'), '/') }}/#contact" class="group relative block overflow-hidden rounded-2xl shadow-sm hover:shadow-xl border border-[#AEB6BB]/30 transition-shadow">
-                        <img src="{{ \media_url($industry->image, $industryFallbacks[$loop->index % count($industryFallbacks)]) }}" alt="{{ $industry->title }}" class="w-full h-64 sm:h-72 lg:h-80 object-cover group-hover:scale-[1.04] transition-transform duration-700" loading="lazy">
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#101D2D]/40 via-transparent to-transparent pointer-events-none"></div>
-                        <div class="absolute left-4 right-4 bottom-4 sm:left-5 sm:bottom-5 sm:right-auto sm:max-w-[80%] bg-white/95 backdrop-blur-sm rounded-md shadow-lg px-5 py-4">
-                            <span class="block text-[10px] font-bold uppercase tracking-wider text-[#477694] mb-1">{{ \setting('company_name', 'InduHeat Systems') }}</span>
-                            <span class="flex items-center gap-2 text-base sm:text-lg font-extrabold text-[#101D2D] leading-snug">
-                                {{ $industry->title }}
-                                <i class="fa-solid fa-arrow-right text-xs text-[#477694] shrink-0 group-hover:translate-x-1 transition-transform"></i>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
+                @forelse($applications as $application)
+                    <a href="{{ route('applications.show', $application) }}" class="group bg-white rounded-xl sm:rounded-2xl overflow-hidden border border-[#AEB6BB]/40 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                        <div class="relative overflow-hidden bg-[#263746] aspect-[4/3]">
+                            @if($application->image)
+                                <img src="{{ $application->image_url }}" alt="{{ $application->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                            @else
+                                <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#263746] to-[#477694]">
+                                    <i class="fa-solid fa-fire text-6xl text-white/25"></i>
+                                </div>
+                            @endif
+                            <span class="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-[#477694] text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg">
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
                             </span>
                         </div>
-                    </a>
-                @empty
-                    <div class="col-span-1 md:col-span-2 text-center text-[#64748B] py-12">{{ \setting('industries_empty_label', 'Industries coming soon.') }}</div>
-                @endforelse
-            </div>
-        </div>
-    </section>
-
-    {{-- Why Choose Us --}}
-    <section id="why-choose" class="relative bg-[#F5F5F5] py-12 lg:py-16">
-        <div class="container mx-auto px-6 lg:px-16">
-            <div class="text-center max-w-3xl mx-auto mb-8">
-                <span class="inline-flex items-center gap-2 text-[#477694] text-[11px] font-bold uppercase tracking-[0.22em] mb-4"><span class="h-px w-6 accent-line"></span>{{ \section_value('why_choose', 'eyebrow', 'Why Choose Us') }}</span>
-                <h2 class="text-[#263746] text-3xl md:text-[2.6rem] font-extrabold leading-[1.05] tracking-tight mb-5">{{ \section_value('why_choose', 'heading', 'Engineered Advantage, Proven in Production') }}</h2>
-                <p class="text-[#64748B] text-base md:text-lg leading-relaxed">{{ \section_value('why_choose', 'sub_heading', 'We combine advanced power electronics with practical engineering to deliver induction heating systems that keep your operation productive.') }}</p>
-            </div>
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-                @forelse($whyChoose as $item)
-                    <div class="bg-[#FFFFFF] rounded-2xl border border-[#AEB6BB]/40 p-8 hover:border-[#477694] transition-all hover:-translate-y-1 shadow-sm hover:shadow-md">
-                        <div class="w-14 h-14 rounded-xl bg-[#477694]/10 flex items-center justify-center mb-5 text-[#477694] text-xl">
-                            <i class="fa-solid fa-{{ $item->icon ?? 'check-circle' }}"></i>
+                        <div class="p-4 sm:p-6 flex flex-col flex-grow">
+                            <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#477694] mb-1.5">{{ \setting('company_name', 'InduHeat Systems') }}</span>
+                            <h3 class="text-base sm:text-xl font-extrabold text-[#263746] leading-snug group-hover:text-[#477694] transition-colors">{{ $application->title }}</h3>
+                            @if($application->short_description)
+                                <p class="text-[#64748B] text-xs sm:text-sm leading-relaxed mt-2 line-clamp-2">{{ $application->short_description }}</p>
+                            @endif
                         </div>
-                        <h3 class="text-xl font-extrabold mb-3 tracking-tight text-[#263746]">{{ $item->title }}</h3>
-                        <p class="text-[#64748B] text-sm leading-relaxed">{{ $item->description }}</p>
-                    </div>
-                @empty
-                    <div class="col-span-3 text-center text-[#64748B] py-12">{{ \setting('why_empty_label', 'Why Choose Us content coming soon.') }}</div>
-                @endforelse
-            </div>
-        </div>
-    </section>
-
-    {{-- Gallery --}}
-    <section id="gallery" class="relative bg-[#FFFFFF] py-12 lg:py-16">
-        <div class="container mx-auto px-6 lg:px-16">
-            <div class="text-center max-w-3xl mx-auto mb-8">
-                <span class="inline-flex items-center gap-2 text-[#477694] text-[11px] font-bold uppercase tracking-[0.22em] mb-4"><span class="h-px w-6 accent-line"></span>{{ \section_value('gallery', 'eyebrow', 'Machinery Gallery') }}</span>
-                <h2 class="text-[#263746] text-3xl md:text-[2.6rem] font-extrabold leading-[1.05] tracking-tight mb-5">{{ \section_value('gallery', 'heading', 'Inside Our Engineering & Production') }}</h2>
-                <p class="text-[#64748B] text-base md:text-lg leading-relaxed">{{ \section_value('gallery', 'sub_heading', 'A closer look at the machines, applications and precision work behind every InduHeat system.') }}</p>
-            </div>
-            <div class="grid md:grid-cols-4 gap-4">
-                @forelse($gallery as $image)
-                    <a href="{{ $image->image_url }}" class="group relative overflow-hidden rounded-2xl aspect-[4/3] block shadow-sm hover:shadow-xl border border-[#AEB6BB]/40 transition-shadow" data-lightbox="gallery">
-                        <img src="{{ $image->image_url }}" alt="{{ $image->title ?? 'Industrial machinery' }}" class="w-full h-full object-cover group-hover:scale-[1.05] transition-transform duration-700" loading="lazy">
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#263746]/70 via-transparent to-transparent"></div>
                     </a>
                 @empty
-                    <div class="col-span-4 text-center text-[#64748B] py-12">{{ \setting('gallery_empty_label', 'Gallery images coming soon.') }}</div>
+                    <div class="col-span-full text-center text-[#64748B] py-16">
+                        <i class="fa-solid fa-fire text-5xl mb-4 block text-[#AEB6BB]"></i>
+                        {{ \setting('applications_empty_label', 'No applications yet.') }}
+                    </div>
                 @endforelse
+            </div>
+
+            <div class="text-center mt-8">
+                <a href="{{ route('applications.index') }}" class="inline-flex items-center gap-2 px-7 py-3.5 bg-white border border-[#477694] text-[#477694] rounded-full font-semibold hover:bg-[#477694] hover:text-white transition-all shadow-sm">{{ \setting('applications_view_all_label', 'View All Applications') }} <i class="fa-solid fa-arrow-right-long text-sm"></i></a>
             </div>
         </div>
     </section>
 
-    {{-- CTA Section --}}
-    <section class="relative overflow-hidden">
-        <img src="{{ \media_url(\section_value('cta', 'image'), 'uploads/seed/cta-welding.jpg') }}" alt="Industrial heating production" class="absolute inset-0 w-full h-full object-cover opacity-30" loading="lazy">
-        <div class="absolute inset-0 bg-gradient-to-r from-[#263746] via-[#263746]/95 to-[#477694]/90"></div>
-        <div class="relative container mx-auto px-6 lg:px-16 py-12 lg:py-16 text-center">
-            <span class="inline-flex items-center gap-2 text-[#AEB6BB] text-[11px] font-bold uppercase tracking-[0.22em] mb-4"><span class="h-px w-6 accent-line"></span>{{ \section_value('cta', 'eyebrow', 'Start a Conversation') }}</span>
-            <h2 class="text-white text-3xl md:text-[2.8rem] font-extrabold leading-[1.1] mb-6 tracking-tight">{{ \section_value('cta', 'heading', 'Looking for the Right Induction Heating Solution?') }}</h2>
-            <p class="text-[#F5F5F5]/85 text-base md:text-lg mb-8 max-w-2xl mx-auto leading-relaxed">{{ \section_value('cta', 'content', 'Contact our team to discuss your industrial heating requirements. We will help you specify the right machine, coil and process parameters for your application.') }}</p>
-            <a href="#contact" class="inline-flex items-center gap-2 px-8 py-4 bg-[#477694] text-white rounded-full font-extrabold hover:bg-[#38607a] transition-all shadow-[0_8px_30px_rgba(71,118,148,0.35)]">{{ \setting('cta_btn_label', 'Request a Quote') }} <i class="fa-solid fa-arrow-right-long"></i></a>
-        </div>
-    </section>
+    {{-- Our Clients --}}
+    <section id="clients" class="relative bg-[#F5F5F5] py-12 lg:py-16">
+            <div class="container mx-auto px-6 lg:px-16">
+                <div class="text-center max-w-3xl mx-auto mb-8">
+                    <span class="inline-flex items-center gap-2 text-[#477694] text-[11px] font-bold uppercase tracking-[0.22em] mb-4"><span class="h-px w-6 accent-line"></span>{{ \section_value('clients', 'eyebrow', 'Trusted By') }}</span>
+                    <h2 class="text-[#263746] text-3xl md:text-[2.6rem] font-extrabold leading-[1.05] tracking-tight mb-5">{{ \section_value('clients', 'heading', 'Our Clients') }}</h2>
+                    <p class="text-[#64748B] text-base md:text-lg leading-relaxed">{{ \section_value('clients', 'sub_heading', 'Companies that trust our induction heating systems in their production lines.') }}</p>
+                </div>
+                @if($clients->count())
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+                        @foreach($clients as $client)
+                            @php $clientTag = $client->website_url ? 'a' : 'div'; @endphp
+                            <{{ $clientTag }} @if($client->website_url) href="{{ $client->website_url }}" target="_blank" rel="noopener noreferrer" @endif class="group bg-white rounded-xl border border-[#AEB6BB]/40 h-28 sm:h-32 flex items-center justify-center p-3 sm:p-4 shadow-sm hover:shadow-md hover:border-[#477694] transition-all">
+                                @if($client->logo)
+                                    <img src="{{ $client->logo_url }}" alt="{{ $client->name }}" class="max-h-16 sm:max-h-20 max-w-full object-contain transition-transform duration-300 group-hover:scale-105" loading="lazy">
+                                @else
+                                    <span class="text-center text-sm sm:text-base font-extrabold text-[#263746] group-hover:text-[#477694] transition-colors">{{ $client->name }}</span>
+                                @endif
+                            </{{ $clientTag }}>
+                        @endforeach
+                    </div>
+                @else
+                    <p class="text-center text-[#64748B] py-4">{{ \setting('clients_empty_label', 'Client logos coming soon.') }}</p>
+                @endif
+            </div>
+        </section>
 
-    {{-- Contact Section --}}
-    <section id="contact" class="relative bg-[#F5F5F5] py-12 lg:py-16">
+    {{-- Contact Us --}}
+    <section id="contact" class="relative bg-[#FFFFFF] py-12 lg:py-16">
         <div class="container mx-auto px-4 sm:px-6 lg:px-16">
             @php
                 $socials = [
@@ -400,90 +339,104 @@
                     'social_youtube' => ['icon' => 'fa-youtube', 'label' => 'YouTube'],
                 ];
                 $activeSocials = array_filter($socials, fn ($item, $key) => filled(\setting($key)), ARRAY_FILTER_USE_BOTH);
-                $contactProducts = $products->take(6);
             @endphp
 
-            <div class="max-w-xl mx-auto bg-white border border-[#DDE3E8] rounded-2xl shadow-sm overflow-hidden">
-                {{-- Contact strip --}}
-                <div class="grid grid-cols-2 gap-x-4 gap-y-5 p-5 sm:p-6 bg-[#F8FAFB]">
-                    <div class="flex items-start gap-3 min-w-0">
-                        <i class="fa-regular fa-envelope text-lg text-[#477694] mt-0.5 shrink-0"></i>
-                        <div class="min-w-0">
-                            <div class="text-[11px] font-semibold text-[#64748B]">{{ \setting('contact_email_info_label', 'Email') }}</div>
-                            <a href="{{ \mail_link(\setting('email')) }}" class="text-sm font-bold text-[#101D2D] hover:text-[#477694] transition-colors break-all">{{ \setting('email', 'info@induheat.com') }}</a>
+            <div class="text-center max-w-3xl mx-auto mb-8">
+                <span class="inline-flex items-center gap-2 text-[#477694] text-[11px] font-bold uppercase tracking-[0.22em] mb-4"><span class="h-px w-6 accent-line"></span>{{ \section_value('contact', 'eyebrow', 'Contact Us') }}</span>
+                <h2 class="text-[#263746] text-3xl md:text-[2.6rem] font-extrabold leading-[1.05] tracking-tight mb-5">{{ \section_value('contact', 'heading', "Let's Talk About Your Heating Application") }}</h2>
+                <p class="text-[#64748B] text-base md:text-lg leading-relaxed">{{ \section_value('contact', 'sub_heading', 'Share your process, material and production targets. Our engineers will respond with the right solution.') }}</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+                <div class="space-y-4">
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="bg-[#F8FAFB] border border-[#DDE3E8] rounded-2xl p-5 flex items-start gap-3 min-w-0">
+                            <span class="w-10 h-10 rounded-full bg-[#477694]/10 flex items-center justify-center text-[#477694] shrink-0"><i class="fa-regular fa-envelope"></i></span>
+                            <div class="min-w-0">
+                                <div class="text-[11px] font-semibold text-[#64748B]">{{ \setting('contact_email_info_label', 'Email') }}</div>
+                                <a href="{{ \mail_link(\setting('email')) }}" class="text-sm font-bold text-[#101D2D] hover:text-[#477694] transition-colors break-all">{{ \setting('email', 'info@induheat.com') }}</a>
+                            </div>
+                        </div>
+                        <div class="bg-[#F8FAFB] border border-[#DDE3E8] rounded-2xl p-5 flex items-start gap-3 min-w-0">
+                            <span class="w-10 h-10 rounded-full bg-[#477694]/10 flex items-center justify-center text-[#477694] shrink-0"><i class="fa-solid fa-phone"></i></span>
+                            <div class="min-w-0">
+                                <div class="text-[11px] font-semibold text-[#64748B]">{{ \setting('contact_phone_info_label', 'Phone') }}</div>
+                                <a href="{{ \tel_link(\setting('phone')) }}" class="block text-sm font-bold text-[#101D2D] hover:text-[#477694] transition-colors">{{ \setting('phone', '+92 300 123 4567') }}</a>
+                                @if(filled(\setting('phone_secondary')))
+                                    <a href="{{ \tel_link(\setting('phone_secondary')) }}" class="block text-sm font-bold text-[#101D2D] hover:text-[#477694] transition-colors">{{ \setting('phone_secondary') }}</a>
+                                @endif
+                            </div>
+                        </div>
+                        <div class="bg-[#F8FAFB] border border-[#DDE3E8] rounded-2xl p-5 flex items-start gap-3 min-w-0">
+                            <span class="w-10 h-10 rounded-full bg-[#477694]/10 flex items-center justify-center text-[#477694] shrink-0"><i class="fa-brands fa-whatsapp"></i></span>
+                            <div class="min-w-0">
+                                <div class="text-[11px] font-semibold text-[#64748B]">{{ \setting('contact_whatsapp_info_label', 'WhatsApp') }}</div>
+                                <a href="{{ \whatsapp_link(\setting('whatsapp_number'), 'Hello, I would like to inquire about induction heating machinery.') }}" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-[#101D2D] hover:text-[#477694] transition-colors">{{ \setting('whatsapp_number', '+92 300 123 4567') }}</a>
+                            </div>
+                        </div>
+                        <div class="bg-[#F8FAFB] border border-[#DDE3E8] rounded-2xl p-5 flex items-start gap-3 min-w-0">
+                            <span class="w-10 h-10 rounded-full bg-[#477694]/10 flex items-center justify-center text-[#477694] shrink-0"><i class="fa-solid fa-location-dot"></i></span>
+                            <div class="min-w-0">
+                                <div class="text-[11px] font-semibold text-[#64748B]">{{ \setting('contact_address_label', 'Address') }}</div>
+                                <div class="text-sm font-bold text-[#101D2D] leading-snug">{{ \setting('address', 'Plot 24, Industrial Estate, Lahore, Pakistan') }}</div>
+                            </div>
                         </div>
                     </div>
-                    <div class="flex items-start gap-3 min-w-0 border-l border-[#DDE3E8] pl-4">
-                        <i class="fa-solid fa-phone text-lg text-[#477694] mt-0.5 shrink-0"></i>
-                        <div class="min-w-0">
-                            <div class="text-[11px] font-semibold text-[#64748B]">Tel</div>
-                            <a href="{{ \tel_link(\setting('phone_secondary') ?: \setting('phone')) }}" class="text-sm font-bold text-[#101D2D] hover:text-[#477694] transition-colors">{{ \setting('phone_secondary') ?: \setting('phone', '+92 42 3567 8900') }}</a>
+
+                    @if(count($activeSocials))
+                        <div class="bg-[#F8FAFB] border border-[#DDE3E8] rounded-2xl p-5">
+                            <h3 class="text-sm font-extrabold text-[#101D2D] mb-3">{{ \setting('footer_social_heading', 'Follow us') }}</h3>
+                            <div class="flex flex-wrap items-center gap-2">
+                                @foreach($activeSocials as $key => $social)
+                                    <a href="{{ \setting($key) }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $social['label'] }}"
+                                       class="w-9 h-9 rounded-full bg-[#EAF1F6] text-[#477694] flex items-center justify-center hover:bg-[#477694] hover:text-white transition-colors">
+                                        <i class="fa-brands {{ $social['icon'] }} text-sm"></i>
+                                    </a>
+                                @endforeach
+                            </div>
                         </div>
-                    </div>
-                    <div class="col-span-2 flex items-start gap-3 border-t border-[#DDE3E8] pt-4">
-                        <i class="fa-brands fa-whatsapp text-lg text-[#477694] mt-0.5 shrink-0"></i>
-                        <div class="min-w-0">
-                            <div class="text-[11px] font-semibold text-[#64748B]">Phone / WhatsApp / Wechat</div>
-                            <a href="{{ \whatsapp_link(\setting('whatsapp_number'), 'Hello, I would like to inquire about induction heating machinery.') }}" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-[#101D2D] hover:text-[#477694] transition-colors">{{ \setting('whatsapp_number', '+92 300 123 4567') }}</a>
-                        </div>
-                    </div>
+                    @endif
                 </div>
 
-                {{-- Products --}}
-                <div class="p-5 sm:p-6 border-t border-[#DDE3E8]">
-                    <h3 class="text-base font-extrabold text-[#101D2D] mb-1">{{ \setting('footer_products_heading', 'Products') }}</h3>
-                    <span class="block w-9 h-0.5 bg-[#477694] mb-4"></span>
-                    <div class="grid grid-cols-2 gap-x-4 gap-y-2.5">
-                        @forelse($contactProducts as $contactProduct)
-                            <a href="{{ route('products.show', $contactProduct->slug) }}" class="flex items-start gap-1.5 text-[13px] leading-snug text-[#334155] hover:text-[#477694] transition-colors">
-                                <span class="text-[#477694] font-bold shrink-0">&rarr;</span>
-                                <span class="line-clamp-2">{{ $contactProduct->name }}</span>
-                            </a>
-                        @empty
-                            <a href="{{ route('products.index') }}" class="col-span-2 text-[13px] font-semibold text-[#477694] hover:text-[#263746] transition-colors">{{ \setting('products_view_all_label', 'View All Products') }}</a>
-                        @endforelse
-                    </div>
+                <div class="bg-[#F8FAFB] border border-[#DDE3E8] rounded-2xl overflow-hidden min-h-[280px]">
+                    <iframe src="{{ \setting('map_embed_url', 'https://www.google.com/maps?q=Lahore%20Industrial%20Estate&output=embed') }}" width="100%" height="100%" style="border:0; min-height: 280px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="{{ \setting('contact_map_title', 'Office location') }}"></iframe>
+                </div>
+            </div>
+            <div id="quote" class="max-w-3xl mx-auto mt-12 pt-10 border-t border-[#DDE3E8]">
+                <div class="text-center mb-8">
+                    <span class="inline-flex items-center gap-2 text-[#477694] text-[11px] font-bold uppercase tracking-[0.22em] mb-4"><span class="h-px w-6 accent-line"></span>Request a Quote</span>
+                    <h3 class="text-[#263746] text-2xl md:text-[2rem] font-extrabold leading-[1.05] tracking-tight mb-4">{{ \setting('quote_form_heading', 'Fill Form to Get Quote') }}</h3>
+                    <p class="text-[#64748B] text-base md:text-lg leading-relaxed">{{ \setting('quote_form_sub_heading', 'Share your requirements and our team will get back to you with a tailored offer.') }}</p>
                 </div>
 
-                {{-- Follow us --}}
-                @if(count($activeSocials))
-                    <div class="px-5 sm:px-6 pb-5 sm:pb-6">
-                        <h3 class="text-base font-extrabold text-[#101D2D] mb-3">{{ \setting('footer_social_heading', 'Follow us') }}</h3>
-                        <div class="flex flex-wrap items-center gap-2">
-                            @foreach($activeSocials as $key => $social)
-                                <a href="{{ \setting($key) }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $social['label'] }}"
-                                   class="w-9 h-9 rounded-full bg-[#EAF1F6] text-[#477694] flex items-center justify-center hover:bg-[#477694] hover:text-white transition-colors">
-                                    <i class="fa-brands {{ $social['icon'] }} text-sm"></i>
-                                </a>
-                            @endforeach
-                        </div>
-                    </div>
-                @endif
-
-                {{-- Inquiry form --}}
-                <div class="p-5 sm:p-6 border-t border-[#DDE3E8]">
-                    <h3 class="text-base font-extrabold text-[#101D2D] mb-1">{{ \setting('contact_form_heading', 'Fill in the Inquiry') }}</h3>
-                    <span class="block w-9 h-0.5 bg-[#477694] mb-4"></span>
-                    <form method="POST" action="{{ route('inquiry.store') }}" id="quote-form" class="space-y-3">
+                <div class="bg-white border border-[#DDE3E8] rounded-2xl shadow-sm p-5 sm:p-8">
+                    <form method="POST" action="{{ route('inquiry.store') }}" id="quote-form" class="space-y-4">
                         @csrf
                         <input type="hidden" name="source" value="quote">
                         <input type="hidden" name="form_time" value="{{ time() }}">
-                        <input type="text" name="name" value="{{ old('name') }}" placeholder="Name*" required aria-label="Name" class="w-full px-4 py-3 rounded-md bg-white border border-[#DDE3E8] text-[#101D2D] placeholder-[#64748B] focus:outline-none focus:border-[#477694] focus:ring-1 focus:ring-[#477694]/25 transition-all text-sm">
-                        <input type="email" name="email" value="{{ old('email') }}" placeholder="Email*" required aria-label="Email" class="w-full px-4 py-3 rounded-md bg-white border border-[#DDE3E8] text-[#101D2D] placeholder-[#64748B] focus:outline-none focus:border-[#477694] focus:ring-1 focus:ring-[#477694]/25 transition-all text-sm">
-                        <input type="tel" name="phone" value="{{ old('phone') }}" placeholder="Phone*" required aria-label="Phone" class="w-full px-4 py-3 rounded-md bg-white border border-[#DDE3E8] text-[#101D2D] placeholder-[#64748B] focus:outline-none focus:border-[#477694] focus:ring-1 focus:ring-[#477694]/25 transition-all text-sm">
-                        <input type="text" name="country" value="{{ old('country') }}" placeholder="Country" aria-label="Country" class="w-full px-4 py-3 rounded-md bg-white border border-[#DDE3E8] text-[#101D2D] placeholder-[#64748B] focus:outline-none focus:border-[#477694] focus:ring-1 focus:ring-[#477694]/25 transition-all text-sm">
-                        <textarea name="message" rows="4" placeholder="Message*" required aria-label="Message" class="w-full px-4 py-3 rounded-md bg-white border border-[#DDE3E8] text-[#101D2D] placeholder-[#64748B] focus:outline-none focus:border-[#477694] focus:ring-1 focus:ring-[#477694]/25 transition-all text-sm resize-y">{{ old('message') }}</textarea>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <input type="text" name="name" value="{{ old('name') }}" placeholder="{{ \setting('contact_name_label', 'Full Name') }}*" required aria-label="Name" class="w-full px-4 py-3 rounded-xl bg-[#F8FAFB] border border-[#DDE3E8] text-[#101D2D] placeholder-[#64748B] focus:outline-none focus:border-[#477694] focus:ring-1 focus:ring-[#477694]/25 transition-all text-sm">
+                            <input type="text" name="company_name" value="{{ old('company_name') }}" placeholder="{{ \setting('contact_company_label', 'Company Name') }}" aria-label="Company" class="w-full px-4 py-3 rounded-xl bg-[#F8FAFB] border border-[#DDE3E8] text-[#101D2D] placeholder-[#64748B] focus:outline-none focus:border-[#477694] focus:ring-1 focus:ring-[#477694]/25 transition-all text-sm">
+                            <input type="email" name="email" value="{{ old('email') }}" placeholder="{{ \setting('contact_email_label', 'Email Address') }}*" required aria-label="Email" class="w-full px-4 py-3 rounded-xl bg-[#F8FAFB] border border-[#DDE3E8] text-[#101D2D] placeholder-[#64748B] focus:outline-none focus:border-[#477694] focus:ring-1 focus:ring-[#477694]/25 transition-all text-sm">
+                            <input type="tel" name="phone" value="{{ old('phone') }}" placeholder="{{ \setting('contact_phone_label', 'Phone Number') }}*" required aria-label="Phone" class="w-full px-4 py-3 rounded-xl bg-[#F8FAFB] border border-[#DDE3E8] text-[#101D2D] placeholder-[#64748B] focus:outline-none focus:border-[#477694] focus:ring-1 focus:ring-[#477694]/25 transition-all text-sm">
+                            <input type="text" name="country" value="{{ old('country') }}" placeholder="Country" aria-label="Country" class="w-full px-4 py-3 rounded-xl bg-[#F8FAFB] border border-[#DDE3E8] text-[#101D2D] placeholder-[#64748B] focus:outline-none focus:border-[#477694] focus:ring-1 focus:ring-[#477694]/25 transition-all text-sm">
+                            <select name="product_id" aria-label="{{ \setting('contact_product_label', 'Select Interested Product (optional)') }}" class="w-full px-4 py-3 rounded-xl bg-[#F8FAFB] border border-[#DDE3E8] text-[#101D2D] focus:outline-none focus:border-[#477694] focus:ring-1 focus:ring-[#477694]/25 transition-all text-sm appearance-none cursor-pointer">
+                                <option value="">{{ \setting('contact_product_label', 'Select Interested Product (optional)') }}</option>
+                                @foreach($inquiryProducts as $inquiryProduct)
+                                    <option value="{{ $inquiryProduct->id }}" {{ old('product_id') == $inquiryProduct->id ? 'selected' : '' }}>{{ $inquiryProduct->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <textarea name="message" rows="5" placeholder="{{ \setting('contact_message_label', 'Your message or requirements') }}*" required aria-label="Message" class="w-full px-4 py-3 rounded-xl bg-[#F8FAFB] border border-[#DDE3E8] text-[#101D2D] placeholder-[#64748B] focus:outline-none focus:border-[#477694] focus:ring-1 focus:ring-[#477694]/25 transition-all text-sm resize-y">{{ old('message') }}</textarea>
                         @if($errors->any())
                             <div class="text-red-500 text-sm space-y-1">@foreach($errors->all() as $err)<div>{{ $err }}</div>@endforeach</div>
                         @endif
-                        <button type="submit" class="w-full py-3.5 bg-[#477694] text-white rounded-md font-extrabold text-sm hover:bg-[#38607a] transition-all shadow-sm">{{ \setting('contact_submit_label', 'Send Message') }}</button>
+                        <button type="submit" class="w-full py-3.5 bg-[#477694] text-white rounded-xl font-extrabold text-sm hover:bg-[#38607a] transition-all shadow-sm">{{ \setting('contact_submit_label', 'Send Message') }}</button>
                         <input type="text" name="website" class="hidden" tabindex="-1" aria-hidden="true" autocomplete="off">
                     </form>
                 </div>
-            </div>
         </div>
     </section>
-
     @if(session('success'))
         <div id="success-toast" class="fixed bottom-6 right-6 z-50 bg-[#263746] border border-[#477694] text-white px-6 py-4 rounded-2xl shadow-2xl animate-fade-up max-w-md text-sm leading-relaxed">
             <div class="flex items-start gap-3">

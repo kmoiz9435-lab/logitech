@@ -10,10 +10,8 @@
             ],
         ],
         ['label' => \setting('nav_applications_label', 'Applications'), 'href' => route('applications.index'), 'items' => []],
-        ['label' => \setting('nav_industries_label', 'Industries'), 'href' => $navHomeUrl.'#industries', 'items' => []],
+        ['label' => \setting('nav_clients_label', 'Our Clients'), 'href' => $navHomeUrl.'#clients', 'items' => []],
         ['label' => \setting('nav_contact_label', 'Contact'), 'href' => $navHomeUrl.'#contact', 'items' => []],
-        ['label' => \setting('nav_gallery_label', 'Gallery'), 'href' => $navHomeUrl.'#gallery', 'items' => []],
-        ['label' => \setting('nav_about_label', 'About Us'), 'href' => $navHomeUrl.'#about', 'items' => []],
     ];
 ?>
 
@@ -21,13 +19,13 @@
     <div class="container mx-auto px-4 sm:px-6 lg:px-16">
         <div class="flex items-center justify-between gap-2 h-20">
             <a href="<?php echo e(route('home')); ?>" class="flex items-center gap-3 shrink-0">
-                <img src="<?php echo e(media_url(setting('logo'), 'assets/images/logo.png')); ?>" alt="<?php echo e(setting('company_name', 'InduHeat Systems')); ?>" class="h-8 sm:h-12 w-auto max-w-[140px] sm:max-w-[200px] object-contain">
+                <img src="<?php echo e(media_url(setting('logo'), 'assets/images/logo.png')); ?>" alt="<?php echo e(setting('company_name', 'InduHeat Systems')); ?>" class="h-8 sm:h-12 w-auto max-w-[140px] sm:max-w-[200px] lg:max-w-[150px] xl:max-w-[200px] object-contain">
             </a>
 
-            <div class="hidden lg:flex flex-1 justify-center items-center gap-0.5 xl:gap-1 bg-white border border-gray-300/80 rounded-full px-3 xl:px-4 py-1.5 shadow-sm mx-4 xl:mx-6">
+            <div class="hidden lg:flex flex-1 justify-center items-center gap-0.5 xl:gap-1 bg-white border border-gray-300/80 rounded-full px-2 xl:px-4 py-1.5 shadow-sm mx-2 xl:mx-6">
                 <?php $__currentLoopData = $navMenus; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $menu): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                     <div class="relative group shrink-0">
-                        <a href="<?php echo e($menu['href']); ?>" class="nav-link inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 px-3 xl:px-3.5 py-1 rounded-full text-[#1C2C39] hover:text-[#366787] hover:bg-gray-100/70 transition font-semibold text-sm">
+                        <a href="<?php echo e($menu['href']); ?>" class="nav-link inline-flex items-center gap-1 whitespace-nowrap shrink-0 px-2 xl:px-3.5 py-1 rounded-full text-[#1C2C39] hover:text-[#366787] hover:bg-gray-100/70 transition font-semibold text-[12px] xl:text-sm">
                             <?php echo e($menu['label']); ?>
 
                             <?php if(!empty($menu['items'])): ?>

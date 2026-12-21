@@ -2,11 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\GalleryImage;
-use App\Models\Industry;
+use App\Models\Application;
+use App\Models\Client;
 use App\Models\Product;
 use App\Models\ProductCategory;
-use App\Models\WhyChooseItem;
 
 class HomeController extends Controller
 {
@@ -15,13 +14,6 @@ class HomeController extends Controller
         $categories = ProductCategory::active()
             ->ordered()
             ->withCount(['products' => fn ($query) => $query->where('is_active', true)])
-            ->get();
-
-        $featuredProducts = Product::active()
-            ->featured()
-            ->with('category')
-            ->ordered()
-            ->take(3)
             ->get();
 
         $selectedCategory = request('category')
@@ -35,19 +27,16 @@ class HomeController extends Controller
             ->take(9)
             ->get();
 
-        $industries = Industry::active()->ordered()->get();
-        $whyChoose = WhyChooseItem::active()->ordered()->get();
-        $gallery = GalleryImage::active()->ordered()->take(8)->get();
+        $applications = Application::active()->ordered()->take(6)->get();
+        $clients = Client::active()->ordered()->get();
         $inquiryProducts = Product::active()->ordered()->get(['id', 'name']);
 
         return view('home', [
             'categories' => $categories,
-            'featuredProducts' => $featuredProducts,
             'products' => $products,
             'selectedCategory' => $selectedCategory,
-            'industries' => $industries,
-            'whyChoose' => $whyChoose,
-            'gallery' => $gallery,
+            'applications' => $applications,
+            'clients' => $clients,
             'inquiryProducts' => $inquiryProducts,
             'metaTitle' => \setting('seo_title'),
             'metaDescription' => \setting('seo_description'),

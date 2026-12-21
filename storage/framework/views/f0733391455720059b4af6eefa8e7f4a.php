@@ -30,10 +30,11 @@
                 <h3 class="text-sm font-bold uppercase tracking-[0.18em] text-white mb-3"><?php echo e(setting('footer_quick_links_heading', 'Quick Links')); ?></h3>
                 <ul class="space-y-2 text-sm">
                     <li><a href="<?php echo e(route('home')); ?>" class="text-[#F5F5F5]/70 hover:text-white transition-colors"><?php echo e(setting('nav_home_label', 'Home')); ?></a></li>
-                    <li><a href="<?php echo e($footerHomeUrl); ?>#about" class="text-[#F5F5F5]/70 hover:text-white transition-colors"><?php echo e(setting('nav_about_label', 'About Us')); ?></a></li>
-                    <li><a href="<?php echo e($footerHomeUrl); ?>#industries" class="text-[#F5F5F5]/70 hover:text-white transition-colors"><?php echo e(setting('nav_industries_label', 'Industries')); ?></a></li>
-                    <li><a href="<?php echo e($footerHomeUrl); ?>#why-choose" class="text-[#F5F5F5]/70 hover:text-white transition-colors"><?php echo e(setting('nav_why_label', 'Why Choose Us')); ?></a></li>
-                    <li><a href="<?php echo e($footerHomeUrl); ?>#gallery" class="text-[#F5F5F5]/70 hover:text-white transition-colors"><?php echo e(setting('nav_gallery_label', 'Gallery')); ?></a></li>
+                    <li><a href="<?php echo e(route('about')); ?>" class="text-[#F5F5F5]/70 hover:text-white transition-colors"><?php echo e(setting('nav_about_label', 'About Us')); ?></a></li>
+                    <li><a href="<?php echo e(route('why-choose')); ?>" class="text-[#F5F5F5]/70 hover:text-white transition-colors"><?php echo e(setting('nav_why_label', 'Why Choose Us')); ?></a></li>
+                    <li><a href="<?php echo e(route('industries.index')); ?>" class="text-[#F5F5F5]/70 hover:text-white transition-colors"><?php echo e(setting('nav_industries_label', 'Industries')); ?></a></li>
+                    <li><a href="<?php echo e(route('applications.index')); ?>" class="text-[#F5F5F5]/70 hover:text-white transition-colors"><?php echo e(setting('nav_applications_label', 'Applications')); ?></a></li>
+                    <li><a href="<?php echo e(route('gallery.index')); ?>" class="text-[#F5F5F5]/70 hover:text-white transition-colors"><?php echo e(setting('nav_gallery_label', 'Gallery')); ?></a></li>
                     <li><a href="<?php echo e($footerHomeUrl); ?>#contact" class="text-[#F5F5F5]/70 hover:text-white transition-colors"><?php echo e(setting('nav_contact_label', 'Contact')); ?></a></li>
                 </ul>
             </div>

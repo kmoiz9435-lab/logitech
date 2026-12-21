@@ -144,6 +144,7 @@ class ImageService
             ['product_categories', 'image'],
             ['industries', 'image'],
             ['applications', 'image'],
+            ['clients', 'logo'],
             ['gallery_images', 'image'],
             ['website_sections', 'image'],
         ];
