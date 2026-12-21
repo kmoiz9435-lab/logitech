@@ -17,15 +17,15 @@
 
 <nav id="main-navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200/80 transition-all duration-300">
     <div class="container mx-auto px-4 sm:px-6 lg:px-16">
-        <div class="flex items-center justify-between gap-2 h-20">
-            <a href="{{ route('home') }}" class="flex items-center gap-3 shrink-0">
-                <img src="{{ media_url(setting('logo'), 'assets/images/logo.png') }}" alt="{{ setting('company_name', 'InduHeat Systems') }}" class="h-8 sm:h-12 w-auto max-w-[140px] sm:max-w-[200px] lg:max-w-[150px] xl:max-w-[200px] object-contain">
+        <div class="flex items-center justify-between gap-1 sm:gap-2 h-20">
+            <a href="{{ route('home') }}" class="flex items-center min-w-0">
+                <img src="{{ media_url(setting('logo'), 'assets/images/logo.png') }}" alt="{{ setting('company_name', 'InduHeat Systems') }}" class="w-[138px] sm:w-[173px] lg:w-[156px] xl:w-[190px] h-auto max-w-full object-contain object-left">
             </a>
 
             <div class="hidden lg:flex flex-1 justify-center items-center gap-0.5 xl:gap-1 bg-white border border-gray-300/80 rounded-full px-2 xl:px-4 py-1.5 shadow-sm mx-2 xl:mx-6">
                 @foreach($navMenus as $menu)
                     <div class="relative group shrink-0">
-                        <a href="{{ $menu['href'] }}" class="nav-link inline-flex items-center gap-1 whitespace-nowrap shrink-0 px-2 xl:px-3.5 py-1 rounded-full text-[#1C2C39] hover:text-[#366787] hover:bg-gray-100/70 transition font-semibold text-[12px] xl:text-sm">
+                        <a href="{{ $menu['href'] }}" class="nav-link inline-flex items-center gap-1 whitespace-nowrap shrink-0 px-1.5 xl:px-3.5 py-1 rounded-full text-[#1C2C39] hover:text-[#366787] hover:bg-gray-100/70 transition font-semibold text-[12px] xl:text-sm">
                             {{ $menu['label'] }}
                             @if(!empty($menu['items']))
                                 <i class="fa-solid fa-chevron-down text-[9px] transition-transform duration-200 group-hover:rotate-180"></i>
@@ -44,7 +44,7 @@
                 @endforeach
             </div>
 
-            <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+            <div class="flex items-center gap-0.5 sm:gap-2 shrink-0">
                 <button id="nav-search-btn" type="button" class="p-2 text-[#1C2C39] hover:text-[#366787] transition-colors focus:outline-none" aria-label="Search products">
                     <i class="fa-solid fa-magnifying-glass text-lg"></i>
                 </button>
@@ -70,7 +70,7 @@
                     </a>
                 @endif
 
-                <button id="mobile-menu-btn" class="lg:hidden p-2 text-[#1C2C39] hover:text-[#366787] transition-colors focus:outline-none" aria-label="Open menu">
+                <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 text-[#1C2C39] hover:text-[#366787] transition-colors focus:outline-none" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
                     <i class="fa-solid fa-bars text-2xl"></i>
                 </button>
             </div>
@@ -133,15 +133,43 @@
     });
 
     // Mobile menu toggle
-    document.getElementById('mobile-menu-btn').addEventListener('click', function() {
-        const menu = document.getElementById('mobile-menu');
-        menu.classList.toggle('hidden');
-        const icon = this.querySelector('i');
-        if (menu.classList.contains('hidden')) {
-            icon.className = 'fa-solid fa-bars text-2xl text-[#1C2C39]';
-        } else {
-            icon.className = 'fa-solid fa-xmark text-2xl text-[#1C2C39]';
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuIcon = mobileMenuBtn?.querySelector('i');
+
+    const setMobileMenu = (open) => {
+        if (!mobileMenu || !mobileMenuBtn) return;
+        mobileMenu.classList.toggle('hidden', !open);
+        mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        mobileMenuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        if (mobileMenuIcon) {
+            mobileMenuIcon.className = open
+                ? 'fa-solid fa-xmark text-2xl text-[#1C2C39]'
+                : 'fa-solid fa-bars text-2xl text-[#1C2C39]';
         }
+    };
+
+    mobileMenuBtn?.addEventListener('click', function(e) {
+        e.stopPropagation();
+        setMobileMenu(mobileMenu.classList.contains('hidden'));
+    });
+
+    // Mobile menu: close on link click, outside click, Escape, or desktop width
+    mobileMenu?.querySelectorAll('a').forEach(function(link) {
+        link.addEventListener('click', function() {
+            setMobileMenu(false);
+        });
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!mobileMenu || mobileMenu.classList.contains('hidden')) return;
+        if (!mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+            setMobileMenu(false);
+        }
+    });
+
+    window.addEventListener('resize', function() {
+        if (window.innerWidth >= 1024) setMobileMenu(false);
     });
 
     // Header search modal
@@ -185,6 +213,7 @@
         if (e.key === 'Escape') {
             closeNavSearch();
             navLangMenu?.classList.add('hidden');
+            setMobileMenu(false);
         }
     });
 
@@ -218,12 +247,7 @@
                     const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
                     window.scrollTo({ top: targetPosition, behavior: 'smooth' });
                 }
-                const menu = document.getElementById('mobile-menu');
-                if (menu) {
-                    menu.classList.add('hidden');
-                    const icon = document.getElementById('mobile-menu-btn').querySelector('i');
-                    if (icon) icon.className = 'fa-solid fa-bars text-2xl text-[#1C2C39]';
-                }
+                setMobileMenu(false);
             }
         });
     });

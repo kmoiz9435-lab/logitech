@@ -4,13 +4,54 @@
 
     {{-- Hero Section --}}
     @php
-        // Slideshow images: pehli image admin-panel se aati hai, baqi yahan add/remove kar sakte hain.
+        $heroDefaultContent = \section_value('hero', 'content');
+        if (empty($heroDefaultContent) || str_starts_with(trim($heroDefaultContent), '{')) {
+            $heroDefaultContent = 'We provide advanced induction heating machinery designed for precision, efficiency, reliability, and demanding industrial applications.';
+        }
+
+        // Har slide ka apna image + heading/content; pehli slide admin-panel se aati hai.
         $heroSlides = collect([
-            ['src' => \media_url(\section_value('hero', 'image'), 'uploads/seed/hero-induction.jpg') . '?v=' . time(), 'alt' => 'Industrial induction heating machinery'],
-            ['src' => asset('uploads/content/induction_ring_machine.jpg'), 'alt' => 'Induction heating coil in operation'],
-            ['src' => asset('uploads/seed/gallery-3.jpg'), 'alt' => 'Precision welding in production'],
-            ['src' => asset('uploads/seed/gallery-5.jpg'), 'alt' => 'Machining and engineering workshop'],
-        ])->unique('src')->values();
+            [
+                'src' => \media_url(\section_value('hero', 'image'), 'uploads/seed/hero-induction.jpg') . '?v=' . time(),
+                'alt' => 'Industrial induction heating machinery',
+                'eyebrow' => \section_value('hero', 'eyebrow', 'Precision Induction Technology'),
+                'heading' => \section_value('hero', 'heading', 'Advanced Induction Heating Solutions'),
+                'sub_heading' => \section_value('hero', 'sub_heading', 'Precision Engineering. Efficient Heating. Industrial Performance.'),
+                'content' => $heroDefaultContent,
+            ],
+            [
+                'src' => asset('uploads/content/induction_ring_machine.jpg'),
+                'alt' => 'Induction melting furnace in operation',
+                'eyebrow' => 'Induction Melting Technology',
+                'heading' => 'Induction Melting Furnace',
+                'sub_heading' => 'Fast Melting. Uniform Temperature. Energy Efficiency.',
+                'content' => 'Medium-frequency induction melting furnaces deliver rapid, uniform melting with low energy consumption for steel, copper, aluminium and precious metals.',
+            ],
+            [
+                'src' => asset('uploads/seed/gallery-3.jpg'),
+                'alt' => 'Precision induction welding in production',
+                'eyebrow' => 'Welding & Brazing Solutions',
+                'heading' => 'Induction Welding & Brazing',
+                'sub_heading' => 'Clean Joints. Repeatable Heat. Higher Productivity.',
+                'content' => 'Induction welding and brazing systems deliver fast, localized heating for strong, clean joints across automotive, tooling and industrial assemblies.',
+            ],
+            [
+                'src' => asset('uploads/seed/gallery-5.jpg'),
+                'alt' => 'Induction hardening and heat treatment workshop',
+                'eyebrow' => 'Hardening & Heat Treatment',
+                'heading' => 'Induction Hardening & Heat Treatment',
+                'sub_heading' => 'Hardened Surfaces. Controlled Depth. Longer Service Life.',
+                'content' => 'Our induction hardening and heat-treatment systems harden shafts, gears and critical components with precise temperature control and repeatable results.',
+            ],
+        ])->map(function ($slide) {
+            $rawHeading = $slide['heading'];
+            $slide['heading_html'] = Str::contains($rawHeading, 'Induction')
+                ? Str::replace('Induction', '<span class="text-[#366787]">Induction</span>', e($rawHeading))
+                : e($rawHeading);
+
+            return $slide;
+        })->unique('src')->values();
+
         // Auto-change interval in milliseconds (default 3 seconds).
         $heroSlideInterval = max(1500, (int) \setting('hero_slide_interval', 3000));
     @endphp
@@ -23,55 +64,48 @@
                 </div>
             @endforeach
             {{-- Soft White Gradient + Frosted Glass Blur between image and text --}}
-            <div class="absolute inset-0 bg-gradient-to-r from-white via-white/90 md:via-white/75 to-transparent/10 backdrop-blur-[2px] z-10 pointer-events-none"></div>
-            <div class="absolute inset-y-0 left-0 w-full md:w-3/5 bg-gradient-to-r from-white/90 via-white/80 to-transparent backdrop-blur-[3px] z-10 pointer-events-none"></div>
+            <div class="hero-veil-a absolute inset-0 bg-gradient-to-r from-white via-white/90 md:via-white/75 to-transparent/10 backdrop-blur-[2px] z-10 pointer-events-none"></div>
+            <div class="hero-veil-b absolute inset-y-0 left-0 w-full md:w-3/5 bg-gradient-to-r from-white/90 via-white/80 to-transparent backdrop-blur-[3px] z-10 pointer-events-none"></div>
         </div>
 
         <div class="relative z-20 container mx-auto px-6 lg:px-16 pt-24 lg:pt-28 pb-24 lg:pb-32">
             <div class="max-w-2xl lg:max-w-3xl">
-                {{-- Eyebrow --}}
-                <div class="flex items-center gap-3 mb-4">
-                    <span class="h-0.5 w-8 bg-[#366787]"></span>
-                    <span class="text-[#366787] font-bold text-xs uppercase tracking-[0.22em]">
-                        {{ \section_value('hero', 'eyebrow', 'Precision Induction Technology') }}
-                    </span>
-                </div>
+                @foreach($heroSlides as $index => $slide)
+                    <div class="hero-content {{ $index === 0 ? 'is-active' : '' }}" data-slide-content="{{ $index }}" aria-hidden="{{ $index === 0 ? 'false' : 'true' }}">
+                        {{-- Eyebrow --}}
+                        <div class="hero-eyebrow hero-anim flex items-center gap-3 mb-4">
+                            <span class="h-0.5 w-8 bg-[#366787]"></span>
+                            <span class="text-[#366787] font-bold text-xs uppercase tracking-[0.22em]">
+                                {{ $slide['eyebrow'] }}
+                            </span>
+                        </div>
 
-                {{-- Main Heading matching mockup --}}
-                @php
-                    $rawHeading = \section_value('hero', 'heading', 'Advanced Induction Heating Solutions');
-                    $formattedHeading = Str::contains($rawHeading, 'Induction')
-                        ? Str::replace('Induction', '<span class="text-[#366787]">Induction</span>', e($rawHeading))
-                        : e($rawHeading);
+                        {{-- Main Heading --}}
+                        <h1 class="hero-heading hero-anim text-[#101D2D] text-4xl sm:text-5xl lg:text-[4.2rem] font-extrabold leading-[1.08] tracking-[-0.03em] mb-5">
+                            {!! $slide['heading_html'] !!}
+                        </h1>
 
-                    $heroContent = \section_value('hero', 'content');
-                    if (empty($heroContent) || str_starts_with(trim($heroContent), '{')) {
-                        $heroContent = 'We provide advanced induction heating machinery designed for precision, efficiency, reliability, and demanding industrial applications.';
-                    }
-                @endphp
-                <h1 class="text-[#101D2D] text-4xl sm:text-5xl lg:text-[4.2rem] font-extrabold leading-[1.08] tracking-[-0.03em] mb-5">
-                    {!! $formattedHeading !!}
-                </h1>
+                        {{-- Subheading in Steel Blue --}}
+                        <h2 class="hero-subheading hero-anim text-xs sm:text-sm text-[#366787] font-bold uppercase tracking-[0.2em] mb-5 leading-[1.8]">
+                            {{ $slide['sub_heading'] }}
+                        </h2>
 
-                {{-- Subheading in Steel Blue --}}
-                <h2 class="text-xs sm:text-sm text-[#366787] font-bold uppercase tracking-[0.2em] mb-5 leading-[1.8]">
-                    {{ \section_value('hero', 'sub_heading', 'Precision Engineering. Efficient Heating. Industrial Performance.') }}
-                </h2>
+                        {{-- Description with left border --}}
+                        <p class="hero-desc hero-anim text-sm md:text-base text-[#334155] mb-8 max-w-xl leading-[1.85] border-l-2 border-[#366787] pl-4 font-medium">
+                            {{ $slide['content'] }}
+                        </p>
 
-                {{-- Description with left border --}}
-                <p class="text-sm md:text-base text-[#334155] mb-8 max-w-xl leading-[1.85] border-l-2 border-[#366787] pl-4 font-medium">
-                    {{ $heroContent }}
-                </p>
-
-                {{-- Capsule Buttons matching mockup --}}
-                <div class="flex flex-row flex-wrap sm:flex-nowrap items-center gap-3">
-                    <a href="#products" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#366787] hover:bg-[#28526e] text-white rounded-full font-bold text-sm shadow-md hover:-translate-y-0.5 transition-all">
-                        {{ \setting('hero_primary_btn', 'Explore Our Products') }} <i class="fa-solid fa-arrow-right text-xs"></i>
-                    </a>
-                    <a href="#quote" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white border border-[#101D2D] text-[#101D2D] hover:bg-gray-50 rounded-full font-semibold text-sm shadow-sm hover:-translate-y-0.5 transition-all">
-                        {{ \setting('hero_secondary_btn', 'Request a Quote') }} <i class="fa-regular fa-paper-plane text-xs"></i>
-                    </a>
-                </div>
+                        {{-- Capsule Buttons matching mockup --}}
+                        <div class="hero-actions hero-anim flex flex-row flex-wrap sm:flex-nowrap items-center gap-3">
+                            <a href="#products" class="hero-btn hero-btn-primary inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#366787] hover:bg-[#28526e] text-white rounded-full font-bold text-sm shadow-md hover:-translate-y-0.5 transition-all">
+                                {{ \setting('hero_primary_btn', 'Explore Our Products') }} <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </a>
+                            <a href="#quote" class="hero-btn hero-btn-secondary inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white border border-[#101D2D] text-[#101D2D] hover:bg-gray-50 rounded-full font-semibold text-sm shadow-sm hover:-translate-y-0.5 transition-all">
+                                {{ \setting('hero_secondary_btn', 'Request a Quote') }} <i class="fa-regular fa-paper-plane text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                @endforeach
             </div>
         </div>
 
@@ -111,6 +145,7 @@
                     if (!slider) return;
 
                     var slides = Array.prototype.slice.call(slider.querySelectorAll('.hero-slide'));
+                    var contents = Array.prototype.slice.call(slider.querySelectorAll('.hero-content'));
                     var dots = Array.prototype.slice.call(slider.querySelectorAll('.hero-dot'));
                     if (slides.length < 2) return;
 
@@ -126,6 +161,17 @@
                             slide.classList.toggle('is-active', active);
                             slide.setAttribute('aria-hidden', active ? 'false' : 'true');
                         });
+                        // Hide every text block first, then re-show the active one
+                        // so its entrance animation replays on every slide change.
+                        contents.forEach(function (content) {
+                            content.classList.remove('is-active');
+                            content.setAttribute('aria-hidden', 'true');
+                        });
+                        if (contents[index]) {
+                            void contents[index].offsetWidth;
+                            contents[index].classList.add('is-active');
+                            contents[index].setAttribute('aria-hidden', 'false');
+                        }
                         dots.forEach(function (dot, i) {
                             var active = i === index;
                             dot.classList.toggle('is-active', active);
