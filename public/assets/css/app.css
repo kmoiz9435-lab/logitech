@@ -146,3 +146,46 @@ body h6 {
         max-width: 100%;
     }
 }
+
+/* ------------------------------------------------------------------
+   Hero image slideshow
+   ------------------------------------------------------------------ */
+.hero-slide {
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.hero-slide.is-active {
+    opacity: 1;
+}
+
+.hero-slide img {
+    transform: scale(1.04);
+    transition: transform 7s ease-out;
+}
+
+.hero-slide.is-active img {
+    transform: scale(1);
+}
+
+.hero-dot {
+    width: 0.625rem;
+    background: rgba(38, 55, 70, 0.3);
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.hero-dot:hover {
+    background: rgba(38, 55, 70, 0.55);
+}
+
+.hero-dot.is-active {
+    width: 1.75rem;
+    background: #366787;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-slide,
+    .hero-slide img {
+        transition: none;
+    }
+}

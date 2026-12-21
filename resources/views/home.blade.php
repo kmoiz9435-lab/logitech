@@ -3,10 +3,25 @@
 @section('content')
 
     {{-- Hero Section --}}
-    <section id="home" class="relative min-h-[85vh] lg:min-h-[88vh] flex items-center overflow-hidden bg-white">
-        {{-- Right background image with heating machine --}}
+    @php
+        // Slideshow images: pehli image admin-panel se aati hai, baqi yahan add/remove kar sakte hain.
+        $heroSlides = collect([
+            ['src' => \media_url(\section_value('hero', 'image'), 'uploads/seed/hero-induction.jpg') . '?v=' . time(), 'alt' => 'Industrial induction heating machinery'],
+            ['src' => asset('uploads/content/induction_ring_machine.jpg'), 'alt' => 'Induction heating coil in operation'],
+            ['src' => asset('uploads/seed/gallery-3.jpg'), 'alt' => 'Precision welding in production'],
+            ['src' => asset('uploads/seed/gallery-5.jpg'), 'alt' => 'Machining and engineering workshop'],
+        ])->unique('src')->values();
+        // Auto-change interval in milliseconds (default 3 seconds).
+        $heroSlideInterval = max(1500, (int) \setting('hero_slide_interval', 3000));
+    @endphp
+    <section id="home" class="hero-slider relative min-h-[85vh] lg:min-h-[88vh] flex items-center overflow-hidden bg-white">
+        {{-- Right background image slideshow --}}
         <div class="absolute inset-0 z-0">
-            <img src="{{ \media_url(\section_value('hero', 'image'), 'uploads/seed/hero-induction.jpg') }}?v={{ time() }}" alt="Industrial induction heating machinery" class="w-full h-full object-cover object-right" loading="eager">
+            @foreach($heroSlides as $index => $slide)
+                <div class="hero-slide absolute inset-0 {{ $index === 0 ? 'is-active' : '' }}" data-slide="{{ $index }}">
+                    <img src="{{ $slide['src'] }}" alt="{{ $slide['alt'] }}" class="w-full h-full object-cover object-right" loading="{{ $index === 0 ? 'eager' : 'lazy' }}">
+                </div>
+            @endforeach
             {{-- Soft White Gradient + Frosted Glass Blur between image and text --}}
             <div class="absolute inset-0 bg-gradient-to-r from-white via-white/90 md:via-white/75 to-transparent/10 backdrop-blur-[2px] z-10 pointer-events-none"></div>
             <div class="absolute inset-y-0 left-0 w-full md:w-3/5 bg-gradient-to-r from-white/90 via-white/80 to-transparent backdrop-blur-[3px] z-10 pointer-events-none"></div>
@@ -60,6 +75,23 @@
             </div>
         </div>
 
+        @if($heroSlides->count() > 1)
+            {{-- Slideshow Controls --}}
+            <div class="hero-slider-controls absolute bottom-6 right-6 lg:bottom-8 lg:right-16 z-30 flex items-center gap-3 sm:gap-4">
+                <button type="button" class="hero-prev w-10 h-10 rounded-full bg-white/85 hover:bg-white text-[#263746] shadow-md backdrop-blur flex items-center justify-center transition-colors" aria-label="Previous slide">
+                    <i class="fa-solid fa-chevron-left text-xs"></i>
+                </button>
+                <div class="hero-dots flex items-center gap-2">
+                    @foreach($heroSlides as $index => $slide)
+                        <button type="button" class="hero-dot h-2.5 rounded-full {{ $index === 0 ? 'is-active' : '' }}" data-slide-to="{{ $index }}" aria-label="Go to slide {{ $index + 1 }}" aria-current="{{ $index === 0 ? 'true' : 'false' }}"></button>
+                    @endforeach
+                </div>
+                <button type="button" class="hero-next w-10 h-10 rounded-full bg-white/85 hover:bg-white text-[#263746] shadow-md backdrop-blur flex items-center justify-center transition-colors" aria-label="Next slide">
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+            </div>
+        @endif
+
         {{-- Bottom Swoosh Wave matching mockup --}}
         <div class="absolute bottom-0 left-0 right-0 z-20 pointer-events-none overflow-hidden leading-none">
             <svg class="w-full h-12 sm:h-20 lg:h-28" viewBox="0 0 1440 100" fill="none" preserveAspectRatio="none">
@@ -70,6 +102,77 @@
             </svg>
         </div>
     </section>
+
+    @if($heroSlides->count() > 1)
+        @push('scripts')
+            <script>
+                (function () {
+                    var slider = document.getElementById('home');
+                    if (!slider) return;
+
+                    var slides = Array.prototype.slice.call(slider.querySelectorAll('.hero-slide'));
+                    var dots = Array.prototype.slice.call(slider.querySelectorAll('.hero-dot'));
+                    if (slides.length < 2) return;
+
+                    var interval = {{ $heroSlideInterval }};
+                    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    var index = 0;
+                    var timer = null;
+
+                    function show(next) {
+                        index = (next + slides.length) % slides.length;
+                        slides.forEach(function (slide, i) {
+                            var active = i === index;
+                            slide.classList.toggle('is-active', active);
+                            slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+                        });
+                        dots.forEach(function (dot, i) {
+                            var active = i === index;
+                            dot.classList.toggle('is-active', active);
+                            dot.setAttribute('aria-current', active ? 'true' : 'false');
+                        });
+                    }
+
+                    function stop() {
+                        if (timer) {
+                            clearInterval(timer);
+                            timer = null;
+                        }
+                    }
+
+                    function start() {
+                        if (reduceMotion) return;
+                        stop();
+                        timer = setInterval(function () { show(index + 1); }, interval);
+                    }
+
+                    var prev = slider.querySelector('.hero-prev');
+                    var next = slider.querySelector('.hero-next');
+                    if (prev) prev.addEventListener('click', function () { show(index - 1); start(); });
+                    if (next) next.addEventListener('click', function () { show(index + 1); start(); });
+
+                    dots.forEach(function (dot) {
+                        dot.addEventListener('click', function () {
+                            show(parseInt(dot.getAttribute('data-slide-to'), 10) || 0);
+                            start();
+                        });
+                    });
+
+                    // Pause while the user is interacting, resume afterwards.
+                    slider.addEventListener('mouseenter', stop);
+                    slider.addEventListener('mouseleave', start);
+                    slider.addEventListener('focusin', stop);
+                    slider.addEventListener('focusout', start);
+                    document.addEventListener('visibilitychange', function () {
+                        document.hidden ? stop() : start();
+                    });
+
+                    show(0);
+                    start();
+                })();
+            </script>
+        @endpush
+    @endif
 
     {{-- About Us --}}
     <section id="about" class="relative bg-[#FFFFFF] pt-8 pb-12 lg:py-16">
