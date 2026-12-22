@@ -55,7 +55,7 @@
         // Auto-change interval in milliseconds (default 3 seconds).
         $heroSlideInterval = max(1500, (int) \setting('hero_slide_interval', 5000));
     @endphp
-    <section id="home" class="hero-slider relative min-h-[85vh] lg:min-h-[88vh] flex items-center overflow-hidden bg-white">
+    <section id="home" class="hero-slider relative min-h-[45vh] sm:min-h-[60vh] lg:min-h-[88vh] flex items-center overflow-hidden bg-white">
         {{-- Right background image slideshow --}}
         <div class="absolute inset-0 z-0">
             @foreach($heroSlides as $index => $slide)
@@ -68,7 +68,7 @@
             <div class="hero-veil-b absolute inset-y-0 left-0 w-full md:w-3/5 bg-gradient-to-r from-white/90 via-white/80 to-transparent backdrop-blur-[3px] z-10 pointer-events-none"></div>
         </div>
 
-        <div class="hero-inner relative z-20 container mx-auto px-6 lg:px-16 pt-24 lg:pt-28 pb-24 lg:pb-32">
+        <div class="hero-inner relative z-20 container mx-auto px-6 lg:px-16 pt-20 pb-14 lg:pt-28 lg:pb-32">
             <div class="max-w-2xl lg:max-w-3xl">
                 @foreach($heroSlides as $index => $slide)
                     <div class="hero-content {{ $index === 0 ? 'is-active' : '' }}" data-slide-content="{{ $index }}" aria-hidden="{{ $index === 0 ? 'false' : 'true' }}">
@@ -230,9 +230,9 @@
 
             @if($products->count())
                 <div class="max-w-3xl mx-auto mb-8">
-                    <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+                    <div class="hot-products-head flex flex-wrap items-end justify-between gap-3 mb-4">
                         <div>
-                            <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-[#477694]">What We Do</span>
+                            <span class="hot-products-eyebrow text-[11px] font-bold uppercase tracking-[0.22em] text-[#477694]">What We Do</span>
                             <h3 class="text-2xl md:text-3xl font-extrabold text-[#101D2D] tracking-tight">Hot Products</h3>
                         </div>
                         <div class="flex items-center gap-2">

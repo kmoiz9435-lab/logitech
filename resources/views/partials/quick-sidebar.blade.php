@@ -108,7 +108,7 @@
     <button type="button" onclick="toggleMobileQuickSidebar()"
             class="w-12 h-12 rounded-full bg-[#477694] text-white shadow-xl flex items-center justify-center hover:bg-[#263746] transition-colors focus:outline-none"
             aria-label="Toggle quick contact toolbar" aria-controls="mobile-quick-sidebar-buttons" aria-expanded="false" id="mobile-sidebar-toggle-btn">
-        <i id="mobile-sidebar-toggle-icon" class="fa-solid fa-headset text-base transition-transform duration-300"></i>
+        <i id="mobile-sidebar-toggle-icon" class="fa-solid fa-comment-dots text-base transition-transform duration-300"></i>
     </button>
 </aside>
 
@@ -169,7 +169,7 @@
         } else {
             // Collapse
             box.classList.add('translate-x-[150%]', 'opacity-0', 'pointer-events-none');
-            icon.className = 'fa-solid fa-headset text-base transition-transform duration-300';
+            icon.className = 'fa-solid fa-comment-dots text-base transition-transform duration-300';
             if (btn) btn.setAttribute('aria-expanded', 'false');
             localStorage.setItem('mobile_quick_sidebar_open', '0');
         }
