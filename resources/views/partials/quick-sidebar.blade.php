@@ -71,27 +71,46 @@
     </button>
 </aside>
 
-{{-- Mobile Fixed Bottom Contact Bar --}}
-<nav class="fixed bottom-0 left-0 right-0 z-50 lg:hidden bg-white border-t border-[#DDE3E8] shadow-[0_-4px_16px_rgba(16,29,45,0.10)] pb-[env(safe-area-inset-bottom)]" aria-label="Quick Contact Bar">
-    <div class="grid grid-cols-4">
-        <a href="{{ \whatsapp_link(\setting('whatsapp_number'), 'Hello, I would like to inquire about induction heating machinery.') }}" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center gap-1 py-2 text-[#477694] hover:bg-[#F1F5F9] transition-colors">
-            <i class="fa-brands fa-whatsapp text-lg"></i>
-            <span class="text-[10px] font-semibold text-[#263746]">WhatsApp</span>
+{{-- Mobile Floating Quick Contact Toolbar (right-center) --}}
+<aside id="mobile-quick-sidebar" class="lg:hidden fixed right-3 top-1/2 -translate-y-1/2 z-50 flex flex-col items-center select-none" aria-label="Quick Contact Toolbar">
+    {{-- Action Buttons (Collapsible, collapsed by default) --}}
+    <div id="mobile-quick-sidebar-buttons" class="flex flex-col items-center gap-2 mb-2 transition-all duration-300 translate-x-[150%] opacity-0 pointer-events-none">
+        {{-- WhatsApp --}}
+        <a href="{{ \whatsapp_link(\setting('whatsapp_number'), 'Hello, I would like to inquire about induction heating machinery.') }}" target="_blank" rel="noopener noreferrer"
+           class="w-11 h-11 rounded-full bg-white text-[#25D366] border border-[#DDE3E8] shadow-lg flex items-center justify-center hover:bg-[#25D366] hover:text-white transition-colors"
+           aria-label="Contact on WhatsApp">
+            <i class="fa-brands fa-whatsapp text-xl"></i>
         </a>
-        <a href="{{ \mail_link(\setting('email', 'info@induheat.com')) }}" class="flex flex-col items-center justify-center gap-1 py-2 text-[#477694] hover:bg-[#F1F5F9] transition-colors">
+
+        {{-- Call --}}
+        <a href="{{ tel_link(setting('phone', '+92 300 123 4567')) }}"
+           class="w-11 h-11 rounded-full bg-white text-[#477694] border border-[#DDE3E8] shadow-lg flex items-center justify-center hover:bg-[#477694] hover:text-white transition-colors"
+           aria-label="Call Business Number">
+            <i class="fa-solid fa-phone text-base"></i>
+        </a>
+
+        {{-- Email --}}
+        <a href="{{ mail_link(setting('email', 'info@induheat.com')) }}"
+           class="w-11 h-11 rounded-full bg-white text-[#477694] border border-[#DDE3E8] shadow-lg flex items-center justify-center hover:bg-[#477694] hover:text-white transition-colors"
+           aria-label="Send Email">
             <i class="fa-solid fa-envelope text-base"></i>
-            <span class="text-[10px] font-semibold text-[#263746]">Email</span>
         </a>
-        <a href="{{ \setting('skype') ?: 'skype:info@induheat.com?chat' }}" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center gap-1 py-2 text-[#477694] hover:bg-[#F1F5F9] transition-colors">
-            <i class="fa-solid fa-comments text-base"></i>
-            <span class="text-[10px] font-semibold text-[#263746]">Chat</span>
-        </a>
-        <a href="{{ rtrim(route('home'), '/') }}/#quote" class="flex flex-col items-center justify-center gap-1 py-2 text-[#477694] hover:bg-[#F1F5F9] transition-colors">
+
+        {{-- Inquiry Form --}}
+        <a href="{{ rtrim(route('home'), '/') }}/#quote"
+           class="w-11 h-11 rounded-full bg-white text-[#477694] border border-[#DDE3E8] shadow-lg flex items-center justify-center hover:bg-[#477694] hover:text-white transition-colors"
+           aria-label="Leave a Message">
             <i class="fa-solid fa-file-pen text-base"></i>
-            <span class="text-[10px] font-semibold text-[#263746]">Inquiry</span>
         </a>
     </div>
-</nav>
+
+    {{-- Toggle Button (Always Visible) --}}
+    <button type="button" onclick="toggleMobileQuickSidebar()"
+            class="w-12 h-12 rounded-full bg-[#477694] text-white shadow-xl flex items-center justify-center hover:bg-[#263746] transition-colors focus:outline-none"
+            aria-label="Toggle quick contact toolbar" aria-controls="mobile-quick-sidebar-buttons" aria-expanded="false" id="mobile-sidebar-toggle-btn">
+        <i id="mobile-sidebar-toggle-icon" class="fa-solid fa-headset text-base transition-transform duration-300"></i>
+    </button>
+</aside>
 
 <script>
     function toggleQuickSidebar() {
@@ -128,6 +147,43 @@
                 btnBox.classList.add('translate-x-full', 'opacity-0', 'pointer-events-none');
                 icon.className = 'fa-solid fa-chevron-left text-base';
                 if (tip) tip.textContent = 'Expand Sidebar';
+            }
+        }
+    });
+
+    // Mobile floating toolbar toggle (collapsed by default)
+    function toggleMobileQuickSidebar() {
+        const box = document.getElementById('mobile-quick-sidebar-buttons');
+        const icon = document.getElementById('mobile-sidebar-toggle-icon');
+        const btn = document.getElementById('mobile-sidebar-toggle-btn');
+        if (!box || !icon) return;
+
+        const isHidden = box.classList.contains('pointer-events-none');
+
+        if (isHidden) {
+            // Expand
+            box.classList.remove('translate-x-[150%]', 'opacity-0', 'pointer-events-none');
+            icon.className = 'fa-solid fa-xmark text-base transition-transform duration-300';
+            if (btn) btn.setAttribute('aria-expanded', 'true');
+            localStorage.setItem('mobile_quick_sidebar_open', '1');
+        } else {
+            // Collapse
+            box.classList.add('translate-x-[150%]', 'opacity-0', 'pointer-events-none');
+            icon.className = 'fa-solid fa-headset text-base transition-transform duration-300';
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+            localStorage.setItem('mobile_quick_sidebar_open', '0');
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        if (localStorage.getItem('mobile_quick_sidebar_open') === '1') {
+            const box = document.getElementById('mobile-quick-sidebar-buttons');
+            const icon = document.getElementById('mobile-sidebar-toggle-icon');
+            const btn = document.getElementById('mobile-sidebar-toggle-btn');
+            if (box && icon) {
+                box.classList.remove('translate-x-[150%]', 'opacity-0', 'pointer-events-none');
+                icon.className = 'fa-solid fa-xmark text-base';
+                if (btn) btn.setAttribute('aria-expanded', 'true');
             }
         }
     });

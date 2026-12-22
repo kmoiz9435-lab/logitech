@@ -134,6 +134,17 @@ const initHotProductsAccordion = () => {
             }
         });
     });
+
+    // On phones/tablets start with every hot product collapsed so the list stays compact.
+    if (window.matchMedia('(max-width: 1023.98px)').matches) {
+        items.forEach(item => {
+            item.classList.remove('is-open');
+            const toggle = item.querySelector('.hot-product-toggle');
+            const panel = item.querySelector('.hot-product-panel');
+            if (toggle) toggle.setAttribute('aria-expanded', 'false');
+            if (panel) panel.classList.add('hidden');
+        });
+    }
 };
 
 const initReadMore = () => {

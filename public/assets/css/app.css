@@ -236,16 +236,16 @@ body h6 {
    ------------------------------------------------------------------ */
 @media (max-width: 1023.98px) {
     #home.hero-slider {
-        min-height: max(52vh, 23rem);
+        min-height: max(18rem, 34vh);
         align-items: stretch;
     }
 
     #home .hero-inner {
         display: flex;
         flex-direction: column;
-        justify-content: flex-end;
-        padding-top: 6.5rem;
-        padding-bottom: 5rem;
+        justify-content: flex-start;
+        padding-top: 5.5rem;
+        padding-bottom: 3.5rem;
     }
 
     #home .hero-slide img {
@@ -271,13 +271,13 @@ body h6 {
     #home .hero-heading {
         color: #fff !important;
         font-family: 'Barlow Condensed', 'Manrope', sans-serif;
-        font-size: clamp(2rem, 8.8vw, 3.4rem);
+        font-size: clamp(1.7rem, 7.6vw, 2.9rem);
         font-weight: 700;
-        line-height: 1.03;
+        line-height: 1.05;
         letter-spacing: 0.012em;
         text-transform: uppercase;
         text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
-        margin-bottom: 1.25rem;
+        margin-bottom: 1rem;
     }
 
     #home .hero-heading span {
@@ -296,9 +296,9 @@ body h6 {
         justify-content: center;
         gap: 0.4rem;
         border-radius: 0.2rem;
-        padding: 0.9rem clamp(0.55rem, 3vw, 1.5rem);
+        padding: 0.8rem clamp(0.55rem, 3vw, 1.5rem);
         font-family: 'Barlow Condensed', 'Manrope', sans-serif;
-        font-size: clamp(0.78rem, 3.7vw, 1.2rem);
+        font-size: clamp(0.75rem, 3.4vw, 1.05rem);
         font-weight: 700;
         line-height: 1;
         letter-spacing: 0.03em;
@@ -328,45 +328,77 @@ body h6 {
     }
 
     #home .hero-slider-controls {
-        bottom: 1.25rem;
-        right: 1rem;
-        gap: 0.5rem;
+        bottom: 0.85rem;
+        left: 1rem;
+        right: auto;
+        gap: 0.35rem;
     }
 
     #home .hero-prev,
     #home .hero-next {
-        width: 2.75rem;
-        height: 2.75rem;
-        color: #fff;
+        display: none;
     }
 
-    #home .hero-prev i,
-    #home .hero-next i {
-        font-size: 1.7rem;
+    #home .hero-dot {
+        width: 0.55rem;
+        height: 0.55rem;
+        background: rgba(255, 255, 255, 0.6);
     }
 
-    #home .hero-prev:hover,
-    #home .hero-next:hover {
-        color: rgba(255, 255, 255, 0.75);
+    #home .hero-dot.is-active {
+        width: 1.35rem;
+        background: #ffffff;
     }
 
     #home .hero-wave {
-        height: 1.25rem;
+        height: 0.85rem;
     }
 
     #products {
-        padding-top: 2rem;
+        padding-top: 1.5rem;
+        padding-bottom: 2.5rem;
     }
 
     #products .products-intro {
         display: none;
+    }
+
+    #products .filter-chips {
+        display: none;
+    }
+
+    #products .hot-product-item {
+        border-radius: 0.3rem;
+    }
+
+    #products .hot-product-toggle {
+        padding: 0.8rem 0.9rem;
+        font-size: 0.82rem;
+    }
+
+    #products .hot-product-item:first-child .hot-product-toggle {
+        background-color: #2E6DA4 !important;
+        color: #ffffff !important;
+    }
+
+    #products .hot-product-panel {
+        padding: 0.75rem;
+    }
+
+    #products .hot-product-panel img {
+        width: 3.5rem;
+        height: 3.5rem;
+    }
+
+    #products .hot-product-panel p {
+        font-size: 0.7rem;
     }
 }
 
 /* Extra-narrow phones: keep heading and both buttons inside the row */
 @media (max-width: 339.98px) {
     #home .hero-heading {
-        font-size: 1.85rem;
+        font-size: 1.45rem;
     }
 
     #home .hero-actions {
@@ -374,8 +406,8 @@ body h6 {
     }
 
     #home .hero-btn {
-        font-size: 0.7rem;
-        padding: 0.8rem 0.4rem;
+        font-size: 0.68rem;
+        padding: 0.72rem 0.35rem;
         gap: 0.3rem;
         letter-spacing: 0.01em;
     }

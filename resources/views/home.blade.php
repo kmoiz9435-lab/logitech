@@ -236,7 +236,7 @@
                             <h3 class="text-2xl md:text-3xl font-extrabold text-[#101D2D] tracking-tight">Hot Products</h3>
                         </div>
                         <div class="flex items-center gap-2">
-                            <a href="{{ route('products.index') }}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#64748B] text-white text-[11px] sm:text-xs font-bold uppercase tracking-wide hover:bg-[#475569] transition-colors">{{ \setting('products_all_label', 'View All') }}</a>
+                            <a href="{{ route('products.index') }}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#64748B] text-white text-[11px] sm:text-xs font-bold uppercase tracking-wide hover:bg-[#475569] transition-colors">{{ \setting('products_all_label', 'View All') }} <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
                             <a href="{{ \whatsapp_link(\setting('whatsapp_number'), 'Hello, I would like to know more about your hot products.') }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-white border border-[#DDE3E8] text-[#101D2D] text-[11px] sm:text-xs font-bold uppercase tracking-wide hover:bg-[#477694] hover:border-[#477694] hover:text-white transition-colors">Chat Now <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
                         </div>
                     </div>
@@ -355,14 +355,14 @@
                     <p class="text-[#64748B] text-base md:text-lg leading-relaxed">{{ \section_value('clients', 'sub_heading', 'Companies that trust our induction heating systems in their production lines.') }}</p>
                 </div>
                 @if($clients->count())
-                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+                    <div class="grid grid-cols-3 gap-2.5 sm:gap-4 max-w-3xl mx-auto">
                         @foreach($clients as $client)
                             @php $clientTag = $client->website_url ? 'a' : 'div'; @endphp
-                            <{{ $clientTag }} @if($client->website_url) href="{{ $client->website_url }}" target="_blank" rel="noopener noreferrer" @endif class="group bg-white rounded-xl border border-[#AEB6BB]/40 h-28 sm:h-32 flex items-center justify-center p-3 sm:p-4 shadow-sm hover:shadow-md hover:border-[#477694] transition-all">
+                            <{{ $clientTag }} @if($client->website_url) href="{{ $client->website_url }}" target="_blank" rel="noopener noreferrer" @endif class="group bg-white rounded-xl border border-[#AEB6BB]/40 h-20 sm:h-28 flex items-center justify-center p-2 sm:p-3 shadow-sm hover:shadow-md hover:border-[#477694] transition-all">
                                 @if($client->logo)
-                                    <img src="{{ $client->logo_url }}" alt="{{ $client->name }}" class="max-h-16 sm:max-h-20 max-w-full object-contain transition-transform duration-300 group-hover:scale-105" loading="lazy">
+                                    <img src="{{ $client->logo_url }}" alt="{{ $client->name }}" class="max-h-10 sm:max-h-16 max-w-full object-contain transition-transform duration-300 group-hover:scale-105" loading="lazy">
                                 @else
-                                    <span class="text-center text-sm sm:text-base font-extrabold text-[#263746] group-hover:text-[#477694] transition-colors">{{ $client->name }}</span>
+                                    <span class="text-center text-[11px] sm:text-base font-extrabold leading-tight break-words text-[#263746] group-hover:text-[#477694] transition-colors">{{ $client->name }}</span>
                                 @endif
                             </{{ $clientTag }}>
                         @endforeach
