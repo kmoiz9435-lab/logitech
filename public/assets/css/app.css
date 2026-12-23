@@ -236,7 +236,7 @@ body h6 {
    ------------------------------------------------------------------ */
 @media (max-width: 1023.98px) {
     #home.hero-slider {
-        min-height: max(14.5rem, 28vh);
+        min-height: max(12rem, 23vh);
         align-items: stretch;
     }
 
@@ -244,8 +244,8 @@ body h6 {
         display: flex;
         flex-direction: column;
         justify-content: flex-start;
-        padding-top: 5rem;
-        padding-bottom: 2rem;
+        padding-top: 4.75rem;
+        padding-bottom: 1.55rem;
     }
 
     #home .hero-slide img {
@@ -271,13 +271,13 @@ body h6 {
     #home .hero-heading {
         color: #fff !important;
         font-family: 'Barlow Condensed', 'Manrope', sans-serif;
-        font-size: clamp(1.7rem, 7.6vw, 2.9rem);
+        font-size: clamp(1.25rem, 5.5vw, 2.05rem);
         font-weight: 700;
         line-height: 1.05;
         letter-spacing: 0.012em;
         text-transform: uppercase;
         text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
-        margin-bottom: 0.85rem;
+        margin-bottom: 0.6rem;
     }
 
     #home .hero-heading span {
@@ -296,15 +296,15 @@ body h6 {
         justify-content: center;
         gap: 0.4rem;
         border-radius: 0.2rem;
-        padding: 0.72rem clamp(0.5rem, 2.8vw, 1.35rem);
+        padding: 0.55rem clamp(0.45rem, 2.6vw, 1.2rem);
         font-family: 'Barlow Condensed', 'Manrope', sans-serif;
-        font-size: clamp(0.75rem, 3.4vw, 1.05rem);
+        font-size: clamp(0.68rem, 3vw, 0.95rem);
         font-weight: 700;
         line-height: 1;
         letter-spacing: 0.03em;
         text-transform: uppercase;
         white-space: nowrap;
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+        box-shadow: 0 5px 14px rgba(0, 0, 0, 0.22);
     }
 
     #home .hero-btn-primary {
@@ -328,7 +328,7 @@ body h6 {
     }
 
     #home .hero-slider-controls {
-        bottom: 0.65rem;
+        bottom: 0.5rem;
         left: 0.85rem;
         right: auto;
         gap: 0.3rem;
@@ -340,18 +340,18 @@ body h6 {
     }
 
     #home .hero-dot {
-        width: 0.5rem;
-        height: 0.5rem;
+        width: 0.45rem;
+        height: 0.45rem;
         background: rgba(255, 255, 255, 0.6);
     }
 
     #home .hero-dot.is-active {
-        width: 1.2rem;
+        width: 1.1rem;
         background: #ffffff;
     }
 
     #home .hero-wave {
-        height: 0.55rem;
+        height: 0.45rem;
     }
 
     #products {
@@ -456,17 +456,17 @@ body h6 {
 /* Extra-narrow phones: keep heading and both buttons inside the row */
 @media (max-width: 339.98px) {
     #home .hero-heading {
-        font-size: 1.45rem;
+        font-size: 1.15rem;
     }
 
     #home .hero-actions {
-        gap: 0.4rem;
+        gap: 0.3rem;
     }
 
     #home .hero-btn {
-        font-size: 0.68rem;
-        padding: 0.72rem 0.35rem;
-        gap: 0.3rem;
+        font-size: 0.62rem;
+        padding: 0.5rem 0.32rem;
+        gap: 0.28rem;
         letter-spacing: 0.01em;
     }
 }

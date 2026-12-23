@@ -3,13 +3,13 @@
     
     <div id="quick-sidebar-buttons" class="flex flex-col shadow-2xl rounded-tl-lg overflow-visible transition-all duration-300">
         
-        <a href="<?php echo e(setting('skype', 'skype:info@induheat.com?chat')); ?>" target="_blank" rel="noopener noreferrer"
+        <a href="<?php echo e(\whatsapp_link(\setting('whatsapp_number'), 'Hello, I would like to inquire about induction heating machinery.')); ?>" target="_blank" rel="noopener noreferrer"
            class="group relative w-11 h-11 sm:w-12 sm:h-12 bg-[#DDE3E8] text-[#477694] hover:bg-[#477694] hover:text-white flex items-center justify-center transition-all duration-200"
-           aria-label="Contact on Skype">
-            <i class="fa-brands fa-skype text-xl transition-transform group-hover:scale-110"></i>
+           aria-label="Contact on WhatsApp">
+            <i class="fa-brands fa-whatsapp text-xl transition-transform group-hover:scale-110"></i>
             
             <span class="absolute right-full mr-3 px-3 py-1.5 bg-[#263746] text-white text-xs font-semibold rounded-md shadow-xl whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 translate-x-2 group-hover:translate-x-0 z-50">
-                Skype Us
+                WhatsApp Us
             </span>
         </a>
 

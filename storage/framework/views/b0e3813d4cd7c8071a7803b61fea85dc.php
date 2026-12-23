@@ -17,9 +17,9 @@
 
 <nav id="main-navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200/80 transition-all duration-300">
     <div class="container mx-auto px-4 sm:px-6 lg:px-16">
-        <div class="flex items-center justify-between gap-1 sm:gap-2 h-20">
+        <div class="flex items-center justify-between gap-1 sm:gap-2 h-14 sm:h-16 lg:h-20">
             <a href="<?php echo e(route('home')); ?>" class="flex items-center min-w-0">
-                <img src="<?php echo e(media_url(setting('logo'), 'assets/images/logo.png')); ?>" alt="<?php echo e(setting('company_name', 'InduHeat Systems')); ?>" class="w-[138px] sm:w-[173px] lg:w-[156px] xl:w-[190px] h-auto max-w-full object-contain object-left">
+                <img src="<?php echo e(media_url(setting('logo'), 'assets/images/logo.png')); ?>" alt="<?php echo e(setting('company_name', 'InduHeat Systems')); ?>" class="w-[94px] sm:w-[120px] lg:w-[156px] xl:w-[190px] h-auto max-w-full object-contain object-left">
             </a>
 
             <div class="hidden lg:flex flex-1 justify-center items-center gap-0.5 xl:gap-1 bg-white border border-gray-300/80 rounded-full px-2 xl:px-4 py-1.5 shadow-sm mx-2 xl:mx-6">
@@ -46,13 +46,13 @@
             </div>
 
             <div class="flex items-center gap-0.5 sm:gap-2 shrink-0">
-                <button id="nav-search-btn" type="button" class="p-2 text-[#1C2C39] hover:text-[#366787] transition-colors focus:outline-none" aria-label="Search products">
-                    <i class="fa-solid fa-magnifying-glass text-lg"></i>
+                <button id="nav-search-btn" type="button" class="p-1 sm:p-2 text-[#1C2C39] hover:text-[#366787] transition-colors focus:outline-none" aria-label="Search products">
+                    <i class="fa-solid fa-magnifying-glass text-sm sm:text-lg"></i>
                 </button>
 
                 <div class="relative">
-                    <button id="nav-lang-btn" type="button" class="p-2 text-[#1C2C39] hover:text-[#366787] transition-colors focus:outline-none" aria-label="Language">
-                        <i class="fa-solid fa-globe text-lg"></i>
+                    <button id="nav-lang-btn" type="button" class="p-1 sm:p-2 text-[#1C2C39] hover:text-[#366787] transition-colors focus:outline-none" aria-label="Language">
+                        <i class="fa-solid fa-globe text-sm sm:text-lg"></i>
                     </button>
                     <div id="nav-lang-menu" class="hidden absolute right-0 mt-2 w-44 bg-white border border-gray-200 rounded-xl shadow-xl py-2 z-50">
                         <button type="button" class="w-full flex items-center justify-between px-4 py-2 text-sm text-[#1C2C39] bg-gray-50 font-semibold">
@@ -72,8 +72,8 @@
                     </a>
                 <?php endif; ?>
 
-                <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 text-[#1C2C39] hover:text-[#366787] transition-colors focus:outline-none" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
-                    <i class="fa-solid fa-bars text-2xl"></i>
+                <button id="mobile-menu-btn" type="button" class="lg:hidden p-1 sm:p-2 text-[#1C2C39] hover:text-[#366787] transition-colors focus:outline-none" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
+                    <i class="fa-solid fa-bars text-lg sm:text-2xl"></i>
                 </button>
             </div>
         </div>
@@ -146,8 +146,8 @@
         mobileMenuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
         if (mobileMenuIcon) {
             mobileMenuIcon.className = open
-                ? 'fa-solid fa-xmark text-2xl text-[#1C2C39]'
-                : 'fa-solid fa-bars text-2xl text-[#1C2C39]';
+                ? 'fa-solid fa-xmark text-lg sm:text-2xl text-[#1C2C39]'
+                : 'fa-solid fa-bars text-lg sm:text-2xl text-[#1C2C39]';
         }
     };
 

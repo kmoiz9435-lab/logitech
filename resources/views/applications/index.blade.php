@@ -2,8 +2,8 @@
 
 @section('content')
     <section class="relative min-h-[38vh] flex items-end overflow-hidden">
-        <img src="{{ media_url(section_value('applications', 'image'), 'uploads/seed/hero-induction.jpg') }}" alt="Applications" class="absolute inset-0 w-full h-full object-cover z-0 opacity-25 scale-105">
-        <div class="absolute inset-0 bg-gradient-to-t from-[#263746] via-[#263746]/80 to-[#263746]/40 z-10"></div>
+        <img src="{{ media_url(section_value('applications', 'image'), 'uploads/seed/gallery-3.jpg') }}" alt="Applications" class="absolute inset-0 w-full h-full object-cover z-0 opacity-60 scale-105">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#263746] via-[#263746]/70 to-[#263746]/25 z-10"></div>
         <div class="relative z-20 container mx-auto px-6 lg:px-16 pb-16 pt-36">
             <nav aria-label="Breadcrumb" class="text-xs font-medium text-[#AEB6BB] mb-4">
                 <ol class="flex items-center gap-2"><li><a href="{{ route('home') }}" class="hover:text-white">{{ setting('nav_home_label', 'Home') }}</a></li><li>/</li><li class="text-white font-semibold">{{ setting('nav_applications_label', 'Applications') }}</li></ol>

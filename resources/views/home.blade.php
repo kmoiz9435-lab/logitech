@@ -111,7 +111,7 @@
 
         @if($heroSlides->count() > 1)
             {{-- Slideshow Controls --}}
-            <div class="hero-slider-controls absolute bottom-6 right-6 lg:bottom-32 lg:right-16 z-30 flex items-center gap-3 sm:gap-4">
+            <div class="hero-slider-controls absolute bottom-2 right-4 lg:bottom-4 lg:right-16 z-30 flex items-center gap-3 sm:gap-4">
                 <button type="button" class="hero-prev w-10 h-10 flex items-center justify-center text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.55)] hover:text-[#dce8f2] transition-colors" aria-label="Previous slide">
                     <i class="fa-solid fa-chevron-left text-2xl"></i>
                 </button>
