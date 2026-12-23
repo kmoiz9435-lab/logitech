@@ -1,14 +1,14 @@
 {{-- Floating Quick Contact Sidebar --}}
-<aside id="floating-quick-sidebar" class="hidden lg:flex fixed right-0 top-1/2 -translate-y-1/2 z-50 flex-col items-end select-none transition-all duration-300" aria-label="Quick Contact Toolbar">
+<aside id="floating-quick-sidebar" class="hidden lg:flex fixed left-0 top-1/2 -translate-y-1/2 z-50 flex-col items-start select-none transition-all duration-300" aria-label="Quick Contact Toolbar">
     {{-- Top 5 Action Buttons (Collapsible) --}}
-    <div id="quick-sidebar-buttons" class="flex flex-col shadow-2xl rounded-tl-lg overflow-visible transition-all duration-300">
+    <div id="quick-sidebar-buttons" class="flex flex-col shadow-2xl rounded-tr-lg overflow-visible transition-all duration-300">
         {{-- 1. WhatsApp --}}
         <a href="{{ \whatsapp_link(\setting('whatsapp_number'), 'Hello, I would like to inquire about induction heating machinery.') }}" target="_blank" rel="noopener noreferrer"
            class="group relative w-11 h-11 sm:w-12 sm:h-12 bg-[#DDE3E8] text-[#477694] hover:bg-[#477694] hover:text-white flex items-center justify-center transition-all duration-200"
            aria-label="Contact on WhatsApp">
             <i class="fa-brands fa-whatsapp text-xl transition-transform group-hover:scale-110"></i>
             {{-- Tooltip --}}
-            <span class="absolute right-full mr-3 px-3 py-1.5 bg-[#263746] text-white text-xs font-semibold rounded-md shadow-xl whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 translate-x-2 group-hover:translate-x-0 z-50">
+            <span class="absolute left-full ml-3 px-3 py-1.5 bg-[#263746] text-white text-xs font-semibold rounded-md shadow-xl whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 -translate-x-2 group-hover:translate-x-0 z-50">
                 WhatsApp Us
             </span>
         </a>
@@ -19,7 +19,7 @@
            aria-label="Send Email">
             <i class="fa-solid fa-envelope text-lg transition-transform group-hover:scale-110"></i>
             {{-- Tooltip --}}
-            <span class="absolute right-full mr-3 px-3 py-1.5 bg-[#263746] text-white text-xs font-semibold rounded-md shadow-xl whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 translate-x-2 group-hover:translate-x-0 z-50">
+            <span class="absolute left-full ml-3 px-3 py-1.5 bg-[#263746] text-white text-xs font-semibold rounded-md shadow-xl whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 -translate-x-2 group-hover:translate-x-0 z-50">
                 {{ setting('email', 'info@induheat.com') }}
             </span>
         </a>
@@ -30,7 +30,7 @@
            aria-label="Call Business Number">
             <i class="fa-solid fa-phone text-lg transition-transform group-hover:scale-110"></i>
             {{-- Tooltip --}}
-            <span class="absolute right-full mr-3 px-3 py-1.5 bg-[#263746] text-white text-xs font-semibold rounded-md shadow-xl whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 translate-x-2 group-hover:translate-x-0 z-50">
+            <span class="absolute left-full ml-3 px-3 py-1.5 bg-[#263746] text-white text-xs font-semibold rounded-md shadow-xl whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 -translate-x-2 group-hover:translate-x-0 z-50">
                 {{ setting('phone', '+92 300 123 4567') }}
             </span>
         </a>
@@ -41,7 +41,7 @@
            aria-label="Leave a Message">
             <i class="fa-solid fa-file-pen text-lg transition-transform group-hover:scale-110"></i>
             {{-- Tooltip --}}
-            <span class="absolute right-full mr-3 px-3 py-1.5 bg-[#263746] text-white text-xs font-semibold rounded-md shadow-xl whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 translate-x-2 group-hover:translate-x-0 z-50">
+            <span class="absolute left-full ml-3 px-3 py-1.5 bg-[#263746] text-white text-xs font-semibold rounded-md shadow-xl whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 -translate-x-2 group-hover:translate-x-0 z-50">
                 Send Inquiry
             </span>
         </a>
@@ -53,7 +53,7 @@
             <span class="w-4 h-0.5 bg-current mb-0.5 rounded-full"></span>
             <i class="fa-solid fa-arrow-up text-sm transition-transform group-hover:-translate-y-0.5"></i>
             {{-- Tooltip --}}
-            <span class="absolute right-full mr-3 px-3 py-1.5 bg-[#263746] text-white text-xs font-semibold rounded-md shadow-xl whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 translate-x-2 group-hover:translate-x-0 z-50">
+            <span class="absolute left-full ml-3 px-3 py-1.5 bg-[#263746] text-white text-xs font-semibold rounded-md shadow-xl whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 -translate-x-2 group-hover:translate-x-0 z-50">
                 Back to Top
             </span>
         </button>
@@ -61,11 +61,11 @@
 
     {{-- 6. Expand / Collapse Arrow Button (Always Visible) --}}
     <button type="button" onclick="toggleQuickSidebar()"
-            class="group relative w-11 h-11 sm:w-12 sm:h-12 bg-[#477694] text-white hover:bg-[#263746] flex items-center justify-center shadow-2xl rounded-bl-lg transition-colors focus:outline-none"
+            class="group relative w-11 h-11 sm:w-12 sm:h-12 bg-[#477694] text-white hover:bg-[#263746] flex items-center justify-center shadow-2xl rounded-br-lg transition-colors focus:outline-none"
             aria-label="Toggle Quick Contact Sidebar">
-        <i id="sidebar-toggle-icon" class="fa-solid fa-chevron-right text-base transition-transform duration-300"></i>
+        <i id="sidebar-toggle-icon" class="fa-solid fa-chevron-left text-base transition-transform duration-300"></i>
         {{-- Tooltip --}}
-        <span id="sidebar-toggle-tip" class="absolute right-full mr-3 px-3 py-1.5 bg-[#263746] text-white text-xs font-semibold rounded-md shadow-xl whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 translate-x-2 group-hover:translate-x-0 z-50">
+        <span id="sidebar-toggle-tip" class="absolute left-full ml-3 px-3 py-1.5 bg-[#263746] text-white text-xs font-semibold rounded-md shadow-xl whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 -translate-x-2 group-hover:translate-x-0 z-50">
             Collapse Sidebar
         </span>
     </button>
@@ -75,13 +75,6 @@
 <aside id="mobile-quick-sidebar" class="lg:hidden fixed right-3 top-1/2 -translate-y-1/2 z-50 flex flex-col items-center select-none" aria-label="Quick Contact Toolbar">
     {{-- Action Buttons (Collapsible, collapsed by default) --}}
     <div id="mobile-quick-sidebar-buttons" class="flex flex-col items-center gap-2 mb-2 transition-all duration-300 translate-x-[150%] opacity-0 pointer-events-none">
-        {{-- WhatsApp --}}
-        <a href="{{ \whatsapp_link(\setting('whatsapp_number'), 'Hello, I would like to inquire about induction heating machinery.') }}" target="_blank" rel="noopener noreferrer"
-           class="w-11 h-11 rounded-full bg-white text-[#25D366] border border-[#DDE3E8] shadow-lg flex items-center justify-center hover:bg-[#25D366] hover:text-white transition-colors"
-           aria-label="Contact on WhatsApp">
-            <i class="fa-brands fa-whatsapp text-xl"></i>
-        </a>
-
         {{-- Call --}}
         <a href="{{ tel_link(setting('phone', '+92 300 123 4567')) }}"
            class="w-11 h-11 rounded-full bg-white text-[#477694] border border-[#DDE3E8] shadow-lg flex items-center justify-center hover:bg-[#477694] hover:text-white transition-colors"
@@ -104,6 +97,13 @@
         </a>
     </div>
 
+    {{-- WhatsApp Button (Always Visible) --}}
+    <a href="{{ \whatsapp_link(\setting('whatsapp_number'), 'Hello, I would like to inquire about induction heating machinery.') }}" target="_blank" rel="noopener noreferrer"
+       class="w-12 h-12 mb-2 rounded-full bg-[#25D366] text-white border-2 border-white shadow-lg flex items-center justify-center hover:bg-[#1EBE5A] transition-colors"
+       aria-label="Contact on WhatsApp">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+    </a>
+
     {{-- Toggle Button (Always Visible) --}}
     <button type="button" onclick="toggleMobileQuickSidebar()"
             class="w-12 h-12 rounded-full bg-[#477694] text-white shadow-xl flex items-center justify-center hover:bg-[#263746] transition-colors focus:outline-none"
@@ -120,18 +120,18 @@
         
         if (!btnBox || !icon) return;
 
-        const isHidden = btnBox.classList.contains('translate-x-full');
+        const isHidden = btnBox.classList.contains('-translate-x-full');
 
         if (isHidden) {
             // Expand
-            btnBox.classList.remove('translate-x-full', 'opacity-0', 'pointer-events-none');
-            icon.className = 'fa-solid fa-chevron-right text-base transition-transform duration-300';
+            btnBox.classList.remove('-translate-x-full', 'opacity-0', 'pointer-events-none');
+            icon.className = 'fa-solid fa-chevron-left text-base transition-transform duration-300';
             if (tip) tip.textContent = 'Collapse Sidebar';
             localStorage.setItem('quick_sidebar_hidden', '0');
         } else {
             // Collapse
-            btnBox.classList.add('translate-x-full', 'opacity-0', 'pointer-events-none');
-            icon.className = 'fa-solid fa-chevron-left text-base transition-transform duration-300';
+            btnBox.classList.add('-translate-x-full', 'opacity-0', 'pointer-events-none');
+            icon.className = 'fa-solid fa-chevron-right text-base transition-transform duration-300';
             if (tip) tip.textContent = 'Expand Sidebar';
             localStorage.setItem('quick_sidebar_hidden', '1');
         }
@@ -144,8 +144,8 @@
             const icon = document.getElementById('sidebar-toggle-icon');
             const tip = document.getElementById('sidebar-toggle-tip');
             if (btnBox && icon) {
-                btnBox.classList.add('translate-x-full', 'opacity-0', 'pointer-events-none');
-                icon.className = 'fa-solid fa-chevron-left text-base';
+                btnBox.classList.add('-translate-x-full', 'opacity-0', 'pointer-events-none');
+                icon.className = 'fa-solid fa-chevron-right text-base';
                 if (tip) tip.textContent = 'Expand Sidebar';
             }
         }

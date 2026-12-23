@@ -19,7 +19,7 @@
     <div class="container mx-auto px-4 sm:px-6 lg:px-16">
         <div class="flex items-center justify-between gap-1 sm:gap-2 h-14 sm:h-16 lg:h-20">
             <a href="{{ route('home') }}" class="flex items-center min-w-0">
-                <img src="{{ media_url(setting('logo'), 'assets/images/logo.png') }}" alt="{{ setting('company_name', 'InduHeat Systems') }}" class="w-[94px] sm:w-[120px] lg:w-[156px] xl:w-[190px] h-auto max-w-full object-contain object-left">
+                <img src="{{ media_url(setting('logo'), 'assets/images/logo.png') }}" alt="{{ setting('company_name', 'InduHeat Systems') }}" class="h-11 sm:h-12 lg:h-14 xl:h-16 w-auto max-w-full object-contain object-left">
             </a>
 
             <div class="hidden lg:flex flex-1 justify-center items-center gap-0.5 xl:gap-1 bg-white border border-gray-300/80 rounded-full px-2 xl:px-4 py-1.5 shadow-sm mx-2 xl:mx-6">

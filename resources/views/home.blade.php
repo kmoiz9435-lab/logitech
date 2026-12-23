@@ -64,8 +64,8 @@
                 </div>
             @endforeach
             {{-- Soft White Gradient + Frosted Glass Blur between image and text --}}
-            <div class="hero-veil-a absolute inset-0 bg-gradient-to-r from-white via-white/90 md:via-white/75 to-transparent/10 backdrop-blur-[2px] z-10 pointer-events-none"></div>
-            <div class="hero-veil-b absolute inset-y-0 left-0 w-full md:w-3/5 bg-gradient-to-r from-white/90 via-white/80 to-transparent backdrop-blur-[3px] z-10 pointer-events-none"></div>
+            <div class="hero-veil-a absolute inset-0 bg-gradient-to-r from-white via-white/85 md:via-white/60 to-transparent/10 backdrop-blur-[2px] z-10 pointer-events-none"></div>
+            <div class="hero-veil-b absolute inset-y-0 left-0 w-full md:w-3/5 bg-gradient-to-r from-white/85 via-white/65 to-transparent backdrop-blur-[3px] z-10 pointer-events-none"></div>
         </div>
 
         <div class="hero-inner relative z-20 container mx-auto px-6 lg:px-16 pt-20 pb-14 lg:pt-28 lg:pb-32">
