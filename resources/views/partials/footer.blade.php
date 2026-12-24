@@ -16,7 +16,7 @@
             {{-- Brand / About --}}
             <div>
                 <a href="{{ route('home') }}" class="inline-flex items-center mb-4">
-                    <img src="{{ media_url(setting('logo_white', setting('logo')), 'assets/images/logo-white.png') }}" alt="{{ setting('company_name', 'InduHeat Systems') }}" class="h-12 w-auto">
+                    <img src="{{ media_url(setting('logo_white', setting('logo')), 'assets/images/logo-white.png') }}?v={{ filemtime(public_path('assets/images/logo-white.png')) }}" alt="{{ setting('company_name', 'InduHeat Systems') }}" class="h-12 w-auto">
                 </a>
                 <h3 class="text-sm font-bold uppercase tracking-[0.18em] text-white mb-3">{{ setting('footer_about_heading', 'About Us') }}</h3>
                 <p class="text-sm leading-relaxed text-[#F5F5F5]/70">

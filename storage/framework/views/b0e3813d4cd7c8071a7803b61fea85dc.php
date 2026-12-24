@@ -10,22 +10,25 @@
             ],
         ],
         ['label' => \setting('nav_applications_label', 'Applications'), 'href' => route('applications.index'), 'items' => []],
+        ['label' => \setting('nav_industries_label', 'Industries'), 'href' => route('industries.index'), 'items' => []],
         ['label' => \setting('nav_clients_label', 'Our Clients'), 'href' => $navHomeUrl.'#clients', 'items' => []],
+        ['label' => \setting('nav_gallery_label', 'Gallery'), 'href' => route('gallery.index'), 'items' => []],
+        ['label' => \setting('nav_about_label', 'About Us'), 'href' => route('about'), 'items' => []],
         ['label' => \setting('nav_contact_label', 'Contact'), 'href' => $navHomeUrl.'#contact', 'items' => []],
     ];
 ?>
 
 <nav id="main-navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200/80 transition-all duration-300">
-    <div class="container mx-auto px-4 sm:px-6 lg:px-16">
+    <div class="container mx-auto px-3 sm:px-6 lg:px-16">
         <div class="flex items-center justify-between gap-1 sm:gap-2 h-14 sm:h-16 lg:h-20">
-            <a href="<?php echo e(route('home')); ?>" class="flex items-center min-w-0">
-                <img src="<?php echo e(media_url(setting('logo'), 'assets/images/logo.png')); ?>" alt="<?php echo e(setting('company_name', 'InduHeat Systems')); ?>" class="h-11 sm:h-12 lg:h-14 xl:h-16 w-auto max-w-full object-contain object-left">
+            <a href="<?php echo e(route('home')); ?>" class="flex items-center shrink-0">
+                <img src="<?php echo e(media_url(setting('logo'), 'assets/images/logo.png')); ?>?v=<?php echo e(filemtime(public_path('assets/images/logo.png'))); ?>" alt="<?php echo e(setting('company_name', 'InduHeat Systems')); ?>" class="h-11 sm:h-12 lg:h-9 xl:h-12 2xl:h-14 w-auto shrink-0 object-contain object-left">
             </a>
 
-            <div class="hidden lg:flex flex-1 justify-center items-center gap-0.5 xl:gap-1 bg-white border border-gray-300/80 rounded-full px-2 xl:px-4 py-1.5 shadow-sm mx-2 xl:mx-6">
+            <div class="hidden lg:flex flex-1 justify-center items-center gap-0 xl:gap-0.5 2xl:gap-1 bg-white border border-gray-300/80 rounded-full px-1 xl:px-2 2xl:px-4 py-1.5 shadow-sm mx-1 xl:mx-3 2xl:mx-6">
                 <?php $__currentLoopData = $navMenus; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $menu): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                     <div class="relative group shrink-0">
-                        <a href="<?php echo e($menu['href']); ?>" class="nav-link inline-flex items-center gap-1 whitespace-nowrap shrink-0 px-1.5 xl:px-3.5 py-1 rounded-full text-[#1C2C39] hover:text-[#366787] hover:bg-gray-100/70 transition font-semibold text-[12px] xl:text-sm">
+                        <a href="<?php echo e($menu['href']); ?>" class="nav-link inline-flex items-center gap-1 whitespace-nowrap shrink-0 px-1 xl:px-2 2xl:px-3 py-1 rounded-full text-[#1C2C39] hover:text-[#366787] hover:bg-gray-100/70 transition font-semibold text-xs xl:text-[13px] 2xl:text-sm">
                             <?php echo e($menu['label']); ?>
 
                             <?php if(!empty($menu['items'])): ?>
@@ -45,14 +48,14 @@
                 <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
             </div>
 
-            <div class="flex items-center gap-0.5 sm:gap-2 shrink-0">
-                <button id="nav-search-btn" type="button" class="p-1 sm:p-2 text-[#1C2C39] hover:text-[#366787] transition-colors focus:outline-none" aria-label="Search products">
-                    <i class="fa-solid fa-magnifying-glass text-sm sm:text-lg"></i>
+            <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+                <button id="nav-search-btn" type="button" class="p-1.5 sm:p-2 text-[#1C2C39] hover:text-[#366787] transition-colors focus:outline-none" aria-label="Search products">
+                    <i class="fa-solid fa-magnifying-glass text-lg sm:text-xl lg:text-lg"></i>
                 </button>
 
                 <div class="relative">
-                    <button id="nav-lang-btn" type="button" class="p-1 sm:p-2 text-[#1C2C39] hover:text-[#366787] transition-colors focus:outline-none" aria-label="Language">
-                        <i class="fa-solid fa-globe text-sm sm:text-lg"></i>
+                    <button id="nav-lang-btn" type="button" class="p-1.5 sm:p-2 text-[#1C2C39] hover:text-[#366787] transition-colors focus:outline-none" aria-label="Language">
+                        <i class="fa-solid fa-globe text-lg sm:text-xl lg:text-lg"></i>
                     </button>
                     <div id="nav-lang-menu" class="hidden absolute right-0 mt-2 w-44 bg-white border border-gray-200 rounded-xl shadow-xl py-2 z-50">
                         <button type="button" class="w-full flex items-center justify-between px-4 py-2 text-sm text-[#1C2C39] bg-gray-50 font-semibold">
@@ -65,15 +68,15 @@
                 </div>
 
                 <?php if(filled(setting('nav_cta_label'))): ?>
-                    <a href="<?php echo e($navHomeUrl); ?>#contact" class="hidden lg:inline-flex shrink-0 items-center gap-2 px-6 py-2.5 rounded-full bg-[#366787] text-white font-semibold text-sm hover:bg-[#28526e] transition-colors shadow-sm">
+                    <a href="<?php echo e($navHomeUrl); ?>#contact" class="hidden lg:inline-flex shrink-0 items-center gap-1.5 xl:gap-2 px-3.5 xl:px-6 py-2.5 rounded-full bg-[#366787] text-white font-semibold text-xs xl:text-sm hover:bg-[#28526e] transition-colors shadow-sm">
                         <?php echo e(setting('nav_cta_label')); ?>
 
                         <i class="fa-solid fa-arrow-right text-xs"></i>
                     </a>
                 <?php endif; ?>
 
-                <button id="mobile-menu-btn" type="button" class="lg:hidden p-1 sm:p-2 text-[#1C2C39] hover:text-[#366787] transition-colors focus:outline-none" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
-                    <i class="fa-solid fa-bars text-lg sm:text-2xl"></i>
+                <button id="mobile-menu-btn" type="button" class="lg:hidden p-1.5 sm:p-2 text-[#1C2C39] hover:text-[#366787] transition-colors focus:outline-none" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
+                    <i class="fa-solid fa-bars text-2xl sm:text-3xl lg:text-2xl"></i>
                 </button>
             </div>
         </div>
@@ -146,8 +149,8 @@
         mobileMenuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
         if (mobileMenuIcon) {
             mobileMenuIcon.className = open
-                ? 'fa-solid fa-xmark text-lg sm:text-2xl text-[#1C2C39]'
-                : 'fa-solid fa-bars text-lg sm:text-2xl text-[#1C2C39]';
+                ? 'fa-solid fa-xmark text-2xl sm:text-3xl lg:text-2xl text-[#1C2C39]'
+                : 'fa-solid fa-bars text-2xl sm:text-3xl lg:text-2xl text-[#1C2C39]';
         }
     };
 

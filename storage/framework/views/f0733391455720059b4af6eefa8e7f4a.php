@@ -16,7 +16,7 @@
             
             <div>
                 <a href="<?php echo e(route('home')); ?>" class="inline-flex items-center mb-4">
-                    <img src="<?php echo e(media_url(setting('logo_white', setting('logo')), 'assets/images/logo-white.png')); ?>" alt="<?php echo e(setting('company_name', 'InduHeat Systems')); ?>" class="h-12 w-auto">
+                    <img src="<?php echo e(media_url(setting('logo_white', setting('logo')), 'assets/images/logo-white.png')); ?>?v=<?php echo e(filemtime(public_path('assets/images/logo-white.png'))); ?>" alt="<?php echo e(setting('company_name', 'InduHeat Systems')); ?>" class="h-12 w-auto">
                 </a>
                 <h3 class="text-sm font-bold uppercase tracking-[0.18em] text-white mb-3"><?php echo e(setting('footer_about_heading', 'About Us')); ?></h3>
                 <p class="text-sm leading-relaxed text-[#F5F5F5]/70">

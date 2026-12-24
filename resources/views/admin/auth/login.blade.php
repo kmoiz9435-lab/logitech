@@ -9,6 +9,9 @@
 <body class="bg-gray-900 text-white flex items-center justify-center h-screen">
     <form method="POST" action="{{ url('admin/login') }}" class="bg-gray-800 p-8 rounded-xl shadow-2xl w-full max-w-md">
         @csrf
+        <div class="flex justify-center mb-5">
+            <img src="{{ asset('assets/images/logo-white.png') }}?v={{ filemtime(public_path('assets/images/logo-white.png')) }}" alt="Logic Tech" class="h-14 w-auto object-contain">
+        </div>
         <h2 class="text-2xl font-bold mb-6 text-center">Admin Login</h2>
         @if ($errors->any())
             <div class="text-red-400 text-sm mb-4">{{ $errors->first() }}</div>
