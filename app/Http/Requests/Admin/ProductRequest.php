@@ -40,6 +40,9 @@ class ProductRequest extends FormRequest
             'is_active' => $this->boolean('is_active'),
             'is_featured' => $this->boolean('is_featured'),
             'remove_main_image' => $this->boolean('remove_main_image'),
+            'remove_brochure' => $this->boolean('remove_brochure'),
+            'model' => trim((string) $this->input('model')) ?: null,
+            'youtube_links' => array_values(array_filter(array_map('trim', (array) $this->input('youtube_links', [])), fn ($v) => $v !== '')),
             'sort_order' => $this->input('sort_order') === '' ? 0 : (int) $this->input('sort_order'),
             'product_category_id' => $this->input('product_category_id') ?: null,
             'spec_labels' => $specLabels,
@@ -55,12 +58,17 @@ class ProductRequest extends FormRequest
 
         return [
             'name' => ['required', 'string', 'max:255'],
+            'model' => ['nullable', 'string', 'max:255'],
             'slug' => ['required', 'string', 'max:255', 'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/', Rule::unique('products', 'slug')->ignore($product?->id)],
             'product_category_id' => ['required', 'integer', 'exists:product_categories,id'],
             'short_description' => ['required', 'string', 'max:500'],
             'description' => ['required', 'string', 'max:20000'],
             'main_image' => [$product ? 'nullable' : 'required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:6144'],
             'remove_main_image' => ['nullable', 'boolean'],
+            'brochure' => ['nullable', 'file', 'mimes:pdf', 'max:15360'],
+            'remove_brochure' => ['nullable', 'boolean'],
+            'youtube_links' => ['nullable', 'array', 'max:20'],
+            'youtube_links.*' => ['string', 'max:500'],
             'additional_images' => ['nullable', 'array', 'max:10'],
             'additional_images.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:6144'],
             'spec_labels' => ['nullable', 'array', 'max:40'],
@@ -88,6 +96,12 @@ class ProductRequest extends FormRequest
             if (count($labels) !== count($values)) {
                 $validator->errors()->add('specifications', 'Each specification needs both a label and a value.');
             }
+
+            foreach ((array) $this->input('youtube_links', []) as $index => $link) {
+                if (\App\Models\ProductVideo::parseYoutubeId($link) === null) {
+                    $validator->errors()->add('youtube_links', 'YouTube link #'.((int) $index + 1).' valid nahi hai. Full link paste karein (youtube.com/watch?v=... ya youtu.be/...).');
+                }
+            }
         });
     }
 
@@ -98,6 +112,9 @@ class ProductRequest extends FormRequest
             'short_description' => 'short description',
             'main_image' => 'main product image',
             'additional_images.*' => 'additional image',
+            'brochure' => 'brochure PDF',
+            'youtube_links' => 'YouTube link',
+            'youtube_links.*' => 'YouTube link',
             'seo_meta_title' => 'SEO meta title',
             'seo_meta_description' => 'SEO meta description',
         ];

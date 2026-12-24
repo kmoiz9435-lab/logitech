@@ -16,10 +16,12 @@ class Product extends Model
     protected $fillable = [
         'product_category_id',
         'name',
+        'model',
         'slug',
         'short_description',
         'description',
         'main_image',
+        'brochure',
         'is_featured',
         'is_active',
         'seo_meta_title',
@@ -56,6 +58,11 @@ class Product extends Model
         return $this->hasMany(ProductFeature::class)->orderBy('sort_order')->orderBy('id');
     }
 
+    public function videos(): HasMany
+    {
+        return $this->hasMany(ProductVideo::class)->orderBy('sort_order')->orderBy('id');
+    }
+
     public function applications(): HasMany
     {
         return $this->hasMany(ProductApplication::class)->orderBy('sort_order')->orderBy('id');
@@ -84,6 +91,31 @@ class Product extends Model
     public function getImageUrlAttribute(): string
     {
         return media_url($this->main_image, 'assets/images/placeholder.svg');
+    }
+
+    public function getBrochureUrlAttribute(): ?string
+    {
+        return $this->brochure ? media_url($this->brochure) : null;
+    }
+
+    /**
+     * All gallery images for the product: main image first, then additional images.
+     *
+     * @return array<int, array{src: string, alt: string, type: string, id: int|null}>
+     */
+    public function getGalleryItemsAttribute(): array
+    {
+        $items = [];
+
+        if ($this->main_image) {
+            $items[] = ['src' => $this->image_url, 'alt' => $this->name, 'type' => 'image', 'id' => null];
+        }
+
+        foreach ($this->images as $image) {
+            $items[] = ['src' => $image->url, 'alt' => $image->alt_text ?: $this->name, 'type' => 'image', 'id' => $image->id];
+        }
+
+        return $items;
     }
 
     public function getSeoTitleAttribute(): string

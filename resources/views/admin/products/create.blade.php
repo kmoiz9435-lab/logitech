@@ -47,6 +47,15 @@
                         </div>
 
                         <div>
+                            <label class="block text-sm font-medium text-[#9CA3AF] mb-2">Model / SKU</label>
+                            <input type="text" name="model" value="{{ old('model', $product->model) }}" class="form-input rounded-lg px-4 py-3 w-full focus:ring-2 focus:ring-[#D6A84B]/20" placeholder="e.g., IH-500">
+                            <p class="text-xs text-[#9CA3AF] mt-1">Product page par "Model: IH-500" ki tarah show hoga (optional)</p>
+                            @error('model')
+                                <p class="text-red-400 text-sm mt-1">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        <div>
                             <label class="block text-sm font-medium text-[#9CA3AF] mb-2">Product Slug <span class="text-red-400">*</span></label>
                             <div class="flex gap-2">
                                 <input type="text" name="slug" value="{{ old('slug', $product->slug) }}" required class="form-input rounded-lg px-4 py-3 flex-1 focus:ring-2 focus:ring-[#D6A84B]/20" placeholder="ih-15-high-frequency-induction-heating-machine">
@@ -178,6 +187,23 @@
                         </div>
                     </div>
 
+                    <!-- Brochure PDF -->
+                    <div class="admin-card rounded-xl p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-bold text-white">Brochure (PDF)</h3>
+                            <span class="text-xs text-[#9CA3AF]">Max 15MB</span>
+                        </div>
+                        <input type="file" name="brochure" id="brochure_input" accept="application/pdf" class="hidden" onchange="document.getElementById('brochure_file_label').textContent = this.files[0] ? this.files[0].name : 'Optional — Download Brochure button ke liye';">
+                        <button type="button" onclick="document.getElementById('brochure_input').click()" class="w-full border-2 border-dashed border-[#183B56]/60 hover:border-[#D6A84B] rounded-xl p-4 text-center cursor-pointer transition-colors bg-[#0B1521]/40">
+                            <i class="fa-solid fa-file-pdf text-2xl text-[#D6A84B] mb-1.5 block"></i>
+                            <span class="text-sm text-white font-medium block">Upload Brochure PDF</span>
+                            <span class="text-xs text-[#9CA3AF] block mt-0.5" id="brochure_file_label">Optional — Download Brochure button ke liye</span>
+                        </button>
+                        @error('brochure')
+                            <p class="text-red-400 text-sm mt-2">{{ $message }}</p>
+                        @enderror
+                    </div>
+
                     <!-- Product Settings -->
                     <div class="admin-card rounded-xl p-6">
                         <h3 class="text-lg font-bold text-white mb-4">Product Settings</h3>
@@ -247,6 +273,33 @@
                     Add Specification
                 </button>
                 <div class="text-xs text-red-400 mt-2 hidden" id="spec-error">Each specification needs both a label and a value.</div>
+            </div>
+
+            <!-- YouTube Videos -->
+            <div class="admin-card rounded-xl p-6">
+                <h3 class="text-lg font-bold text-white mb-4"><i class="fa-brands fa-youtube text-red-500 mr-1"></i> YouTube Videos</h3>
+                <p class="text-sm text-[#9CA3AF] mb-4">Product ki YouTube videos ke links paste karein — ek ya zyada. Full link ya video ID dono chalenge.</p>
+                <div id="youtube-container" class="space-y-3">
+                    @php $ytRows = old('youtube_links', $product->videos->pluck('youtube_url')->all() ?: ['']); @endphp
+                    @foreach($ytRows as $ytLink)
+                        <div class="youtube-item flex gap-3 items-start">
+                            <input type="text" name="youtube_links[]" value="{{ $ytLink }}" placeholder="https://www.youtube.com/watch?v=..." class="form-input rounded-lg px-4 py-2 w-full focus:ring-2 focus:ring-[#D6A84B]/20">
+                            <button type="button" onclick="removeYoutubeRow(this)" class="p-2 text-red-400 hover:text-red-300 transition-colors">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    @endforeach
+                </div>
+                <button type="button" onclick="addYoutubeRow()" class="mt-4 text-sm text-[#D6A84B] hover:text-[#E8BC56] font-medium inline-flex items-center gap-2">
+                    <i class="fa-solid fa-plus"></i>
+                    Add YouTube Video
+                </button>
+                @error('youtube_links')
+                    <p class="text-red-400 text-sm mt-2">{{ $message }}</p>
+                @enderror
+                @error('youtube_links.*')
+                    <p class="text-red-400 text-sm mt-2">{{ $message }}</p>
+                @enderror
             </div>
 
             <!-- Product Features -->
@@ -343,6 +396,27 @@
                     .trim('-');
                 document.querySelector('input[name="slug"]').value = slug;
             }
+        }
+
+        // Add YouTube video row
+        function addYoutubeRow() {
+            const container = document.getElementById('youtube-container');
+
+            const html = `
+                <div class="youtube-item flex gap-3 items-start">
+                    <input type="text" name="youtube_links[]" placeholder="https://www.youtube.com/watch?v=..." class="form-input rounded-lg px-4 py-2 w-full focus:ring-2 focus:ring-[#D6A84B]/20">
+                    <button type="button" onclick="removeYoutubeRow(this)" class="p-2 text-red-400 hover:text-red-300 transition-colors">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
+            `;
+
+            container.insertAdjacentHTML('beforeend', html);
+        }
+
+        // Remove YouTube video row
+        function removeYoutubeRow(button) {
+            button.closest('.youtube-item').remove();
         }
 
         // Add specification row

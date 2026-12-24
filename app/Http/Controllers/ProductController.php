@@ -61,7 +61,7 @@ class ProductController extends Controller
 
         abort_unless($product->is_active || $isAdminPreview, 404);
 
-        $product->load(['category', 'images', 'specifications', 'features', 'applications']);
+        $product->load(['category', 'images', 'specifications', 'features', 'applications', 'videos']);
 
         $relatedProducts = Product::active()
             ->where('id', '!=', $product->id)

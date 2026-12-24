@@ -313,29 +313,31 @@
                 <p class="text-[#64748B] text-base md:text-lg leading-relaxed"><?php echo e(\section_value('applications', 'sub_heading', 'Discover how our induction heating and melting systems are used across industrial processes.')); ?></p>
             </div>
 
-            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5">
                 <?php $__empty_1 = true; $__currentLoopData = $applications; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $application): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
-                    <a href="<?php echo e(route('applications.show', $application)); ?>" class="group bg-white rounded-xl sm:rounded-2xl overflow-hidden border border-[#AEB6BB]/40 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
-                        <div class="relative overflow-hidden bg-[#263746] aspect-[4/3]">
-                            <?php if($application->image): ?>
-                                <img src="<?php echo e($application->image_url); ?>" alt="<?php echo e($application->title); ?>" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
-                            <?php else: ?>
+                    <?php if($application->image): ?>
+                        <a href="<?php echo e(route('applications.show', $application)); ?>" class="group relative block overflow-hidden rounded-xl sm:rounded-2xl border border-[#AEB6BB]/40 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 bg-[#263746]">
+                            <img src="<?php echo e($application->image_url); ?>" alt="<?php echo e($application->title); ?><?php echo e($application->short_description ? ' – ' . $application->short_description : ''); ?>" class="w-full aspect-[254/215] object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                            <span class="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-[#477694] text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg pointer-events-none">
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </span>
+                        </a>
+                    <?php else: ?>
+                        <a href="<?php echo e(route('applications.show', $application)); ?>" class="group bg-white rounded-xl sm:rounded-2xl overflow-hidden border border-[#AEB6BB]/40 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                            <div class="relative overflow-hidden bg-[#263746] aspect-[4/3]">
                                 <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#263746] to-[#477694]">
                                     <i class="fa-solid fa-fire text-6xl text-white/25"></i>
                                 </div>
-                            <?php endif; ?>
-                            <span class="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-[#477694] text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg">
-                                <i class="fa-solid fa-arrow-right text-xs"></i>
-                            </span>
-                        </div>
-                        <div class="p-4 sm:p-6 flex flex-col flex-grow">
-                            <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#477694] mb-1.5"><?php echo e(\setting('company_name', 'InduHeat Systems')); ?></span>
-                            <h3 class="text-base sm:text-xl font-extrabold text-[#263746] leading-snug group-hover:text-[#477694] transition-colors"><?php echo e($application->title); ?></h3>
-                            <?php if($application->short_description): ?>
-                                <p class="text-[#64748B] text-xs sm:text-sm leading-relaxed mt-2 line-clamp-2"><?php echo e($application->short_description); ?></p>
-                            <?php endif; ?>
-                        </div>
-                    </a>
+                            </div>
+                            <div class="p-4 sm:p-6 flex flex-col flex-grow">
+                                <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#477694] mb-1.5"><?php echo e(\setting('company_name', 'InduHeat Systems')); ?></span>
+                                <h3 class="text-base sm:text-xl font-extrabold text-[#263746] leading-snug group-hover:text-[#477694] transition-colors"><?php echo e($application->title); ?></h3>
+                                <?php if($application->short_description): ?>
+                                    <p class="text-[#64748B] text-xs sm:text-sm leading-relaxed mt-2 line-clamp-2"><?php echo e($application->short_description); ?></p>
+                                <?php endif; ?>
+                            </div>
+                        </a>
+                    <?php endif; ?>
                 <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
                     <div class="col-span-full text-center text-[#64748B] py-16">
                         <i class="fa-solid fa-fire text-5xl mb-4 block text-[#AEB6BB]"></i>

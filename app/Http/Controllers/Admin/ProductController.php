@@ -59,6 +59,10 @@ class ProductController extends Controller
             $data = $this->productData($request);
             $data['main_image'] = $this->images->storePhoto($request->file('main_image'), 'products');
 
+            if ($request->hasFile('brochure')) {
+                $data['brochure'] = $this->storeBrochure($request->file('brochure'));
+            }
+
             $product = Product::create($data);
             $this->storeAdditionalImages($product, $request);
             $this->syncDetails($product, $request);
@@ -73,7 +77,7 @@ class ProductController extends Controller
 
     public function edit(Product $product)
     {
-        $product->load(['images', 'specifications', 'features', 'applications']);
+        $product->load(['images', 'specifications', 'features', 'applications', 'videos']);
 
         return view('admin.products.edit', [
             'product' => $product,
@@ -84,18 +88,29 @@ class ProductController extends Controller
     public function update(ProductRequest $request, Product $product)
     {
         $oldMainImage = $product->main_image;
+        $oldBrochure = $product->brochure;
         $removeMainImage = $request->boolean('remove_main_image');
+        $removeBrochure = $request->boolean('remove_brochure');
         $newMainImage = $request->hasFile('main_image')
             ? $this->images->storePhoto($request->file('main_image'), 'products')
             : null;
+        $newBrochure = $request->hasFile('brochure')
+            ? $this->storeBrochure($request->file('brochure'))
+            : null;
 
-        DB::transaction(function () use ($request, $product, $newMainImage, $removeMainImage) {
+        DB::transaction(function () use ($request, $product, $newMainImage, $removeMainImage, $newBrochure, $removeBrochure) {
             $data = $this->productData($request);
 
             if ($newMainImage) {
                 $data['main_image'] = $newMainImage;
             } elseif ($removeMainImage) {
                 $data['main_image'] = null;
+            }
+
+            if ($newBrochure) {
+                $data['brochure'] = $newBrochure;
+            } elseif ($removeBrochure) {
+                $data['brochure'] = null;
             }
 
             $product->update($data);
@@ -107,6 +122,10 @@ class ProductController extends Controller
             $this->images->deleteIfUnused($oldMainImage);
         }
 
+        if (($newBrochure || $removeBrochure) && $oldBrochure) {
+            $this->deleteBrochure($oldBrochure);
+        }
+
         return redirect()
             ->route('admin.products.index')
             ->with('success', 'Product updated successfully.');
@@ -115,11 +134,16 @@ class ProductController extends Controller
     public function destroy(Product $product)
     {
         $paths = $product->images()->pluck('image')->push($product->main_image)->filter()->all();
+        $brochure = $product->brochure;
 
         $product->delete();
 
         foreach ($paths as $path) {
             $this->images->deleteIfUnused($path);
+        }
+
+        if ($brochure) {
+            $this->deleteBrochure($brochure);
         }
 
         return redirect()
@@ -177,6 +201,7 @@ class ProductController extends Controller
     {
         return [
             'name' => $request->string('name')->toString(),
+            'model' => $request->filled('model') ? $request->string('model')->toString() : null,
             'slug' => $request->string('slug')->toString(),
             'product_category_id' => $request->integer('product_category_id'),
             'short_description' => $request->string('short_description')->toString(),
@@ -187,6 +212,32 @@ class ProductController extends Controller
             'seo_meta_description' => $request->input('seo_meta_description'),
             'sort_order' => $request->input('sort_order', 0),
         ];
+    }
+
+    private function storeBrochure(\Illuminate\Http\UploadedFile $file): string
+    {
+        $dir = public_path('uploads/brochures');
+        if (! is_dir($dir)) {
+            @mkdir($dir, 0775, true);
+        }
+
+        $name = Str::random(24).'.pdf';
+        $file->move($dir, $name);
+
+        return 'brochures/'.$name;
+    }
+
+    private function deleteBrochure(?string $path): void
+    {
+        $path = ltrim((string) $path, '/');
+        if ($path === '') {
+            return;
+        }
+
+        $absolute = public_path('uploads/'.$path);
+        if (is_file($absolute)) {
+            @unlink($absolute);
+        }
     }
 
     private function storeAdditionalImages(Product $product, ProductRequest $request): void
@@ -211,6 +262,18 @@ class ProductController extends Controller
         $product->specifications()->delete();
         $product->features()->delete();
         $product->applications()->delete();
+        $product->videos()->delete();
+
+        foreach (array_values((array) $request->input('youtube_links', [])) as $index => $link) {
+            $id = \App\Models\ProductVideo::parseYoutubeId((string) $link);
+            if ($id !== null) {
+                $product->videos()->create([
+                    'youtube_url' => trim((string) $link),
+                    'youtube_id' => $id,
+                    'sort_order' => $index,
+                ]);
+            }
+        }
 
         $labels = (array) $request->input('spec_labels', []);
         $values = (array) $request->input('spec_values', []);
