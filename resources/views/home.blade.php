@@ -229,7 +229,7 @@
             </div>
 
             @if($products->count())
-                <div class="max-w-3xl mx-auto mb-8">
+                <div class="mb-8">
                     <div class="hot-products-head flex flex-wrap items-end justify-between gap-3 mb-4">
                         <div>
                             <span class="hot-products-eyebrow text-[11px] font-bold uppercase tracking-[0.22em] text-[#477694]">What We Do</span>
@@ -357,7 +357,7 @@
                     <p class="text-[#64748B] text-base md:text-lg leading-relaxed">{{ \section_value('clients', 'sub_heading', 'Companies that trust our induction heating systems in their production lines.') }}</p>
                 </div>
                 @if($clients->count())
-                    <div class="grid grid-cols-3 gap-2.5 sm:gap-4 max-w-3xl mx-auto">
+                    <div class="grid grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4">
                         @foreach($clients as $client)
                             @php $clientTag = $client->website_url ? 'a' : 'div'; @endphp
                             <{{ $clientTag }} @if($client->website_url) href="{{ $client->website_url }}" target="_blank" rel="noopener noreferrer" @endif class="group bg-white rounded-xl border border-[#AEB6BB]/40 h-20 sm:h-28 flex items-center justify-center p-2 sm:p-3 shadow-sm hover:shadow-md hover:border-[#477694] transition-all">
@@ -450,7 +450,7 @@
                     <iframe src="{{ \setting('map_embed_url', 'https://www.google.com/maps?q=Lahore%20Industrial%20Estate&output=embed') }}" width="100%" height="100%" style="border:0; min-height: 280px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="{{ \setting('contact_map_title', 'Office location') }}"></iframe>
                 </div>
             </div>
-            <div id="quote" class="max-w-3xl mx-auto mt-12 pt-10 border-t border-[#DDE3E8]">
+            <div id="quote" class="mt-12 pt-10 border-t border-[#DDE3E8]">
                 <div class="text-center mb-8">
                     <span class="inline-flex items-center gap-2 text-[#477694] text-[11px] font-bold uppercase tracking-[0.22em] mb-4"><span class="h-px w-6 accent-line"></span>Request a Quote</span>
                     <h3 class="text-[#263746] text-2xl md:text-[2rem] font-extrabold leading-[1.05] tracking-tight mb-4">{{ \setting('quote_form_heading', 'Fill Form to Get Quote') }}</h3>

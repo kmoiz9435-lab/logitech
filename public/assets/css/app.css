@@ -230,14 +230,10 @@ body h6 {
 }
 
 /* ------------------------------------------------------------------
-   Hero responsive (desktop): nudge hero copy toward the centre so it
-   clears the left-side quick contact toolbar comfortably.
+   Hero copy alignment (desktop): the hero copy uses the same
+   container padding as every other page so left/right edges line up
+   consistently across the site.
    ------------------------------------------------------------------ */
-@media (min-width: 1024px) {
-    #home .hero-inner {
-        padding-left: clamp(6rem, 9vw, 10rem);
-    }
-}
 
 /* ------------------------------------------------------------------
    Hero responsive (mobile / tablet):
