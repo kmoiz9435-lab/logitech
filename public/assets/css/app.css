@@ -425,37 +425,52 @@ body h6 {
     #products .hot-product-panel p {
         font-size: 0.7rem;
     }
+}
 
-    /* Mobile floating chat bubble: right aligned */
-    #mobile-quick-sidebar {
-        right: 0.75rem;
-        left: auto;
-        top: 39%;
-    }
+/* ------------------------------------------------------------------
+   Floating quick contact widget (mobile & desktop):
+   WhatsApp + blue chat toggle stay visible; Call / Email / Inquiry
+   (and Back to Top on desktop) expand in round white buttons above.
+   ------------------------------------------------------------------ */
+#quick-contact-sidebar {
+    right: 0.75rem;
+    left: auto;
+    top: 39%;
+}
 
-    #mobile-sidebar-toggle-btn {
-        position: relative;
-        background-color: #2F6FB2 !important;
-        border: 2px solid #ffffff;
-    }
+#quick-contact-toggle-btn {
+    position: relative;
+    background-color: #2F6FB2 !important;
+    border: 2px solid #ffffff;
+}
 
-    #mobile-sidebar-toggle-btn::after {
-        content: '1';
-        position: absolute;
-        top: -0.3rem;
-        right: -0.3rem;
-        width: 1.15rem;
-        height: 1.15rem;
-        border-radius: 9999px;
-        background: #EF4444;
-        color: #ffffff;
-        font-size: 0.65rem;
-        font-weight: 700;
-        line-height: 1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+#quick-contact-toggle-btn:hover {
+    background-color: #245a94 !important;
+}
+
+#quick-contact-toggle-btn::after {
+    content: '1';
+    position: absolute;
+    top: -0.3rem;
+    right: -0.3rem;
+    width: 1.15rem;
+    height: 1.15rem;
+    border-radius: 9999px;
+    background: #EF4444;
+    color: #ffffff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+@media (min-width: 1024px) {
+    #quick-contact-sidebar {
+        right: 1.25rem;
+        top: 50%;
     }
 }
 

@@ -53,7 +53,7 @@
         })->unique('src')->values();
 
         // Auto-change interval in milliseconds (default 3 seconds).
-        $heroSlideInterval = max(1500, (int) \setting('hero_slide_interval', 5000));
+        $heroSlideInterval = max(1500, (int) \setting('hero_slide_interval', 3000));
     @endphp
     <section id="home" class="hero-slider relative min-h-[45vh] sm:min-h-[60vh] lg:min-h-[88vh] flex items-center overflow-hidden bg-white">
         {{-- Right background image slideshow --}}
@@ -262,15 +262,36 @@
                 </div>
             @endif
 
-            <div class="filter-chips grid grid-cols-2 gap-2 mb-6 sm:flex sm:flex-wrap sm:justify-center">
-                <a href="{{ route('products.index') }}" class="flex items-center justify-center text-center px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm leading-tight font-semibold transition-colors {{ $selectedCategory ? 'bg-white text-[#263746] hover:bg-[#477694] hover:text-white border border-[#AEB6BB]/50' : 'bg-[#477694] text-white shadow-md' }}">{{ \setting('products_all_label', 'All Products') }}</a>
-                @foreach($categories as $cat)
-                    <a href="{{ route('products.index', ['category' => $cat->slug]) }}" class="flex items-center justify-center text-center px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm leading-tight font-medium transition-colors {{ $selectedCategory && $selectedCategory->id === $cat->id ? 'bg-[#477694] text-white shadow-md' : 'bg-white text-[#263746] hover:bg-[#477694] hover:text-white border border-[#AEB6BB]/50' }}">{{ $cat->name }}</a>
-                @endforeach
-            </div>
+            {{-- Categories list (left) + 6 product tiles in 2 rows (right) --}}
+            <div class="grid lg:grid-cols-4 gap-5 lg:gap-6 items-start">
+                {{-- Left: Category Names --}}
+                <aside class="hidden lg:block lg:col-span-1">
+                    <div class="space-y-2.5">
+                        <a href="{{ route('products.index') }}" class="flex items-center justify-between gap-3 px-4 py-3.5 rounded-lg border text-sm font-bold transition-all {{ $selectedCategory ? 'bg-white text-[#263746] border-[#AEB6BB]/40 hover:bg-[#477694] hover:text-white hover:border-[#477694]' : 'bg-[#477694] text-white border-[#477694] shadow-md' }}">
+                            <span>{{ \setting('products_all_label', 'All Products') }}</span>
+                            <i class="fa-solid fa-arrow-right text-[10px] shrink-0"></i>
+                        </a>
+                        @foreach($categories as $cat)
+                            <a href="{{ route('products.index', ['category' => $cat->slug]) }}" class="flex items-center justify-between gap-3 px-4 py-3.5 rounded-lg border text-sm font-semibold transition-all {{ $selectedCategory && $selectedCategory->id === $cat->id ? 'bg-[#477694] text-white border-[#477694] shadow-md' : 'bg-white text-[#263746] border-[#AEB6BB]/40 hover:bg-[#477694] hover:text-white hover:border-[#477694]' }}">
+                            <span class="line-clamp-1">{{ $cat->name }}</span>
+                            <i class="fa-solid fa-arrow-right text-[10px] shrink-0"></i>
+                        </a>
+                        @endforeach
+                    </div>
+                </aside>
 
-            <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5">
-                @forelse($products as $product)
+                {{-- Right: 6 product tiles (2 rows x 3 columns on desktop) --}}
+                <div class="lg:col-span-3">
+                    {{-- Mobile / tablet: category chips --}}
+                    <div class="filter-chips grid grid-cols-2 gap-2 mb-6 lg:hidden">
+                        <a href="{{ route('products.index') }}" class="flex items-center justify-center text-center px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm leading-tight font-semibold transition-colors {{ $selectedCategory ? 'bg-white text-[#263746] hover:bg-[#477694] hover:text-white border border-[#AEB6BB]/50' : 'bg-[#477694] text-white shadow-md' }}">{{ \setting('products_all_label', 'All Products') }}</a>
+                        @foreach($categories as $cat)
+                            <a href="{{ route('products.index', ['category' => $cat->slug]) }}" class="flex items-center justify-center text-center px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm leading-tight font-medium transition-colors {{ $selectedCategory && $selectedCategory->id === $cat->id ? 'bg-[#477694] text-white shadow-md' : 'bg-white text-[#263746] hover:bg-[#477694] hover:text-white border border-[#AEB6BB]/50' }}">{{ $cat->name }}</a>
+                        @endforeach
+                    </div>
+
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5">
+                @forelse($products->take(6) as $product)
                     <article class="group bg-[#FFFFFF] rounded-xl sm:rounded-2xl overflow-hidden border border-[#AEB6BB]/40 shadow-sm hover:shadow-xl transition-all duration-300 sm:hover:-translate-y-1.5 flex flex-col">
                         <a href="{{ route('products.show', $product->slug) }}" class="block overflow-hidden relative bg-white">
                             <img src="{{ $product->image_url }}" alt="{{ $product->name }}" class="w-full h-32 sm:h-48 lg:h-60 object-cover group-hover:scale-[1.04] transition-transform duration-500" loading="lazy">
@@ -292,6 +313,8 @@
                 @empty
                     <div class="col-span-2 md:col-span-3 text-center text-[#64748B] py-16">{{ \setting('products_empty_label', 'No products found for this category.') }}</div>
                 @endforelse
+                    </div>
+                </div>
             </div>
 
             <div class="text-center mt-8">

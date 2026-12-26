@@ -10,10 +10,6 @@
     @endphp
 
     <style>
-        .pv-tab { color: #334155; }
-        .pv-tab:hover { background: rgba(255, 255, 255, 0.7); }
-        .pv-tab.is-active { background: linear-gradient(180deg, #263746 0%, #1b2a38 100%); color: #ffffff; box-shadow: 0 6px 16px rgba(38, 55, 70, 0.25); }
-        .pv-tab.is-active .pv-tab-icon { color: #ffffff; }
         .pv-thumb.is-active { border-color: #477694; }
         .pv-thumb:hover { border-color: #94a3b8; }
     </style>
@@ -112,120 +108,94 @@
         </div>
     </section>
 
-    {{-- Product Detail Tabs --}}
-    <section class="bg-[#F5F7FA] pb-10 lg:pb-12">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-16">
-            <div class="bg-white rounded-3xl border border-[#E2E8F0] shadow-sm overflow-hidden">
-                {{-- Tab bar --}}
-                <div class="bg-[#EEF2F6] px-3 sm:px-6 pt-3 flex md:grid md:grid-cols-3 gap-1 sm:gap-2 overflow-x-auto" role="tablist" aria-label="Product details">
-                    <button type="button" role="tab" aria-selected="true" class="pv-tab is-active flex items-center justify-center gap-2 px-4 sm:px-5 py-3 rounded-t-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all" data-tab="technical">
-                        <i class="pv-tab-icon fa-solid fa-gear text-[#477694]"></i> Technical Parameters
-                    </button>
-                    <button type="button" role="tab" aria-selected="false" class="pv-tab flex items-center justify-center gap-2 px-4 sm:px-5 py-3 rounded-t-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all" data-tab="video">
-                        <i class="pv-tab-icon fa-brands fa-youtube text-[#FF0000]"></i> YouTube Video
-                        @if($hasVideo)<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-[#263746]/10">{{ $videos->count() }}</span>@endif
-                    </button>
-                    <button type="button" role="tab" aria-selected="false" class="pv-tab flex items-center justify-center gap-2 px-4 sm:px-5 py-3 rounded-t-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all" data-tab="specs">
-                        <i class="pv-tab-icon fa-regular fa-file-lines text-[#477694]"></i> Specifications
-                    </button>
+    {{-- Product Details: all sections on one page (no tabs) --}}
+    <section class="bg-[#F5F7FA] pb-6">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-16 space-y-6">
+
+            {{-- Technical Parameters --}}
+            <div id="technical-parameters" class="bg-white rounded-3xl border border-[#E2E8F0] shadow-sm p-5 sm:p-7 lg:p-8">
+                <div class="flex items-center gap-2.5 mb-5">
+                    <span class="w-9 h-9 rounded-lg bg-[#EEF2F6] text-[#477694] flex items-center justify-center shrink-0"><i class="fa-solid fa-gear text-sm"></i></span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-[#101D2D] tracking-tight">Technical Parameters</h2>
                 </div>
-
-                <div class="p-5 sm:p-7 lg:p-8">
-                    {{-- Technical Parameters --}}
-                    <div data-panel="technical">
-                        <div class="grid {{ $hasVideo ? 'lg:grid-cols-2' : '' }} gap-7 lg:gap-10">
-                            <div>
-                                <h2 class="text-xl font-extrabold text-[#101D2D] tracking-tight mb-4">Technical Parameters</h2>
-                                @if($specs->count())
-                                    <div class="rounded-xl border border-[#E2E8F0] overflow-hidden">
-                                        <table class="w-full text-sm border-collapse">
-                                            <tbody>
-                                                @foreach($specs as $spec)
-                                                    <tr class="border-b border-[#E2E8F0] last:border-b-0">
-                                                        <th class="text-left font-bold text-[#101D2D] bg-[#F8FAFC] px-4 py-3 w-2/5 align-top">{{ $spec->label }}</th>
-                                                        <td class="text-[#475569] px-4 py-3">{{ $spec->value }}</td>
-                                                    </tr>
-                                                @endforeach
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                @else
-                                    <p class="text-sm text-[#64748B]">Technical parameters coming soon.</p>
-                                @endif
-                            </div>
-
-                            @if($hasVideo)
-                                <div>
-                                    <h2 class="text-xl font-extrabold text-[#101D2D] tracking-tight mb-4">Product Video</h2>
-                                    <div class="rounded-xl overflow-hidden border border-[#E2E8F0] bg-black aspect-video">
-                                        <iframe src="{{ $firstVideo->embed_url }}" title="{{ $product->name }} video" class="w-full h-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
-                                    </div>
-                                    <div class="flex items-center justify-between gap-3 mt-3">
-                                        <a href="{{ $firstVideo->watch_url }}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-xs font-semibold text-[#477694] hover:text-[#263746] transition-colors">
-                                            <i class="fa-brands fa-youtube text-red-600 text-base"></i> Watch on YouTube
-                                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                                        </a>
-                                        @if($videos->count() > 1)
-                                            <span class="text-xs text-[#64748B]">{{ $videos->count() }} videos available — see YouTube Video tab</span>
-                                        @endif
-                                    </div>
-                                </div>
-                            @endif
-                        </div>
-                    </div>
-
-                    {{-- YouTube Video tab --}}
-                    <div data-panel="video" class="hidden">
-                        <h2 class="text-xl font-extrabold text-[#101D2D] tracking-tight mb-4">Product Videos</h2>
-                        @if($hasVideo)
-                            <div class="grid md:grid-cols-2 gap-5">
-                                @foreach($videos as $video)
-                                    <div class="rounded-xl overflow-hidden border border-[#E2E8F0] bg-white shadow-sm">
-                                        <div class="aspect-video bg-black">
-                                            <iframe src="{{ $video->embed_url }}" title="{{ $product->name }} video {{ $loop->iteration }}" class="w-full h-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
-                                        </div>
-                                        <div class="px-4 py-3 flex items-center justify-between gap-3">
-                                            <span class="text-sm font-bold text-[#101D2D]">{{ $video->title ?: $product->name.' — Video '.$loop->iteration }}</span>
-                                            <a href="{{ $video->watch_url }}" target="_blank" rel="noopener" class="text-xs font-semibold text-[#477694] hover:text-[#263746] whitespace-nowrap">
-                                                <i class="fa-brands fa-youtube text-red-600 mr-1"></i> YouTube
-                                            </a>
-                                        </div>
-                                    </div>
+                @if($specs->count())
+                    <div class="rounded-xl border border-[#E2E8F0] overflow-hidden">
+                        <table class="w-full text-sm border-collapse">
+                            <tbody>
+                                @foreach($specs as $spec)
+                                    <tr class="border-b border-[#E2E8F0] last:border-b-0">
+                                        <th class="text-left font-bold text-[#101D2D] bg-[#F8FAFC] px-4 py-3 w-2/5 align-top">{{ $spec->label }}</th>
+                                        <td class="text-[#475569] px-4 py-3">{{ $spec->value }}</td>
+                                    </tr>
                                 @endforeach
-                            </div>
-                        @else
-                            <div class="rounded-xl border border-dashed border-[#CBD5E1] bg-[#F8FAFC] p-10 text-center">
-                                <i class="fa-brands fa-youtube text-4xl text-[#CBD5E1] mb-3 block"></i>
-                                <p class="text-sm text-[#64748B]">No product video added yet.</p>
-                            </div>
-                        @endif
+                            </tbody>
+                        </table>
                     </div>
-
-                    {{-- Specifications / Overview --}}
-                    <div data-panel="specs" class="hidden">
-                        <h2 class="text-xl font-extrabold text-[#101D2D] tracking-tight mb-4">{{ setting('product_overview_heading', 'Overview') }} &amp; Specifications</h2>
-                        <div class="text-[#475569] text-sm sm:text-base leading-[1.85] whitespace-pre-line max-w-4xl">{{ $product->description }}</div>
-
-                        @if($product->features->count())
-                            <h3 class="text-lg font-extrabold text-[#101D2D] mt-7 mb-3 pl-3 border-l-2 border-[#477694]">{{ setting('product_features_heading', 'Features') }}</h3>
-                            <ul class="grid sm:grid-cols-2 gap-2.5">
-                                @foreach($product->features as $feature)
-                                    <li class="flex items-start gap-3 text-sm text-[#334155]"><i class="fa-solid fa-check text-[#477694] text-xs mt-1 shrink-0"></i><span>{{ $feature->title }}</span></li>
-                                @endforeach
-                            </ul>
-                        @endif
-
-                        @if($product->applications->count())
-                            <h3 class="text-lg font-extrabold text-[#101D2D] mt-7 mb-3 pl-3 border-l-2 border-[#477694]">{{ setting('product_applications_heading', 'Applications') }}</h3>
-                            <div class="flex flex-wrap gap-2">
-                                @foreach($product->applications as $app)
-                                    <span class="px-3 py-1 rounded-full text-xs font-medium bg-[#F1F5F9] border border-[#CBD5E1] text-[#263746]">{{ $app->title }}</span>
-                                @endforeach
-                            </div>
-                        @endif
-                    </div>
-                </div>
+                @else
+                    <p class="text-sm text-[#64748B]">Technical parameters coming soon.</p>
+                @endif
             </div>
+
+            {{-- Product Videos (YouTube) --}}
+            <div id="product-videos" class="bg-white rounded-3xl border border-[#E2E8F0] shadow-sm p-5 sm:p-7 lg:p-8">
+                <div class="flex items-center gap-2.5 mb-5">
+                    <span class="w-9 h-9 rounded-lg bg-[#EEF2F6] text-[#FF0000] flex items-center justify-center shrink-0"><i class="fa-brands fa-youtube text-base"></i></span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-[#101D2D] tracking-tight">Product Videos</h2>
+                    @if($hasVideo)
+                        <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-[#EEF2F6] text-[#477694]">{{ $videos->count() }}</span>
+                    @endif
+                </div>
+                @if($hasVideo)
+                    <div class="grid md:grid-cols-2 gap-5">
+                        @foreach($videos as $video)
+                            <div class="rounded-xl overflow-hidden border border-[#E2E8F0] bg-white shadow-sm">
+                                <div class="aspect-video bg-black">
+                                    <iframe src="{{ $video->embed_url }}" title="{{ $product->name }} video {{ $loop->iteration }}" class="w-full h-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+                                </div>
+                                <div class="px-4 py-3 flex items-center justify-between gap-3">
+                                    <span class="text-sm font-bold text-[#101D2D]">{{ $video->title ?: $product->name.' — Video '.$loop->iteration }}</span>
+                                    <a href="{{ $video->watch_url }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-xs font-semibold text-[#477694] hover:text-[#263746] whitespace-nowrap">
+                                        <i class="fa-brands fa-youtube text-red-600"></i> Watch on YouTube
+                                    </a>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                @else
+                    <div class="rounded-xl border border-dashed border-[#CBD5E1] bg-[#F8FAFC] p-10 text-center">
+                        <i class="fa-brands fa-youtube text-4xl text-[#CBD5E1] mb-3 block"></i>
+                        <p class="text-sm text-[#64748B]">No product video added yet.</p>
+                    </div>
+                @endif
+            </div>
+
+            {{-- Specifications / Overview --}}
+            <div id="specifications" class="bg-white rounded-3xl border border-[#E2E8F0] shadow-sm p-5 sm:p-7 lg:p-8">
+                <div class="flex items-center gap-2.5 mb-5">
+                    <span class="w-9 h-9 rounded-lg bg-[#EEF2F6] text-[#477694] flex items-center justify-center shrink-0"><i class="fa-regular fa-file-lines text-sm"></i></span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-[#101D2D] tracking-tight">{{ setting('product_overview_heading', 'Overview') }} &amp; Specifications</h2>
+                </div>
+                <div class="text-[#475569] text-sm sm:text-base leading-[1.85] whitespace-pre-line">{{ $product->description }}</div>
+
+                @if($product->features->count())
+                    <h3 class="text-lg font-extrabold text-[#101D2D] mt-7 mb-3 pl-3 border-l-2 border-[#477694]">{{ setting('product_features_heading', 'Features') }}</h3>
+                    <ul class="grid sm:grid-cols-2 gap-2.5">
+                        @foreach($product->features as $feature)
+                            <li class="flex items-start gap-3 text-sm text-[#334155]"><i class="fa-solid fa-check text-[#477694] text-xs mt-1 shrink-0"></i><span>{{ $feature->title }}</span></li>
+                        @endforeach
+                    </ul>
+                @endif
+
+                @if($product->applications->count())
+                    <h3 class="text-lg font-extrabold text-[#101D2D] mt-7 mb-3 pl-3 border-l-2 border-[#477694]">{{ setting('product_applications_heading', 'Applications') }}</h3>
+                    <div class="flex flex-wrap gap-2">
+                        @foreach($product->applications as $app)
+                            <span class="px-3 py-1 rounded-full text-xs font-medium bg-[#F1F5F9] border border-[#CBD5E1] text-[#263746]">{{ $app->title }}</span>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
+
         </div>
     </section>
 
@@ -290,27 +260,6 @@
 @push('scripts')
 <script>
 (function () {
-    // ---------- Tabs ----------
-    var tabs = Array.prototype.slice.call(document.querySelectorAll('.pv-tab'));
-    var panels = Array.prototype.slice.call(document.querySelectorAll('[data-panel]'));
-
-    function activateTab(name) {
-        tabs.forEach(function (tab) {
-            var active = tab.getAttribute('data-tab') === name;
-            tab.classList.toggle('is-active', active);
-            tab.setAttribute('aria-selected', active ? 'true' : 'false');
-        });
-        panels.forEach(function (panel) {
-            panel.classList.toggle('hidden', panel.getAttribute('data-panel') !== name);
-        });
-    }
-
-    tabs.forEach(function (tab) {
-        tab.addEventListener('click', function () {
-            activateTab(tab.getAttribute('data-tab'));
-        });
-    });
-
     // ---------- Gallery ----------
     var thumbs = Array.prototype.slice.call(document.querySelectorAll('#pv-thumb-rail .pv-thumb'));
     var mainImage = document.getElementById('pv-main-image');
