@@ -48,7 +48,7 @@
     </style>
     <?php echo $__env->yieldPushContent('styles'); ?>
 </head>
-<body class="bg-[#FFFFFF] text-[#263746] font-manrope antialiased overflow-x-hidden min-h-screen pb-16 lg:pb-0">
+<body class="bg-[#FFFFFF] text-[#263746] font-manrope antialiased overflow-x-hidden min-h-screen">
 
     <?php echo $__env->make('partials.navbar', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
 

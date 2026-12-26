@@ -55,7 +55,7 @@
         // Auto-change interval in milliseconds (default 3 seconds).
         $heroSlideInterval = max(1500, (int) \setting('hero_slide_interval', 3000));
     ?>
-    <section id="home" class="hero-slider relative min-h-[45vh] sm:min-h-[60vh] lg:min-h-[88vh] flex items-center overflow-hidden bg-white">
+    <section id="home" class="hero-slider relative mt-14 sm:mt-16 lg:mt-20 min-h-[45vh] sm:min-h-[60vh] lg:min-h-[88vh] flex items-center overflow-hidden bg-white">
         
         <div class="absolute inset-0 z-0">
             <?php $__currentLoopData = $heroSlides; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $index => $slide): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>

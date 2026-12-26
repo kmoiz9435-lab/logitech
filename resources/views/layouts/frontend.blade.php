@@ -48,7 +48,7 @@
     </style>
     @stack('styles')
 </head>
-<body class="bg-[#FFFFFF] text-[#263746] font-manrope antialiased overflow-x-hidden min-h-screen pb-16 lg:pb-0">
+<body class="bg-[#FFFFFF] text-[#263746] font-manrope antialiased overflow-x-hidden min-h-screen">
 
     @include('partials.navbar')
 
